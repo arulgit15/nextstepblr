@@ -339,6 +339,45 @@ function seedIfEmpty(db: DatabaseSyncType) {
       `INSERT INTO site_config (id, published_data, draft_data, has_unpublished_changes, updated_at, published_at)
        VALUES ('default', ?, ?, 0, ?, ?)`
     ).run(json, json, now, now);
+  } else {
+    // Auto-migrate legacy SVG placeholder logo to the cropped NextStep header logo
+    const cfgRow = db
+      .prepare("SELECT published_data, draft_data FROM site_config WHERE id = 'default'")
+      .get() as { published_data: string; draft_data: string } | undefined;
+    if (cfgRow) {
+      let changed = false;
+      const migrate = (raw: string) => {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed?.brand?.logoUrl === "/images/nextstep-mark.svg") {
+            parsed.brand.logoUrl = "/logo/nextstep-header.png";
+            changed = true;
+          }
+          if (parsed?.contact?.email === "hello@nextstep.agency") {
+            parsed.contact.email = "nextstepblr@gmail.com";
+            changed = true;
+          }
+          if (parsed?.contact?.phone === "+91 98450 72190") {
+            parsed.contact.phone = "+91 79 7572 5630";
+            changed = true;
+          }
+          if (parsed?.seoDefaults?.defaultOgImage === "/images/og-nextstep.svg") {
+            parsed.seoDefaults.defaultOgImage = "/images/og-nextstep.png";
+            changed = true;
+          }
+          return JSON.stringify(parsed);
+        } catch {
+          return raw;
+        }
+      };
+      const nextPub = migrate(cfgRow.published_data);
+      const nextDraft = migrate(cfgRow.draft_data);
+      if (changed) {
+        db.prepare(
+          `UPDATE site_config SET published_data = ?, draft_data = ?, updated_at = ? WHERE id = 'default'`
+        ).run(nextPub, nextDraft, now);
+      }
+    }
   }
 
   // Seed cms_pages

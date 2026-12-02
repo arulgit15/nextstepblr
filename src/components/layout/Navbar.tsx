@@ -84,28 +84,16 @@ export function Navbar({
             className="group flex h-11 items-center gap-2.5 rounded-full px-2 transition"
             aria-label={`${config.brand.agencyName} Home`}
           >
-            {config.brand.logoUrl &&
-            config.brand.logoUrl !== "/images/nextstep-mark.svg" ? (
-              <img
-                src={config.brand.logoUrl}
-                alt={config.brand.agencyName}
-                className="h-8 w-auto max-w-[140px] object-contain sm:h-9"
-              />
-            ) : (
-              <>
-                <span className="flex h-8 w-8 items-center justify-center rounded-[10px] border border-ns-accent/45 bg-[#0B0F0A] text-sm font-bold text-ns-accent transition group-hover:border-ns-accent">
-                  {config.brand.agencyName.slice(0, 1).toUpperCase()}
-                </span>
-                <div className="flex flex-col leading-none">
-                  <span className="text-sm font-bold tracking-tight text-white">
-                    {config.brand.agencyName}
-                  </span>
-                  <span className="text-[9px] font-medium uppercase tracking-[0.22em] text-[#8B919A]">
-                    Digital Agency
-                  </span>
-                </div>
-              </>
-            )}
+            <img
+              src={
+                config.brand.logoUrl &&
+                config.brand.logoUrl !== "/images/nextstep-mark.svg"
+                  ? config.brand.logoUrl
+                  : "/logo/nextstep-header.png"
+              }
+              alt={config.brand.agencyName}
+              className="h-8 w-auto max-w-[150px] object-contain sm:h-9"
+            />
           </Link>
 
           {/* Center Floating Pill Nav (Desktop) */}

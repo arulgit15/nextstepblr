@@ -59,28 +59,16 @@ export function Footer({
         <div className="grid grid-cols-1 gap-10 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              {config.brand.logoUrl &&
-              config.brand.logoUrl !== "/images/nextstep-mark.svg" ? (
-                <img
-                  src={config.brand.logoUrl}
-                  alt={config.brand.agencyName}
-                  className="h-10 w-auto max-w-[170px] object-contain"
-                />
-              ) : (
-                <>
-                  <span className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-ns-accent/45 bg-[#0B0F0A] text-sm font-bold text-ns-accent">
-                    {config.brand.agencyName.slice(0, 1).toUpperCase()}
-                  </span>
-                  <div>
-                    <div className="text-base font-bold text-white">
-                      {config.brand.agencyName}
-                    </div>
-                    <div className="text-[10px] uppercase tracking-[0.2em] text-[#8B919A]">
-                      Digital Agency
-                    </div>
-                  </div>
-                </>
-              )}
+              <img
+                src={
+                  config.brand.logoUrl &&
+                  config.brand.logoUrl !== "/images/nextstep-mark.svg"
+                    ? config.brand.logoUrl
+                    : "/logo/nextstep-header.png"
+                }
+                alt={config.brand.agencyName}
+                className="h-10 w-auto max-w-[175px] object-contain"
+              />
             </Link>
 
             <div className="mt-6 space-y-3 text-xs leading-relaxed text-[#A3A7AD]">

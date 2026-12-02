@@ -101,23 +101,16 @@ export function LeadModal({
 
             {/* Brand mark */}
             <div className="mb-4 flex justify-center">
-              {config.brand.logoUrl &&
-              config.brand.logoUrl !== "/images/nextstep-mark.svg" ? (
-                <img
-                  src={config.brand.logoUrl}
-                  alt={config.brand.agencyName}
-                  className="h-7 w-auto max-w-[140px] object-contain"
-                />
-              ) : (
-                <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-ns-accent/40 bg-[#0B0F0A] text-xs font-bold text-ns-accent">
-                    {config.brand.agencyName.slice(0, 1).toUpperCase()}
-                  </span>
-                  <span className="text-sm font-semibold tracking-wider text-white uppercase">
-                    {config.brand.agencyName}
-                  </span>
-                </div>
-              )}
+              <img
+                src={
+                  config.brand.logoUrl &&
+                  config.brand.logoUrl !== "/images/nextstep-mark.svg"
+                    ? config.brand.logoUrl
+                    : "/logo/nextstep-header.png"
+                }
+                alt={config.brand.agencyName}
+                className="h-8 w-auto max-w-[150px] object-contain"
+              />
             </div>
 
             {success ? (
