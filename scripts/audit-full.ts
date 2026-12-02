@@ -64,6 +64,9 @@ async function run() {
   const adminLogin = await loginAs(ADMIN_EMAIL, ADMIN_PASSWORD);
   assert.equal(adminLogin.status, 200, "Valid admin login should succeed");
   const cookie = adminLogin.cookie;
+  assert.ok(cookie.startsWith("nextstep_admin_session="), "Session cookie must be issued");
+  const adminPageRes = await fetch(`${BASE}/admin`, { headers: { Cookie: cookie }, redirect: "manual" });
+  assert.equal(adminPageRes.status, 200, "Authenticated GET /admin must return 200 (no redirect loop back to /login)");
   const authHeaders = { "Content-Type": "application/json", Cookie: cookie };
   console.log("OK: Protected routes block anonymous callers & invalid credentials fail cleanly");
 

@@ -320,8 +320,8 @@ function seedIfEmpty(db: DatabaseSyncType) {
       `INSERT INTO admin_users (id, email, full_name, role, password_hash, is_active, created_at)
        VALUES (?, ?, ?, ?, ?, 1, ?)`
     ).run(
-      crypto.randomUUID(),
-      email.toLowerCase(),
+      "ns-seeded-super-admin",
+      email.trim().toLowerCase(),
       "NextStep Administrator",
       "super_admin",
       hashPassword(pass),

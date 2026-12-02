@@ -24,7 +24,13 @@ export async function POST(req: Request) {
       );
     }
 
-    await setAdminSessionCookie(result.token);
+    const forwardedProto = req.headers.get("x-forwarded-proto") || "";
+    const reqUrl = new URL(req.url);
+    const isHttps =
+      forwardedProto.split(",")[0].trim() === "https" ||
+      reqUrl.protocol === "https:";
+
+    await setAdminSessionCookie(result.token, isHttps);
     return NextResponse.json({ user: result.user });
   } catch (err) {
     console.error("[Login Error]", err);

@@ -103,12 +103,16 @@ export async function authenticateAdmin(
   return { user, token };
 }
 
-export async function setAdminSessionCookie(token: string) {
+export async function setAdminSessionCookie(token: string, isHttps?: boolean) {
   const store = await cookies();
+  const useSecure =
+    typeof isHttps === "boolean"
+      ? isHttps
+      : process.env.VERCEL === "1" || process.env.NODE_ENV === "production";
   store.set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: useSecure,
     path: "/",
     maxAge: 60 * 60 * 24 * 7,
   });
@@ -128,7 +132,7 @@ export async function getCurrentAdmin(): Promise<AdminUser | null> {
   if (!payload) return null;
 
   const db = getDb();
-  const row = db
+  let row = db
     .prepare(
       `SELECT id, email, full_name, role, is_active, created_at
        FROM admin_users WHERE id = ?`
@@ -143,6 +147,24 @@ export async function getCurrentAdmin(): Promise<AdminUser | null> {
         created_at: string;
       }
     | undefined;
+
+  if (!row && payload.email) {
+    row = db
+      .prepare(
+        `SELECT id, email, full_name, role, is_active, created_at
+         FROM admin_users WHERE email = ?`
+      )
+      .get(payload.email.trim().toLowerCase()) as
+      | {
+          id: string;
+          email: string;
+          full_name: string;
+          role: AdminRole;
+          is_active: number;
+          created_at: string;
+        }
+      | undefined;
+  }
 
   if (!row || !row.is_active) return null;
 

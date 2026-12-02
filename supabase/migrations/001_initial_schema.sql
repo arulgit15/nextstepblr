@@ -349,3 +349,10 @@ drop trigger if exists trg_seo_entries_updated_at on public.seo_entries;
 create trigger trg_seo_entries_updated_at before update on public.seo_entries for each row execute function public.set_updated_at();
 drop trigger if exists trg_leads_updated_at on public.leads;
 create trigger trg_leads_updated_at before update on public.leads for each row execute function public.set_updated_at();
+
+-- Explicit schema & role grants for PostgREST (anon, authenticated, service_role)
+grant usage on schema public to anon, authenticated, service_role;
+grant select on all tables in schema public to anon, authenticated;
+grant insert on public.leads, public.newsletter_subscribers to anon, authenticated;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
