@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+/build
+
+# local database & uploads
+/data/*.db
+/data/*.db-journal
+/data/*.db-wal
+/data/*.db-shm
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# reference media
+sample.mp4
+SKILL.md
+
+# env
+.env
+.env*.local
+
+# logs & debug
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts

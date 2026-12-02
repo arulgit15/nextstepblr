@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ns-accent: var(--ns-accent);
+  --color-ns-accent-soft: var(--ns-accent-soft);
+}
+
+:root {
+  --ns-bg: #000000;
+  --ns-surface: #0a0a0a;
+  --ns-surface-elevated: #141414;
+  --ns-accent: #2ee59d;
+  --ns-accent-rgb: 46, 229, 157;
+  --ns-accent-soft: color-mix(in srgb, var(--ns-accent) 62%, #ffffff);
+  --ns-accent-glow: rgba(var(--ns-accent-rgb), 0.28);
+  --ns-text-primary: #ffffff;
+  --ns-text-light: #f5f3ee;
+  --ns-text-secondary: #d4d6da;
+  --ns-text-muted: #a3a7ad;
+  --ns-text-dim: #8b919a;
+  --ns-glass-border: rgba(255, 255, 255, 0.08);
+  --ns-glass-highlight: rgba(255, 255, 255, 0.06);
+  --ns-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background-color: var(--ns-bg);
+  color: var(--ns-text-primary);
+}
+
+body {
+  background-color: var(--ns-bg);
+  color: var(--ns-text-primary);
+  font-family: var(--font-albert-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Glassmorphic Elevation Tokens (Dynamic Accent) */
+.ns-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 24, 24, 0.78) 0%,
+    rgba(10, 11, 12, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 18px 44px -20px rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(18px);
+}
+
+.ns-glass-accent {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--ns-accent-rgb), 0.11) 0%,
+    rgba(10, 12, 12, 0.95) 100%
+  );
+  border: 1px solid rgba(var(--ns-accent-rgb), 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 0 28px -6px rgba(var(--ns-accent-rgb), 0.28),
+    0 16px 36px -16px rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(20px);
+}
+
+/* 4.5s linear infinite traveling border glow */
+@property --ns-glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes ns-glow-rotate {
+  to {
+    --ns-glow-angle: 360deg;
+  }
+}
+
+.ns-glow-travel {
+  position: relative;
+}
+
+.ns-glow-travel::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--ns-glow-angle),
+    transparent 0deg,
+    rgba(var(--ns-accent-rgb), 0.85) 55deg,
+    transparent 115deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: ns-glow-rotate 4.5s linear infinite;
+}
+
+.ns-input {
+  background-color: rgba(12, 13, 14, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s var(--ns-ease), box-shadow 0.2s var(--ns-ease);
+}
+
+.ns-input:focus {
+  outline: none;
+  border-color: var(--ns-accent);
+  box-shadow:
+    inset 0 1px 3px 0 rgba(0, 0, 0, 0.5),
+    0 0 0 3px rgba(var(--ns-accent-rgb), 0.16);
+}
+
+/* Dot Matrix Atmospheric Background */
+.ns-dot-matrix {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.1) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+}
+
+/* Signature Continuous Ambient Keyframes */
+@keyframes ns-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ns-glow-travel {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes ns-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+.animate-ns-orbit {
+  animation: ns-orbit 26s linear infinite;
+}
+
+.animate-ns-glow {
+  background-size: 200% 200%;
+  animation: ns-glow-travel 4.5s linear infinite;
+}
+
+.animate-ns-blink {
+  animation: ns-blink 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-glow-travel::before,
+  .animate-ns-orbit,
+  .animate-ns-glow,
+  .animate-ns-blink {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#000000"/>
+  <radialGradient id="g" cx="50%" cy="100%" r="70%">
+    <stop offset="0%" stop-color="#2EE59D" stop-opacity="0.45"/>
+    <stop offset="55%" stop-color="#2EE59D" stop-opacity="0.08"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+  </radialGradient>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <ellipse cx="600" cy="670" rx="760" ry="200" fill="#030502" stroke="#2EE59D" stroke-width="3" stroke-opacity="0.7"/>
+  <text x="100" y="240" fill="#2EE59D" font-family="system-ui, sans-serif" font-size="22" font-weight="600" letter-spacing="0.18em">NEXTSTEP DIGITAL AGENCY</text>
+  <text x="100" y="325" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="68" font-weight="600" letter-spacing="-0.03em">One team. Every channel.</text>
+  <text x="100" y="390" fill="#A3A7AD" font-family="system-ui, sans-serif" font-size="28">Brand · Web &amp; AI · SEO · Paid Ads · Content · CRM</text>
+</svg>

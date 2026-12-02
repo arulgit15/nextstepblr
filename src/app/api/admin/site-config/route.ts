@@ -1,0 +1,39 @@
+import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
+import { getSiteConfig, publishSiteConfig, saveSiteConfig } from "@/lib/cms";
+import { withAdmin } from "@/lib/api-helpers";
+
+export async function GET() {
+  return withAdmin("viewer", async () => {
+    const draft = getSiteConfig({ draft: true });
+    const published = getSiteConfig({ draft: false });
+    return NextResponse.json({
+      draft: draft.data,
+      published: published.data,
+      hasUnpublishedChanges: draft.hasUnpublishedChanges,
+      updatedAt: draft.updatedAt,
+      publishedAt: draft.publishedAt,
+    });
+  });
+}
+
+export async function PUT(req: Request) {
+  return withAdmin("editor", async () => {
+    const body = await req.json();
+    const publishNow = body.publishNow !== false;
+    saveSiteConfig(body.data, publishNow);
+    revalidatePath("/", "layout");
+    return NextResponse.json({
+      ok: true,
+      hasUnpublishedChanges: !publishNow,
+    });
+  });
+}
+
+export async function POST() {
+  return withAdmin("editor", async () => {
+    publishSiteConfig();
+    revalidatePath("/", "layout");
+    return NextResponse.json({ ok: true, hasUnpublishedChanges: false });
+  });
+}

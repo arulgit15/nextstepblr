@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" fill="none">
+  <rect width="800" height="560" rx="24" fill="#070B08"/>
+  <rect x="44" y="44" width="712" height="472" rx="20" fill="#111512" stroke="rgba(255,255,255,0.1)"/>
+  <rect x="74" y="76" width="180" height="408" rx="14" fill="#0B0E0C" stroke="rgba(255,255,255,0.06)"/>
+  <circle cx="104" cy="108" r="10" fill="#2EE59D"/>
+  <rect x="124" y="102" width="94" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="92" y="150" width="144" height="28" rx="8" fill="rgba(46,229,157,0.16)"/>
+  <rect x="92" y="192" width="120" height="18" rx="6" fill="rgba(255,255,255,0.12)"/>
+  <rect x="92" y="224" width="132" height="18" rx="6" fill="rgba(255,255,255,0.08)"/>
+  <rect x="92" y="256" width="110" height="18" rx="6" fill="rgba(255,255,255,0.08)"/>
+  <rect x="282" y="76" width="444" height="180" rx="16" fill="#161C16" stroke="rgba(46,229,157,0.3)"/>
+  <text x="310" y="118" fill="#2EE59D" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="0.08em">ARCLINE TREASURY OS</text>
+  <text x="310" y="164" fill="#FFFFFF" font-family="monospace" font-size="28" font-weight="700">₹48.2 Cr Live Liquidity</text>
+  <text x="310" y="202" fill="#A3A7AD" font-family="system-ui, sans-serif" font-size="12">Automated reconciliation · FX exposure · Zero-friction UI</text>
+  <rect x="282" y="280" width="212" height="204" rx="16" fill="#0D110E" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="308" y="420" width="20" height="40" rx="4" fill="#2A332B"/>
+  <rect x="340" y="395" width="20" height="65" rx="4" fill="#3B4D38"/>
+  <rect x="372" y="370" width="20" height="90" rx="4" fill="#5A7D43"/>
+  <rect x="404" y="340" width="20" height="120" rx="4" fill="#2EE59D"/>
+  <rect x="436" y="320" width="20" height="140" rx="4" fill="#7AF2C4"/>
+  <rect x="514" y="280" width="212" height="204" rx="16" fill="#0D110E" stroke="rgba(255,255,255,0.08)"/>
+  <circle cx="620" cy="378" r="56" stroke="#1E261E" stroke-width="14"/>
+  <circle cx="620" cy="378" r="56" stroke="#2EE59D" stroke-width="14" stroke-dasharray="250 360" stroke-linecap="round"/>
+  <text x="620" y="385" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="20" font-weight="700">84%</text>
+</svg>
