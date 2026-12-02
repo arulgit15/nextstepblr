@@ -12,9 +12,13 @@ import { withAdmin } from "@/lib/api-helpers";
 
 export async function GET() {
   return withAdmin("viewer", async () => {
+    const [categories, projects] = await Promise.all([
+      listPortfolioCategories(),
+      listPortfolioProjects(true),
+    ]);
     return NextResponse.json({
-      categories: listPortfolioCategories(),
-      projects: listPortfolioProjects(true),
+      categories,
+      projects,
     });
   });
 }
@@ -23,11 +27,11 @@ export async function POST(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     if (body.kind === "category") {
-      const category = upsertPortfolioCategory(body.data);
+      const category = await upsertPortfolioCategory(body.data);
       revalidatePath("/work");
       return NextResponse.json({ category }, { status: 201 });
     }
-    const project = upsertPortfolioProject(body.data);
+    const project = await upsertPortfolioProject(body.data);
     revalidatePath("/work");
     return NextResponse.json({ project }, { status: 201 });
   });
@@ -37,21 +41,22 @@ export async function PUT(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     if (body.kind === "category") {
-      const category = upsertPortfolioCategory(body.data);
+      const category = await upsertPortfolioCategory(body.data);
       revalidatePath("/work");
       return NextResponse.json({ category });
     }
     if (body.kind === "reorder" && Array.isArray(body.items)) {
+      const all = await listPortfolioProjects(true);
       for (const item of body.items) {
-        const existing = listPortfolioProjects(true).find((p) => p.id === item.id);
+        const existing = all.find((p) => p.id === item.id);
         if (existing) {
-          upsertPortfolioProject({ ...existing, sortOrder: item.sortOrder });
+          await upsertPortfolioProject({ ...existing, sortOrder: item.sortOrder });
         }
       }
       revalidatePath("/work");
       return NextResponse.json({ ok: true });
     }
-    const project = upsertPortfolioProject(body.data);
+    const project = await upsertPortfolioProject(body.data);
     revalidatePath("/work");
     return NextResponse.json({ project });
   });
@@ -66,9 +71,9 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "ID required" }, { status: 400 });
     }
     if (kind === "category") {
-      deletePortfolioCategory(id);
+      await deletePortfolioCategory(id);
     } else {
-      deletePortfolioProject(id);
+      await deletePortfolioProject(id);
     }
     revalidatePath("/work");
     return NextResponse.json({ ok: true });

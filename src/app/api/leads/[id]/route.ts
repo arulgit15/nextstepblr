@@ -17,7 +17,7 @@ export async function PATCH(
         { status: 400 }
       );
     }
-    const updated = updateLead(id, parsed.data);
+    const updated = await updateLead(id, parsed.data);
     if (!updated) {
       return NextResponse.json({ error: "Lead not found" }, { status: 404 });
     }
@@ -31,7 +31,7 @@ export async function DELETE(
 ) {
   return withAdmin("admin", async () => {
     const { id } = await context.params;
-    deleteLead(id);
+    await deleteLead(id);
     return NextResponse.json({ ok: true });
   });
 }

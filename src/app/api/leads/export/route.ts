@@ -9,7 +9,7 @@ function csvCell(val: string) {
 
 export async function GET() {
   return withAdmin("viewer", async () => {
-    const leads = listLeads();
+    const leads = await listLeads();
     const header = [
       "ID",
       "Name",

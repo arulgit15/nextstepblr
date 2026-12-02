@@ -18,7 +18,7 @@ export default async function RefundPolicyPage({
 }) {
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, "/refund-policy");
-  const page = getLegalPage("refund-policy", shell.isPreview)!.data;
+  const page = (await getLegalPage("refund-policy", shell.isPreview))!.data;
   return (
     <PublicShell {...shell}>
       <LegalView page={page} />

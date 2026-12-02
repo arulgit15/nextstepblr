@@ -5,8 +5,10 @@ import { withAdmin } from "@/lib/api-helpers";
 
 export async function GET() {
   return withAdmin("viewer", async () => {
-    const draft = getSiteConfig({ draft: true });
-    const published = getSiteConfig({ draft: false });
+    const [draft, published] = await Promise.all([
+      getSiteConfig({ draft: true }),
+      getSiteConfig({ draft: false }),
+    ]);
     return NextResponse.json({
       draft: draft.data,
       published: published.data,
@@ -21,7 +23,7 @@ export async function PUT(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     const publishNow = body.publishNow !== false;
-    saveSiteConfig(body.data, publishNow);
+    await saveSiteConfig(body.data, publishNow);
     revalidatePath("/", "layout");
     return NextResponse.json({
       ok: true,
@@ -32,7 +34,7 @@ export async function PUT(req: Request) {
 
 export async function POST() {
   return withAdmin("editor", async () => {
-    publishSiteConfig();
+    await publishSiteConfig();
     revalidatePath("/", "layout");
     return NextResponse.json({ ok: true, hasUnpublishedChanges: false });
   });

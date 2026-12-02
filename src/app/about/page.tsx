@@ -19,7 +19,7 @@ export default async function AboutPage({
 }) {
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, "/about");
-  const about = getAboutPage(shell.isPreview).data;
+  const about = (await getAboutPage(shell.isPreview)).data;
 
   return (
     <PublicShell {...shell}>

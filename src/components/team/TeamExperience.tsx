@@ -212,7 +212,7 @@ export function TeamExperience({
                           : { opacity: 0, y: 10, scale: 0.8, rotate: 0 }
                       }
                       transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                      className="pointer-events-none absolute -right-2 top-8 z-20 max-w-[145px] rounded-2xl border border-black/10 bg-ns-accent px-3 py-2 text-[11px] font-bold leading-tight text-black shadow-[0_10px_24px_rgba(0,0,0,0.65)]"
+                      className="pointer-events-none absolute -right-2 top-8 z-20 max-w-[145px] rounded-2xl border border-black/10 bg-ns-accent px-3 py-2 text-[11px] font-bold leading-tight text-ns-accent-ink shadow-[0_10px_24px_rgba(0,0,0,0.65)]"
                     >
                       {member.hoverSticker}
                     </motion.div>

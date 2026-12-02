@@ -18,7 +18,7 @@ export default async function PrivacyPolicyPage({
 }) {
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, "/privacy-policy");
-  const page = getLegalPage("privacy-policy", shell.isPreview)!.data;
+  const page = (await getLegalPage("privacy-policy", shell.isPreview))!.data;
   return (
     <PublicShell {...shell}>
       <LegalView page={page} />

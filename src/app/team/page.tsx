@@ -19,8 +19,11 @@ export default async function TeamPage({
 }) {
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, "/team");
-  const page = getTeamPage(shell.isPreview).data;
-  const members = listTeamMembers(shell.isPreview);
+  const [pageRes, members] = await Promise.all([
+    getTeamPage(shell.isPreview),
+    listTeamMembers(shell.isPreview),
+  ]);
+  const page = pageRes.data;
 
   return (
     <PublicShell {...shell}>

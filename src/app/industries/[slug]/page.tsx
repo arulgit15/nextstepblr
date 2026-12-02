@@ -18,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const ind = getIndustryBySlug(slug);
+  const ind = await getIndustryBySlug(slug);
   if (!ind) return { title: "Industry Not Found" };
   return buildPageMetadata(`/industries/${slug}`, {
     title: ind.seoTitle || `${ind.name} Growth Marketing`,
@@ -36,7 +36,7 @@ export default async function IndustryPage({
   const { slug } = await params;
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, `/industries/${slug}`);
-  const industry = getIndustryBySlug(slug);
+  const industry = await getIndustryBySlug(slug);
 
   if (!industry) {
     notFound();

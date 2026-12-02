@@ -16,12 +16,14 @@ export async function getPublicShellData(
   const admin = wantsPreview ? await getCurrentAdmin() : null;
   const isPreview = Boolean(wantsPreview && admin);
 
-  const site = getSiteConfig({ draft: isPreview });
-  const categories = listServiceCategories(isPreview);
-  const services = listServices(isPreview);
-  const industries = listIndustries(isPreview);
-  const locations = listLocations(isPreview);
-  const seo = routePath ? getSeoForPath(routePath) : null;
+  const [site, categories, services, industries, locations, seo] = await Promise.all([
+    getSiteConfig({ draft: isPreview }),
+    listServiceCategories(isPreview),
+    listServices(isPreview),
+    listIndustries(isPreview),
+    listLocations(isPreview),
+    routePath ? getSeoForPath(routePath) : Promise.resolve(null),
+  ]);
 
   return {
     config: site.data,

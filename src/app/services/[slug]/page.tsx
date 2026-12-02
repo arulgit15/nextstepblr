@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug, false);
+  const service = await getServiceBySlug(slug, false);
   if (!service) return { title: "Service Not Found" };
   return buildPageMetadata(`/services/${slug}`, {
     title: service.seoTitle || service.title,
@@ -34,7 +34,7 @@ export default async function ServiceDetailPage({
   const { slug } = await params;
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, `/services/${slug}`);
-  const service = getServiceBySlug(slug, shell.isPreview);
+  const service = await getServiceBySlug(slug, shell.isPreview);
 
   if (!service) {
     notFound();

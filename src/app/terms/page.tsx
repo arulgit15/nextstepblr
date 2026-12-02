@@ -18,7 +18,7 @@ export default async function TermsPage({
 }) {
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, "/terms");
-  const page = getLegalPage("terms", shell.isPreview)!.data;
+  const page = (await getLegalPage("terms", shell.isPreview))!.data;
   return (
     <PublicShell {...shell}>
       <LegalView page={page} />

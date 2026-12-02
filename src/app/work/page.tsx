@@ -19,8 +19,10 @@ export default async function WorkPage({
 }) {
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, "/work");
-  const categories = listPortfolioCategories();
-  const projects = listPortfolioProjects(shell.isPreview);
+  const [categories, projects] = await Promise.all([
+    listPortfolioCategories(),
+    listPortfolioProjects(shell.isPreview),
+  ]);
 
   return (
     <PublicShell {...shell}>

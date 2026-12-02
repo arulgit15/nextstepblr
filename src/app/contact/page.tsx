@@ -28,7 +28,7 @@ export default async function ContactPage({
 }) {
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, "/contact");
-  const contactData = getContactPage(shell.isPreview).data;
+  const contactData = (await getContactPage(shell.isPreview)).data;
   const initialInterest =
     sp.service || sp.plan || sp.project || sp.subject || "";
 

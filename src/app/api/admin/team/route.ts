@@ -9,14 +9,14 @@ import { withAdmin } from "@/lib/api-helpers";
 
 export async function GET() {
   return withAdmin("viewer", async () => {
-    return NextResponse.json({ members: listTeamMembers(true) });
+    return NextResponse.json({ members: await listTeamMembers(true) });
   });
 }
 
 export async function POST(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
-    const member = upsertTeamMember(body.data);
+    const member = await upsertTeamMember(body.data);
     revalidatePath("/team");
     return NextResponse.json({ member }, { status: 201 });
   });
@@ -26,16 +26,17 @@ export async function PUT(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     if (body.kind === "reorder" && Array.isArray(body.items)) {
+      const all = await listTeamMembers(true);
       for (const item of body.items) {
-        const existing = listTeamMembers(true).find((m) => m.id === item.id);
+        const existing = all.find((m) => m.id === item.id);
         if (existing) {
-          upsertTeamMember({ ...existing, sortOrder: item.sortOrder });
+          await upsertTeamMember({ ...existing, sortOrder: item.sortOrder });
         }
       }
       revalidatePath("/team");
       return NextResponse.json({ ok: true });
     }
-    const member = upsertTeamMember(body.data);
+    const member = await upsertTeamMember(body.data);
     revalidatePath("/team");
     return NextResponse.json({ member });
   });
@@ -48,7 +49,7 @@ export async function DELETE(req: Request) {
     if (!id) {
       return NextResponse.json({ error: "ID required" }, { status: 400 });
     }
-    deleteTeamMember(id);
+    await deleteTeamMember(id);
     revalidatePath("/team");
     return NextResponse.json({ ok: true });
   });

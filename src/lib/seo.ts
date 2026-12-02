@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { getSeoForPath, getSiteConfig } from "@/lib/cms";
 
-export function buildPageMetadata(
+export async function buildPageMetadata(
   routePath: string,
   fallback: {
     title: string;
     description?: string;
     ogImage?: string | null;
   }
-): Metadata {
-  const seo = getSeoForPath(routePath);
-  const { data: config } = getSiteConfig();
+): Promise<Metadata> {
+  const [seo, { data: config }] = await Promise.all([
+    getSeoForPath(routePath),
+    getSiteConfig(),
+  ]);
 
   const title = seo?.title || fallback.title;
   const description =

@@ -23,7 +23,7 @@ export async function POST(req: Request) {
       );
     }
 
-    updateAdminPassword(user.id, newPassword);
+    await updateAdminPassword(user.id, newPassword);
     return NextResponse.json({ ok: true });
   });
 }

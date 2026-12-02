@@ -18,7 +18,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const loc = getLocationBySlug(slug);
+  const loc = await getLocationBySlug(slug);
   if (!loc) return { title: "Location Not Found" };
   return buildPageMetadata(`/locations/${slug}`, {
     title: loc.seoTitle || `Digital Agency in ${loc.city}`,
@@ -36,7 +36,7 @@ export default async function LocationPage({
   const { slug } = await params;
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, `/locations/${slug}`);
-  const location = getLocationBySlug(slug);
+  const location = await getLocationBySlug(slug);
 
   if (!location) {
     notFound();

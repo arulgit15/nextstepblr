@@ -4,7 +4,7 @@ import { withAdmin } from "@/lib/api-helpers";
 
 export async function GET() {
   return withAdmin("viewer", async () => {
-    const overview = getDashboardOverview();
+    const overview = await getDashboardOverview();
     return NextResponse.json({ overview });
   });
 }

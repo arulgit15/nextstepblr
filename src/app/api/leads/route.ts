@@ -38,7 +38,7 @@ export async function POST(req: Request) {
     recent.push(now);
     submissionWindow.set(ip, recent);
 
-    const lead = createLead({
+    const lead = await createLead({
       name: parsed.data.name,
       email: parsed.data.email,
       phone: parsed.data.phone,
@@ -63,7 +63,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const status = searchParams.get("status") || undefined;
     const search = searchParams.get("search") || undefined;
-    const leads = listLeads({ status, search });
+    const leads = await listLeads({ status, search });
     return NextResponse.json({ leads });
   });
 }

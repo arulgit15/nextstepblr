@@ -17,7 +17,7 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-    const subscriber = addNewsletterSubscriber(
+    const subscriber = await addNewsletterSubscriber(
       parsed.data.email,
       parsed.data.source
     );
@@ -35,7 +35,7 @@ export async function GET(req: Request) {
   return withAdmin("viewer", async () => {
     const { searchParams } = new URL(req.url);
     const format = searchParams.get("format");
-    const subscribers = listNewsletterSubscribers();
+    const subscribers = await listNewsletterSubscribers();
 
     if (format === "csv") {
       const csv = [
@@ -64,7 +64,7 @@ export async function DELETE(req: Request) {
     if (!id) {
       return NextResponse.json({ error: "Subscriber id required" }, { status: 400 });
     }
-    deleteNewsletterSubscriber(id);
+    await deleteNewsletterSubscriber(id);
     return NextResponse.json({ ok: true });
   });
 }

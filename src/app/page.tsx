@@ -28,8 +28,11 @@ export default async function HomePage({
 }) {
   const sp = await searchParams;
   const shell = await getPublicShellData(sp, "/");
-  const home = getHomePage(shell.isPreview).data;
-  const plans = listPricingPlans(shell.isPreview);
+  const [homeRes, plans] = await Promise.all([
+    getHomePage(shell.isPreview),
+    listPricingPlans(shell.isPreview),
+  ]);
+  const home = homeRes.data;
 
   return (
     <PublicShell {...shell}>

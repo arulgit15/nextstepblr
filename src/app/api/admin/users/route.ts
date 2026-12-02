@@ -10,7 +10,7 @@ import { withAdmin } from "@/lib/api-helpers";
 
 export async function GET() {
   return withAdmin("admin", async () => {
-    return NextResponse.json({ users: listAdminUsers() });
+    return NextResponse.json({ users: await listAdminUsers() });
   });
 }
 
@@ -23,7 +23,7 @@ export async function POST(req: Request) {
         { status: 400 }
       );
     }
-    const user = createAdminUser({
+    const user = await createAdminUser({
       email: body.email,
       fullName: body.fullName,
       role: body.role || "editor",
@@ -46,16 +46,16 @@ export async function PATCH(req: Request) {
           { status: 400 }
         );
       }
-      updateAdminPassword(body.id, String(body.resetPassword));
+      await updateAdminPassword(body.id, String(body.resetPassword));
       return NextResponse.json({ ok: true });
     }
-    const existing = listAdminUsers().find((u) => u.id === body.id);
+    const existing = (await listAdminUsers()).find((u) => u.id === body.id);
     if (!existing) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
     const nextRole = body.role ?? existing.role;
     const nextActive = typeof body.isActive === "boolean" ? body.isActive : existing.isActive;
-    updateAdminUserRole(body.id, nextRole, nextActive);
+    await updateAdminUserRole(body.id, nextRole, nextActive);
     return NextResponse.json({ ok: true });
   });
 }
@@ -70,7 +70,7 @@ export async function DELETE(req: Request) {
     if (id === admin.id) {
       return NextResponse.json({ error: "Cannot delete your own account" }, { status: 400 });
     }
-    deleteAdminUser(id);
+    await deleteAdminUser(id);
     return NextResponse.json({ ok: true });
   });
 }

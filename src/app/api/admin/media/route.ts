@@ -6,6 +6,7 @@ import {
   createMediaAsset,
   deleteMediaAsset,
   getHomePage,
+  getMediaAssetById,
   getSiteConfig,
   listMediaAssets,
   listPortfolioProjects,
@@ -30,34 +31,94 @@ const ALLOWED_TYPES = new Set([
   "video/webm",
 ]);
 
-function findMediaReferences(url: string): string[] {
+interface MediaReferenceContext {
+  logoUrl?: string | null;
+  defaultOgImage?: string | null;
+  heroBgImage?: string | null;
+  heroBgVideo?: string | null;
+  services: Array<{ title: string; imageUrl?: string | null }>;
+  projects: Array<{ title: string; images: string[]; videoUrl?: string | null }>;
+  members: Array<{ name: string; photoUrl?: string | null }>;
+}
+
+async function buildMediaReferenceContext(): Promise<MediaReferenceContext> {
+  const [siteRes, homeRes, services, projects, members] = await Promise.all([
+    getSiteConfig({ draft: true }),
+    getHomePage(true),
+    listServices(true),
+    listPortfolioProjects(true),
+    listTeamMembers(true),
+  ]);
+  return {
+    logoUrl: siteRes.data.brand.logoUrl,
+    defaultOgImage: siteRes.data.seoDefaults.defaultOgImage,
+    heroBgImage: homeRes.data.hero.backgroundImageUrl,
+    heroBgVideo: homeRes.data.hero.backgroundVideoUrl,
+    services,
+    projects,
+    members,
+  };
+}
+
+function findMediaReferences(url: string, ctx: MediaReferenceContext): string[] {
   const refs: string[] = [];
-  const site = getSiteConfig({ draft: true }).data;
-  if (site.brand.logoUrl === url) refs.push("Brand Logo");
-  if (site.seoDefaults.defaultOgImage === url) refs.push("Default OG Image");
-  const home = getHomePage(true).data;
-  if (home.hero.backgroundImageUrl === url || home.hero.backgroundVideoUrl === url) {
+  if (ctx.logoUrl === url) refs.push("Brand Logo");
+  if (ctx.defaultOgImage === url) refs.push("Default OG Image");
+  if (ctx.heroBgImage === url || ctx.heroBgVideo === url) {
     refs.push("Homepage Hero Media");
   }
-  for (const s of listServices(true)) {
+  for (const s of ctx.services) {
     if (s.imageUrl === url) refs.push(`Service: ${s.title}`);
   }
-  for (const p of listPortfolioProjects(true)) {
+  for (const p of ctx.projects) {
     if (p.images.includes(url) || p.videoUrl === url) refs.push(`Project: ${p.title}`);
   }
-  for (const m of listTeamMembers(true)) {
+  for (const m of ctx.members) {
     if (m.photoUrl === url) refs.push(`Team: ${m.name}`);
   }
   return refs;
+}
+
+function extractSupabaseStoragePath(url: string): string | null {
+  const marker = "/storage/v1/object/public/media/";
+  const idx = url.indexOf(marker);
+  if (idx === -1) return null;
+  const raw = url.slice(idx + marker.length).split("?")[0];
+  return raw ? decodeURIComponent(raw) : null;
+}
+
+async function removeStoredMediaObject(
+  url: string,
+  supabase: ReturnType<typeof createSupabaseAdminClient> | null
+) {
+  if (!url) return;
+  if (url.startsWith("/uploads/")) {
+    const filePath = path.join(process.cwd(), "public", url.replace(/^\//, ""));
+    if (fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
+    return;
+  }
+  const storagePath = extractSupabaseStoragePath(url);
+  if (storagePath && supabase) {
+    const { error } = await supabase.storage.from("media").remove([storagePath]);
+    if (error) {
+      console.warn("[Media Cleanup] Failed to remove Supabase object:", storagePath, error.message);
+    }
+  }
 }
 
 export async function GET(req: Request) {
   return withAdmin("viewer", async () => {
     const { searchParams } = new URL(req.url);
     const folder = searchParams.get("folder") || undefined;
-    const assets = listMediaAssets(folder).map((a) => ({
+    const [rawAssets, refCtx] = await Promise.all([
+      listMediaAssets(folder),
+      buildMediaReferenceContext(),
+    ]);
+    const assets = rawAssets.map((a) => ({
       ...a,
-      usedBy: findMediaReferences(a.url),
+      usedBy: findMediaReferences(a.url, refCtx),
     }));
     return NextResponse.json({ assets });
   });
@@ -138,16 +199,20 @@ export async function POST(req: Request) {
     }
 
     if (replaceId) {
-      const updated = updateMediaAsset(replaceId, {
+      const previous = await getMediaAssetById(replaceId);
+      const updated = await updateMediaAsset(replaceId, {
         url,
         fileName: file.name,
         altText: altText || file.name,
         folder,
       });
+      if (previous && previous.url !== url) {
+        await removeStoredMediaObject(previous.url, supabase);
+      }
       return NextResponse.json({ asset: updated });
     }
 
-    const asset = createMediaAsset({
+    const asset = await createMediaAsset({
       fileName: file.name,
       url,
       mimeType: file.type,
@@ -166,7 +231,7 @@ export async function PATCH(req: Request) {
     if (!body.id) {
       return NextResponse.json({ error: "Asset ID required" }, { status: 400 });
     }
-    const updated = updateMediaAsset(body.id, {
+    const updated = await updateMediaAsset(body.id, {
       altText: body.altText,
       folder: body.folder,
     });
@@ -181,16 +246,12 @@ export async function DELETE(req: Request) {
     if (!id) {
       return NextResponse.json({ error: "Asset ID required" }, { status: 400 });
     }
-    const removed = deleteMediaAsset(id);
-    if (removed && removed.url.startsWith("/uploads/")) {
-      const filePath = path.join(
-        process.cwd(),
-        "public",
-        removed.url.replace(/^\//, "")
-      );
-      if (fs.existsSync(filePath)) {
-        fs.unlinkSync(filePath);
-      }
+    const removed = await deleteMediaAsset(id);
+    if (removed) {
+      const supabase = isSupabaseServerConfigured()
+        ? createSupabaseAdminClient()
+        : null;
+      await removeStoredMediaObject(removed.url, supabase);
     }
     return NextResponse.json({ ok: true });
   });

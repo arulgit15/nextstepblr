@@ -53,7 +53,7 @@ const FONT_VARS_CLASS = [
 ].join(" ");
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { data: config } = getSiteConfig();
+  const { data: config } = await getSiteConfig();
   const ogImg = config.seoDefaults.defaultOgImage || "/images/og-nextstep.png";
   return {
     metadataBase: new URL(
@@ -91,12 +91,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { data: config } = getSiteConfig();
+  const { data: config } = await getSiteConfig();
   const accent = normalizeHex(config.brand.accentColor, "#FE0000");
   const accentRgb = hexToRgbTuple(accent);
   const accentInk = getContrastInk(accent);

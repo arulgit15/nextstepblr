@@ -12,9 +12,13 @@ import { withAdmin } from "@/lib/api-helpers";
 
 export async function GET() {
   return withAdmin("viewer", async () => {
+    const [categories, services] = await Promise.all([
+      listServiceCategories(true),
+      listServices(true),
+    ]);
     return NextResponse.json({
-      categories: listServiceCategories(true),
-      services: listServices(true),
+      categories,
+      services,
     });
   });
 }
@@ -23,12 +27,12 @@ export async function POST(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     if (body.kind === "category") {
-      const category = upsertServiceCategory(body.data);
+      const category = await upsertServiceCategory(body.data);
       revalidatePath("/services");
       revalidatePath("/", "layout");
       return NextResponse.json({ category }, { status: 201 });
     }
-    const service = upsertService(body.data);
+    const service = await upsertService(body.data);
     revalidatePath("/services");
     revalidatePath(`/services/${service.slug}`);
     return NextResponse.json({ service }, { status: 201 });
@@ -39,16 +43,17 @@ export async function PUT(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     if (body.kind === "category") {
-      const category = upsertServiceCategory(body.data);
+      const category = await upsertServiceCategory(body.data);
       revalidatePath("/services");
       revalidatePath("/", "layout");
       return NextResponse.json({ category });
     }
     if (body.kind === "reorder" && Array.isArray(body.items)) {
+      const all = await listServices(true);
       for (const item of body.items) {
-        const existing = listServices(true).find((s) => s.id === item.id);
+        const existing = all.find((s) => s.id === item.id);
         if (existing) {
-          upsertService({ ...existing, sortOrder: item.sortOrder });
+          await upsertService({ ...existing, sortOrder: item.sortOrder });
         }
       }
       revalidatePath("/services");
@@ -58,9 +63,9 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: "Service title and slug are required" }, { status: 400 });
     }
     const previous = body.data?.id
-      ? listServices(true).find((s) => s.id === body.data.id)
+      ? (await listServices(true)).find((s) => s.id === body.data.id)
       : undefined;
-    const service = upsertService(body.data);
+    const service = await upsertService(body.data);
     revalidatePath("/services");
     revalidatePath("/sitemap.xml");
     if (previous && previous.slug !== service.slug) {
@@ -80,9 +85,9 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "ID required" }, { status: 400 });
     }
     if (kind === "category") {
-      deleteServiceCategory(id);
+      await deleteServiceCategory(id);
     } else {
-      deleteService(id);
+      await deleteService(id);
     }
     revalidatePath("/services");
     return NextResponse.json({ ok: true });

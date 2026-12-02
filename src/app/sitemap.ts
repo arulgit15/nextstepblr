@@ -3,9 +3,14 @@ import { listIndustries, listLocations, listServices } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const now = new Date();
+  const [services, industries, locations] = await Promise.all([
+    listServices(false),
+    listIndustries(false),
+    listLocations(false),
+  ]);
 
   const staticRoutes = [
     "",
@@ -24,21 +29,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.8,
   }));
 
-  const serviceRoutes = listServices(false).map((s) => ({
+  const serviceRoutes = services.map((s) => ({
     url: `${baseUrl}/services/${s.slug}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.75,
   }));
 
-  const industryRoutes = listIndustries(false).map((i) => ({
+  const industryRoutes = industries.map((i) => ({
     url: `${baseUrl}/industries/${i.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.65,
   }));
 
-  const locationRoutes = listLocations(false).map((l) => ({
+  const locationRoutes = locations.map((l) => ({
     url: `${baseUrl}/locations/${l.slug}`,
     lastModified: now,
     changeFrequency: "monthly" as const,

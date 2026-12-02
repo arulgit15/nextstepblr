@@ -4,8 +4,8 @@ import { normalizeHex } from "@/lib/color-utils";
 
 export const dynamic = "force-dynamic";
 
-export default function manifest(): MetadataRoute.Manifest {
-  const { data: config } = getSiteConfig();
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { data: config } = await getSiteConfig();
   return {
     name: `${config.brand.agencyName} — Digital Agency`,
     short_name: config.brand.agencyName,
