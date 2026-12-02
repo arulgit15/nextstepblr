@@ -299,7 +299,7 @@ export function ContactExperience({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-ns-accent text-sm font-semibold text-black shadow-[0_0_32px_rgba(var(--ns-accent-rgb),0.4)] transition hover:brightness-110 disabled:opacity-60"
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-ns-accent text-sm font-semibold text-ns-accent-ink shadow-[0_0_32px_rgba(var(--ns-accent-rgb),0.4)] transition hover:brightness-110 disabled:opacity-60"
                     >
                       <span>{submitting ? "Sending..." : contactData.hero.submitLabel}</span>
                     </button>
@@ -497,7 +497,7 @@ export function ContactExperience({
             </p>
             <a
               href={contactData.faqSection.bottomCtaHref || "#contact"}
-              className="ns-glass-accent inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:border-ns-accent hover:bg-ns-accent hover:text-black"
+              className="ns-glass-accent inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink"
             >
               <span>{contactData.faqSection.bottomCtaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />

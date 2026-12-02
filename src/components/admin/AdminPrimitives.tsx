@@ -200,7 +200,7 @@ export function PublishBar({
           type="button"
           disabled={saving}
           onClick={onPublish}
-          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ns-accent px-4 text-xs font-semibold text-black hover:bg-white disabled:opacity-50"
+          className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ns-accent px-4 text-xs font-semibold text-ns-accent-ink hover:bg-white hover:text-black disabled:opacity-50"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           <span>Save & Publish Live</span>

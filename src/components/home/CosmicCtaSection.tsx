@@ -35,7 +35,7 @@ export function CosmicCtaSection({
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <MagneticButton
             onClick={() => openLeadModal("bottom_cosmic_cta")}
-            className="ns-glass-accent ns-glow-travel inline-flex h-12 items-center gap-2.5 rounded-full px-7 text-sm font-semibold text-white transition hover:bg-ns-accent hover:text-black"
+            className="ns-glass-accent ns-glow-travel inline-flex h-12 items-center gap-2.5 rounded-full px-7 text-sm font-semibold text-white transition hover:bg-ns-accent hover:text-ns-accent-ink"
           >
             <span>{ctaLabel}</span>
             <ArrowRight className="h-4 w-4" />

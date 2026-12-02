@@ -64,7 +64,7 @@ export function Footer({
                 <img
                   src={config.brand.logoUrl}
                   alt={config.brand.agencyName}
-                  className="h-9 w-auto max-w-[160px] object-contain"
+                  className="h-10 w-auto max-w-[170px] object-contain"
                 />
               ) : (
                 <>
@@ -318,7 +318,7 @@ export function Footer({
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="group relative inline-flex h-10 items-center gap-2 rounded-full border border-ns-accent/60 bg-[#F5F3EE] px-6 text-xs font-semibold text-[#080A09] shadow-[0_0_28px_rgba(var(--ns-accent-rgb),0.45),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-ns-accent hover:text-black hover:shadow-[0_0_38px_rgba(var(--ns-accent-rgb),0.7)]"
+              className="group relative inline-flex h-10 items-center gap-2 rounded-full border border-ns-accent/60 bg-[#F5F3EE] px-6 text-xs font-semibold text-[#080A09] shadow-[0_0_28px_rgba(var(--ns-accent-rgb),0.45),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-ns-accent hover:text-ns-accent-ink hover:shadow-[0_0_38px_rgba(var(--ns-accent-rgb),0.7)]"
             >
               <span>Back to top</span>
               <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />

@@ -3,16 +3,20 @@
 @theme inline {
   --color-ns-accent: var(--ns-accent);
   --color-ns-accent-soft: var(--ns-accent-soft);
+  --color-ns-accent-ink: var(--ns-accent-ink);
 }
 
 :root {
   --ns-bg: #000000;
   --ns-surface: #0a0a0a;
   --ns-surface-elevated: #141414;
-  --ns-accent: #2ee59d;
-  --ns-accent-rgb: 46, 229, 157;
+  --ns-accent: #fe0000;
+  --ns-accent-rgb: 254, 0, 0;
+  --ns-accent-ink: #ffffff;
   --ns-accent-soft: color-mix(in srgb, var(--ns-accent) 62%, #ffffff);
   --ns-accent-glow: rgba(var(--ns-accent-rgb), 0.28);
+  --ns-font-primary: var(--font-albert-sans);
+  --ns-font-editorial: var(--font-instrument-serif);
   --ns-text-primary: #ffffff;
   --ns-text-light: #f5f3ee;
   --ns-text-secondary: #d4d6da;
@@ -31,13 +35,13 @@ html {
 body {
   background-color: var(--ns-bg);
   color: var(--ns-text-primary);
-  font-family: var(--font-albert-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--ns-font-primary), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 .font-editorial {
-  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-family: var(--ns-font-editorial), Georgia, serif;
 }
 
 .font-mono-tabular {

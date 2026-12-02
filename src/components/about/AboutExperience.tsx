@@ -479,7 +479,7 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
                       <span
                         className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
                           active
-                            ? "bg-ns-accent text-black"
+                            ? "bg-ns-accent text-ns-accent-ink"
                             : "border border-ns-accent/40 bg-ns-accent/15 text-ns-accent"
                         }`}
                       >

@@ -36,7 +36,7 @@ export function ServiceDetailExperience({
           <div className="mt-8 flex justify-center gap-3">
             <Link
               href={`/contact?service=${encodeURIComponent(service.title)}`}
-              className="ns-glass-accent inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:bg-ns-accent hover:text-black"
+              className="ns-glass-accent inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:bg-ns-accent hover:text-ns-accent-ink"
             >
               <span>Start this service</span>
               <ArrowRight className="h-3.5 w-3.5" />

@@ -76,7 +76,7 @@ export function WorkShowcase({
           </p>
           <a
             href="#case-studies"
-            className="ns-glass-accent ns-glow-travel mt-8 inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:bg-ns-accent hover:text-black"
+            className="ns-glass-accent ns-glow-travel mt-8 inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:bg-ns-accent hover:text-ns-accent-ink"
           >
             <span>See the work</span>
             <ArrowDown className="h-3.5 w-3.5" />
@@ -118,7 +118,7 @@ export function WorkShowcase({
                 onClick={() => selectCategory("all")}
                 className={`h-9 rounded-full px-4 text-xs font-semibold transition ${
                   selectedCat === "all"
-                    ? "bg-ns-accent text-black"
+                    ? "bg-ns-accent text-ns-accent-ink"
                     : "border border-white/10 bg-white/[0.03] text-[#B5BAC2] hover:text-white"
                 }`}
               >
@@ -131,7 +131,7 @@ export function WorkShowcase({
                   onClick={() => selectCategory(c.id)}
                   className={`h-9 rounded-full px-4 text-xs font-semibold transition ${
                     selectedCat === c.id
-                      ? "bg-ns-accent text-black"
+                      ? "bg-ns-accent text-ns-accent-ink"
                       : "border border-white/10 bg-white/[0.03] text-[#B5BAC2] hover:text-white"
                   }`}
                 >

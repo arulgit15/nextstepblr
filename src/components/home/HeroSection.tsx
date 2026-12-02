@@ -82,7 +82,7 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
 
           <MagneticButton
             onClick={() => openLeadModal("homepage_hero")}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-black transition hover:bg-ns-accent"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-black transition hover:bg-ns-accent hover:text-ns-accent-ink"
           >
             <span>Book a strategy call</span>
             <ArrowRight className="h-4 w-4" />

@@ -4,7 +4,13 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArchiveRestore, Check, KeyRound, Plus, Save, Shield, Trash2, UserPlus } from "lucide-react";
 import type { AdminRole, AdminUser, CmsBackup, LegalPageData, SiteConfigData } from "@/types/cms";
-import { BRAND_THEME_PRESETS, hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
+import { BRAND_THEME_PRESETS, getContrastInk, hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
+import {
+  EDITORIAL_FONT_OPTIONS,
+  PRIMARY_FONT_OPTIONS,
+  resolveEditorialFontVar,
+  resolvePrimaryFontVar,
+} from "@/lib/font-catalog";
 import {
   AdminCard,
   ConfirmDialog,
@@ -86,12 +92,21 @@ export function BrandAndSettingsModule({
       const d = await res.json();
       setHasDraft(Boolean(d.hasUnpublishedChanges));
       if (publishNow) {
-        const accent = normalizeHex(config.brand.accentColor, "#2EE59D");
+        const accent = normalizeHex(config.brand.accentColor, "#FE0000");
         document.documentElement.style.setProperty("--ns-accent", accent);
         document.documentElement.style.setProperty("--ns-accent-rgb", hexToRgbTuple(accent));
+        document.documentElement.style.setProperty("--ns-accent-ink", getContrastInk(accent));
         document.documentElement.style.setProperty(
           "--ns-bg",
           normalizeHex(config.brand.backgroundColor, "#000000")
+        );
+        document.documentElement.style.setProperty(
+          "--ns-font-primary",
+          resolvePrimaryFontVar(config.brand.fontPrimary)
+        );
+        document.documentElement.style.setProperty(
+          "--ns-font-editorial",
+          resolveEditorialFontVar(config.brand.fontEditorial)
         );
         router.refresh();
       }
@@ -223,7 +238,7 @@ export function BrandAndSettingsModule({
           title="Prebuilt Website Design Themes"
           description="Switch your entire public website theme — planetary horizon, SVG cables, buttons, and highlights — in one click, or customize any color below."
         >
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {BRAND_THEME_PRESETS.map((preset) => {
               const isSelected =
                 normalizeHex(config.brand.accentColor) ===
@@ -239,8 +254,6 @@ export function BrandAndSettingsModule({
                         ...config.brand,
                         accentColor: preset.accentColor,
                         backgroundColor: preset.backgroundColor,
-                        fontPrimary: preset.fontPrimary,
-                        fontEditorial: preset.fontEditorial,
                       },
                     })
                   }
@@ -266,8 +279,11 @@ export function BrandAndSettingsModule({
                     </div>
                     {isSelected && (
                       <span
-                        className="flex h-5 w-5 items-center justify-center rounded-full text-black"
-                        style={{ backgroundColor: preset.accentColor }}
+                        className="flex h-5 w-5 items-center justify-center rounded-full"
+                        style={{
+                          backgroundColor: preset.accentColor,
+                          color: getContrastInk(preset.accentColor),
+                        }}
                       >
                         <Check className="h-3 w-3" />
                       </span>
@@ -308,19 +324,34 @@ export function BrandAndSettingsModule({
               />
               Live Theme Preview ({normalizeHex(config.brand.accentColor)})
             </span>
-            <h3 className="relative z-10 mt-3 text-lg font-semibold text-white">
+            <h3
+              className="relative z-10 mt-3 text-lg font-semibold text-white"
+              style={{ fontFamily: `${resolvePrimaryFontVar(config.brand.fontPrimary)}, sans-serif` }}
+            >
               {config.brand.agencyName}{" "}
               <span
                 className="italic font-normal"
-                style={{ color: normalizeHex(config.brand.accentColor) }}
+                style={{
+                  color: normalizeHex(config.brand.accentColor),
+                  fontFamily: `${resolveEditorialFontVar(config.brand.fontEditorial)}, Georgia, serif`,
+                }}
               >
                 Growth Studio
               </span>
             </h3>
+            <p
+              className="relative z-10 mt-1 text-[11px] text-zinc-400"
+              style={{ fontFamily: `${resolvePrimaryFontVar(config.brand.fontPrimary)}, sans-serif` }}
+            >
+              {config.brand.fontPrimary} + {config.brand.fontEditorial}
+            </p>
             <div className="relative z-10 mt-4 flex justify-center gap-2">
               <span
-                className="rounded-full px-4 py-1.5 text-xs font-semibold text-black"
-                style={{ backgroundColor: normalizeHex(config.brand.accentColor) }}
+                className="rounded-full px-4 py-1.5 text-xs font-semibold"
+                style={{
+                  backgroundColor: normalizeHex(config.brand.accentColor),
+                  color: getContrastInk(config.brand.accentColor),
+                }}
               >
                 Primary CTA
               </span>
@@ -388,19 +419,31 @@ export function BrandAndSettingsModule({
                 />
               </div>
             </Field>
-            <Field label="Primary Font / Editorial Font">
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  className={inputCls}
-                  value={config.brand.fontPrimary}
-                  onChange={(e) => setConfig({ ...config, brand: { ...config.brand, fontPrimary: e.target.value } })}
-                />
-                <input
-                  className={inputCls}
-                  value={config.brand.fontEditorial}
-                  onChange={(e) => setConfig({ ...config, brand: { ...config.brand, fontEditorial: e.target.value } })}
-                />
-              </div>
+            <Field label="Primary Text Font (Headings & Body)">
+              <select
+                className={inputCls}
+                value={config.brand.fontPrimary}
+                onChange={(e) => setConfig({ ...config, brand: { ...config.brand, fontPrimary: e.target.value } })}
+              >
+                {PRIMARY_FONT_OPTIONS.map((f) => (
+                  <option key={f.name} value={f.name}>
+                    {f.label} — {f.vibe}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Editorial Accent Font (Italic Serif Highlights)">
+              <select
+                className={inputCls}
+                value={config.brand.fontEditorial}
+                onChange={(e) => setConfig({ ...config, brand: { ...config.brand, fontEditorial: e.target.value } })}
+              >
+                {EDITORIAL_FONT_OPTIONS.map((f) => (
+                  <option key={f.name} value={f.name}>
+                    {f.label} — {f.vibe}
+                  </option>
+                ))}
+              </select>
             </Field>
           </div>
         </AdminCard>

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { PlanetaryHorizon } from "@/components/cosmic/PlanetaryHorizon";
 
 export default function LoginPage() {
@@ -52,15 +52,17 @@ export default function LoginPage() {
 
         <div className="ns-glass-accent rounded-[28px] p-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-ns-accent/40 bg-[#0B0F0A] text-ns-accent">
-              <Lock className="h-4 w-4" />
-            </span>
-            <div>
-              <h1 className="text-xl font-semibold text-white">
-                NextStep Studio CMS
+            <img
+              src="/logo/nextstep-header.png"
+              alt="NextStep"
+              className="h-9 w-auto object-contain"
+            />
+            <div className="border-l border-white/10 pl-3">
+              <h1 className="text-base font-semibold text-white">
+                Studio CMS
               </h1>
-              <p className="text-xs text-[#8B919A]">
-                Zero-code admin workspace sign in
+              <p className="text-[11px] text-[#8B919A]">
+                Zero-code admin workspace
               </p>
             </div>
           </div>
@@ -114,7 +116,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ns-accent text-sm font-semibold text-black transition hover:bg-white disabled:opacity-60"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ns-accent text-sm font-semibold text-ns-accent-ink transition hover:bg-white hover:text-black disabled:opacity-60"
             >
               <span>{loading ? "Signing in..." : "Sign in to CMS"}</span>
               <ArrowRight className="h-4 w-4" />

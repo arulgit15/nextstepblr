@@ -89,7 +89,7 @@ export function Navbar({
               <img
                 src={config.brand.logoUrl}
                 alt={config.brand.agencyName}
-                className="h-8 w-auto max-w-[140px] object-contain"
+                className="h-8 w-auto max-w-[140px] object-contain sm:h-9"
               />
             ) : (
               <>
@@ -143,7 +143,7 @@ export function Navbar({
           <div className="hidden items-center gap-3 md:flex">
             <MagneticButton
               onClick={onOpenModal}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white px-5 text-xs font-semibold text-black transition hover:border-ns-accent hover:bg-ns-accent"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white px-5 text-xs font-semibold text-black transition hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink"
             >
               <span>{config.navigation.ctaLabel}</span>
             </MagneticButton>
@@ -285,7 +285,7 @@ export function Navbar({
                   setMobileOpen(false);
                   onOpenModal();
                 }}
-                className="mt-4 flex h-12 w-full items-center justify-center rounded-full bg-ns-accent text-sm font-semibold text-black"
+                className="mt-4 flex h-12 w-full items-center justify-center rounded-full bg-ns-accent text-sm font-semibold text-ns-accent-ink"
               >
                 {config.navigation.ctaLabel}
               </button>

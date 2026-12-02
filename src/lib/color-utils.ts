@@ -1,4 +1,4 @@
-export function normalizeHex(hex: string | undefined | null, fallback = "#2EE59D"): string {
+export function normalizeHex(hex: string | undefined | null, fallback = "#FE0000"): string {
   if (!hex) return fallback;
   const clean = hex.trim();
   if (/^#[0-9a-fA-F]{6}$/.test(clean)) return clean.toUpperCase();
@@ -11,7 +11,7 @@ export function normalizeHex(hex: string | undefined | null, fallback = "#2EE59D
   return fallback;
 }
 
-export function hexToRgbTuple(hex: string | undefined | null, fallback = "46, 229, 157"): string {
+export function hexToRgbTuple(hex: string | undefined | null, fallback = "254, 0, 0"): string {
   const norm = normalizeHex(hex, "");
   if (!norm) return fallback;
   const r = parseInt(norm.slice(1, 3), 16);
@@ -19,6 +19,17 @@ export function hexToRgbTuple(hex: string | undefined | null, fallback = "46, 22
   const b = parseInt(norm.slice(5, 7), 16);
   if ([r, g, b].some(Number.isNaN)) return fallback;
   return `${r}, ${g}, ${b}`;
+}
+
+export function getContrastInk(hex: string | undefined | null): "#000000" | "#FFFFFF" {
+  const norm = normalizeHex(hex, "#FE0000");
+  const channels = [
+    parseInt(norm.slice(1, 3), 16) / 255,
+    parseInt(norm.slice(3, 5), 16) / 255,
+    parseInt(norm.slice(5, 7), 16) / 255,
+  ].map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  return luminance > 0.36 ? "#000000" : "#FFFFFF";
 }
 
 export interface BrandThemePreset {
@@ -32,6 +43,15 @@ export interface BrandThemePreset {
 }
 
 export const BRAND_THEME_PRESETS: BrandThemePreset[] = [
+  {
+    id: "nextstep-crimson",
+    name: "NextStep Logo Red",
+    subtitle: "Signature NextStep crimson brand palette extracted from your logo",
+    accentColor: "#FE0000",
+    backgroundColor: "#000000",
+    fontPrimary: "Albert Sans",
+    fontEditorial: "Instrument Serif",
+  },
   {
     id: "aurora-mint",
     name: "Aurora Mint",

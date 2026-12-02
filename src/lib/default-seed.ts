@@ -21,15 +21,15 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   brand: {
     agencyName: "NextStep",
     tagline: "One studio. Every growth channel.",
-    logoUrl: "/images/nextstep-mark.svg",
-    accentColor: "#2EE59D",
+    logoUrl: "/logo/nextstep-header.png",
+    accentColor: "#FE0000",
     backgroundColor: "#000000",
     fontPrimary: "Albert Sans",
     fontEditorial: "Instrument Serif",
   },
   contact: {
-    email: "hello@nextstep.agency",
-    phone: "+91 98450 72190",
+    email: "nextstepblr@gmail.com",
+    phone: "+91 79 7572 5630",
     address: "42, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038",
     workingHours: "Mon – Sat · 9:30 AM – 7:00 PM IST",
     replySlaText: "We reply within one business day.",
@@ -72,7 +72,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
     watermarkText: "NEXTSTEP",
     socialLinks: [
       { platform: "LinkedIn", url: "https://linkedin.com" },
-      { platform: "Instagram", url: "https://instagram.com" },
+      { platform: "Instagram", url: "https://www.instagram.com/nextstepblr?utm_source=ig_web_button_share_sheet&fqnt=ZDNlZDc0MzIxNw==" },
       { platform: "X", url: "https://x.com" },
       { platform: "YouTube", url: "https://youtube.com" },
     ],
@@ -81,7 +81,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
     siteTitleSuffix: " | NextStep Digital Agency",
     defaultDescription:
       "NextStep is a unified digital agency bringing brand design, fast web engineering, SEO, paid performance, content production, and CRM automation under one roof.",
-    defaultOgImage: "/images/og-nextstep.svg",
+    defaultOgImage: "/images/og-nextstep.png",
     googleAnalyticsId: "",
     metaPixelId: "",
   },
@@ -89,7 +89,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
     enabled: false,
     title: "NextStep Studio Update in Progress",
     message:
-      "We are refreshing our digital showcase. Reach us directly at hello@nextstep.agency.",
+      "We are refreshing our digital showcase. Reach us directly at nextstepblr@gmail.com.",
   },
 };
 
@@ -522,7 +522,7 @@ export const DEFAULT_LEGAL_PAGES: Record<string, LegalPageData> = {
       },
       {
         heading: "3. Data Storage & Security",
-        body: "Enquiries and newsletter preferences are stored securely with strict access controls and encrypted transport. You may request export or deletion of your information at any time by writing to hello@nextstep.agency.",
+        body: "Enquiries and newsletter preferences are stored securely with strict access controls and encrypted transport. You may request export or deletion of your information at any time by writing to nextstepblr@gmail.com.",
       },
     ],
   },
@@ -1757,6 +1757,26 @@ export const DEFAULT_LOCATIONS: LocationItem[] = [
 
 export const DEFAULT_MEDIA_ASSETS: MediaAsset[] = [
   {
+    id: "med-brand-logo",
+    fileName: "nextstep-header.png",
+    url: "/logo/nextstep-header.png",
+    mimeType: "image/png",
+    sizeBytes: 18400,
+    folder: "brand",
+    altText: "NextStep primary header wordmark logo",
+    createdAt: "2026-12-01T09:00:00.000Z",
+  },
+  {
+    id: "med-brand-og",
+    fileName: "og-nextstep.png",
+    url: "/images/og-nextstep.png",
+    mimeType: "image/png",
+    sizeBytes: 42000,
+    folder: "brand",
+    altText: "NextStep OpenGraph social preview card",
+    createdAt: "2026-12-01T09:05:00.000Z",
+  },
+  {
     id: "med-1",
     fileName: "work-saas.svg",
     url: "/images/work-saas.svg",
@@ -1824,7 +1844,7 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
     title: "NextStep — Unified Digital Growth & Brand Engineering Agency",
     description:
       "Brand identity, high-speed Next.js websites, SEO, paid acquisition, and CRM automation under one accountable team.",
-    ogImage: "/images/og-nextstep.svg",
+    ogImage: "/images/og-nextstep.png",
     canonicalUrl: "/",
     robots: "index, follow",
     structuredData: JSON.stringify(
@@ -1844,7 +1864,7 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
     title: "About NextStep — One Team, Full Accountability",
     description:
       "Why we built NextStep to replace fragmented multi-agency workflows with one cohesive growth studio.",
-    ogImage: "/images/og-nextstep.svg",
+    ogImage: "/images/og-nextstep.png",
     canonicalUrl: "/about",
     robots: "index, follow",
     structuredData: "",
@@ -1855,7 +1875,7 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
     title: "Services — 7 Disciplines Under One Roof | NextStep",
     description:
       "Explore NextStep services across Brand & Design, Web & AI, SEO, Paid Ads, Content, UGC, and CRM Software.",
-    ogImage: "/images/og-nextstep.svg",
+    ogImage: "/images/og-nextstep.png",
     canonicalUrl: "/services",
     robots: "index, follow",
     structuredData: "",
@@ -1866,7 +1886,7 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
     title: "Work & Case Studies | NextStep Digital Agency",
     description:
       "Websites, brand systems, UI/UX cockpits, and performance growth campaigns built for ambitious brands.",
-    ogImage: "/images/og-nextstep.svg",
+    ogImage: "/images/og-nextstep.png",
     canonicalUrl: "/work",
     robots: "index, follow",
     structuredData: "",
@@ -1876,7 +1896,7 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
     path: "/team",
     title: "Team — The Minds Behind NextStep",
     description: "Meet the strategists, designers, engineers, and growth leads at NextStep.",
-    ogImage: "/images/og-nextstep.svg",
+    ogImage: "/images/og-nextstep.png",
     canonicalUrl: "/team",
     robots: "index, follow",
     structuredData: "",

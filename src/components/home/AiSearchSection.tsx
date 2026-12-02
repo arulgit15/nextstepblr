@@ -241,7 +241,7 @@ export function AiSearchSection({
             />
             <Link
               href={data.questionsHref || "/contact#faq"}
-              className="relative inline-flex h-11 items-center gap-2 rounded-full border border-ns-accent/45 bg-[#090D0B]/92 px-6 text-xs font-semibold tracking-tight text-white shadow-[0_0_28px_rgba(var(--ns-accent-rgb),0.34)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-ns-accent hover:bg-ns-accent hover:text-black"
+              className="relative inline-flex h-11 items-center gap-2 rounded-full border border-ns-accent/45 bg-[#090D0B]/92 px-6 text-xs font-semibold tracking-tight text-white shadow-[0_0_28px_rgba(var(--ns-accent-rgb),0.34)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink"
             >
               <span>{data.questionsLabel || "Have questions?"}</span>
               <ArrowRight className="h-3.5 w-3.5 text-ns-accent transition-colors group-hover:text-black" />

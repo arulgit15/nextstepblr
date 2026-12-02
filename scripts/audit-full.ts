@@ -40,6 +40,10 @@ async function run() {
     "/login",
     "/sitemap.xml",
     "/robots.txt",
+    "/manifest.webmanifest",
+    "/favicon.ico",
+    "/logo/nextstep-header.png",
+    "/images/og-nextstep.png",
   ];
   for (const r of publicRoutes) {
     const res = await checkStatus(r, 200);
@@ -133,6 +137,14 @@ async function run() {
   console.log("OK: Leads validation, duplicate suppression, 5 statuses, CSV, Newsletter verified");
 
   console.log("=== PHASE D: ADMIN -> PUBLIC CONTENT SYNC ACROSS ALL MODULES ===");
+  // Verify new default red logo theme, contact info, and multi-device OG/icon tags on SSR home
+  const homeBrandCheck = await (await fetch(`${BASE}/`)).text();
+  assert.ok(homeBrandCheck.includes("/logo/nextstep-header.png"), "Header logo missing from homepage");
+  assert.ok(homeBrandCheck.includes("nextstepblr@gmail.com"), "Updated email missing from homepage");
+  assert.ok(homeBrandCheck.includes("+91 79 7572 5630"), "Updated phone missing from homepage");
+  assert.ok(homeBrandCheck.includes("/images/og-nextstep.png"), "PNG OG image tag missing");
+  assert.ok(homeBrandCheck.includes("--ns-font-primary"), "Dynamic primary font CSS var missing");
+
   // 1. SiteConfig Brand + Toggle backup & restore check
   const cfgOrigRes = await fetch(`${BASE}/api/admin/site-config`, { headers: { Cookie: cookie } });
   const cfgOrig = (await cfgOrigRes.json()).published;

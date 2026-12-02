@@ -78,9 +78,11 @@ export function AdminWorkspace({ user }: { user: AdminUser }) {
       >
         <div className="flex h-16 items-center justify-between border-b border-zinc-800 px-5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-ns-accent/40 bg-[#0B0F0A] text-sm font-bold text-ns-accent">
-              N
-            </span>
+            <img
+              src="/icons/favicon-32x32.png"
+              alt="NextStep"
+              className="h-8 w-8 rounded-lg border border-ns-accent/40 object-cover"
+            />
             <div>
               <div className="text-sm font-semibold text-white">NextStep CMS</div>
               <div className="text-[10px] uppercase tracking-wider text-zinc-500">

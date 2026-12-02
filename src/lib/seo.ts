@@ -30,6 +30,12 @@ export function buildPageMetadata(
     openGraph: {
       title,
       description,
+      images: ogImage ? [{ url: ogImage, width: 1200, height: 630, alt: title }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
       images: ogImage ? [ogImage] : undefined,
     },
   };

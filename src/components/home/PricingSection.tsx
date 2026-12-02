@@ -45,7 +45,7 @@ export function PricingSection({
                   type="button"
                   onClick={() => setBilling(tab.key)}
                   className={`relative h-10 rounded-full px-5 text-xs font-semibold transition sm:text-sm ${
-                    active ? "text-black" : "text-[#B5BAC2] hover:text-white"
+                    active ? "text-ns-accent-ink" : "text-[#B5BAC2] hover:text-white"
                   }`}
                 >
                   {active && (
@@ -105,7 +105,7 @@ export function PricingSection({
                         {plan.name}
                       </h3>
                       {plan.badge && (
-                        <span className="rounded-full bg-ns-accent px-3 py-0.5 text-[11px] font-semibold text-black">
+                        <span className="rounded-full bg-ns-accent px-3 py-0.5 text-[11px] font-semibold text-ns-accent-ink">
                           {plan.badge}
                         </span>
                       )}
@@ -141,7 +141,7 @@ export function PricingSection({
                       href={plan.ctaHref || "/contact"}
                       className={`mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-full text-xs font-semibold transition ${
                         plan.isHighlighted
-                          ? "bg-ns-accent text-black hover:bg-white"
+                          ? "bg-ns-accent text-ns-accent-ink hover:bg-white hover:text-black"
                           : "border border-white/12 bg-white/[0.04] text-white hover:border-ns-accent/60 hover:bg-white/10"
                       }`}
                     >
