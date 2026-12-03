@@ -9,6 +9,7 @@ import type {
   ServiceItem,
   SiteConfigData,
 } from "@/types/cms";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 export function Footer({
   config,
@@ -59,14 +60,11 @@ export function Footer({
         <div className="grid grid-cols-1 gap-10 pb-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <img
-                src={
-                  config.brand.logoUrl &&
-                  config.brand.logoUrl !== "/images/nextstep-mark.svg"
-                    ? config.brand.logoUrl
-                    : "/logo/nextstep-header.png"
-                }
-                alt={config.brand.agencyName}
+              <BrandLogo
+                logoUrl={config.brand.logoUrl}
+                agencyName={config.brand.agencyName}
+                width={152}
+                height={70}
                 className="h-10 w-auto max-w-[175px] object-contain"
               />
             </Link>
@@ -172,7 +170,7 @@ export function Footer({
           {/* Newsletter Card */}
           <div className="lg:col-span-4">
             <div className="ns-glass rounded-[20px] p-5 sm:p-6">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ns-accent">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
                 Join us
               </span>
               <h3 className="mt-2 text-lg font-semibold leading-snug text-white">
@@ -287,12 +285,24 @@ export function Footer({
 
         {/* Giant Watermark + Light-Beam Back to Top */}
         <div className="relative mt-4 flex flex-col items-center border-t border-white/8 pt-10">
-          <div
+          <svg
             aria-hidden="true"
-            className="pointer-events-none select-none text-center text-[15vw] font-bold leading-none tracking-[-0.04em] text-white/[0.04] sm:text-[130px] lg:text-[180px]"
+            role="presentation"
+            viewBox="0 0 1200 180"
+            className="pointer-events-none h-auto w-full max-w-[1100px] select-none"
           >
-            {config.footer.watermarkText}
-          </div>
+            <text
+              x="50%"
+              y="142"
+              textAnchor="middle"
+              fill="rgba(255,255,255,0.045)"
+              fontSize="162"
+              fontWeight="700"
+              letterSpacing="-5"
+            >
+              {config.footer.watermarkText}
+            </text>
+          </svg>
 
           <div className="relative mt-4 flex w-full items-center justify-center py-4">
             <div

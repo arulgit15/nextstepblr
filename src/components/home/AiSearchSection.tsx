@@ -34,14 +34,21 @@ export function AiSearchSection({
   const windowScale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
 
   const [activeIdx, setActiveIdx] = useState(0);
-  const [typedQuestion, setTypedQuestion] = useState("");
-  const [typedAnswer, setTypedAnswer] = useState("");
+  const firstEntry = data.entries[0];
+  const [typedQuestion, setTypedQuestion] = useState(firstEntry?.question || "");
+  const [typedAnswer, setTypedAnswer] = useState(firstEntry?.answer || "");
   const [isWriting, setIsWriting] = useState(false);
+  const initialRenderRef = useRef(true);
 
-  const activeEntry = data.entries[activeIdx] || data.entries[0];
+  const activeEntry = data.entries[activeIdx] || firstEntry;
 
   useEffect(() => {
-    if (!activeEntry || !inView) return;
+    if (!activeEntry) return;
+    if (initialRenderRef.current) {
+      initialRenderRef.current = false;
+      return;
+    }
+    if (!inView) return;
     setTypedQuestion("");
     setTypedAnswer("");
     setIsWriting(false);

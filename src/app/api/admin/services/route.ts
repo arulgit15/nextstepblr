@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import {
   deleteService,
   deleteServiceCategory,
@@ -28,11 +28,13 @@ export async function POST(req: Request) {
     const body = await req.json();
     if (body.kind === "category") {
       const category = await upsertServiceCategory(body.data);
+      revalidateTag("cms");
       revalidatePath("/services");
       revalidatePath("/", "layout");
       return NextResponse.json({ category }, { status: 201 });
     }
     const service = await upsertService(body.data);
+    revalidateTag("cms");
     revalidatePath("/services");
     revalidatePath(`/services/${service.slug}`);
     return NextResponse.json({ service }, { status: 201 });
@@ -44,6 +46,7 @@ export async function PUT(req: Request) {
     const body = await req.json();
     if (body.kind === "category") {
       const category = await upsertServiceCategory(body.data);
+      revalidateTag("cms");
       revalidatePath("/services");
       revalidatePath("/", "layout");
       return NextResponse.json({ category });
@@ -56,6 +59,7 @@ export async function PUT(req: Request) {
           await upsertService({ ...existing, sortOrder: item.sortOrder });
         }
       }
+      revalidateTag("cms");
       revalidatePath("/services");
       return NextResponse.json({ ok: true });
     }
@@ -66,6 +70,7 @@ export async function PUT(req: Request) {
       ? (await listServices(true)).find((s) => s.id === body.data.id)
       : undefined;
     const service = await upsertService(body.data);
+    revalidateTag("cms");
     revalidatePath("/services");
     revalidatePath("/sitemap.xml");
     if (previous && previous.slug !== service.slug) {
@@ -89,6 +94,7 @@ export async function DELETE(req: Request) {
     } else {
       await deleteService(id);
     }
+    revalidateTag("cms");
     revalidatePath("/services");
     return NextResponse.json({ ok: true });
   });

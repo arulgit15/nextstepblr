@@ -41,11 +41,9 @@ export function ArchitectureFlow({
   });
 
   const leftCablesProgress = useTransform(scrollYProgress, [0.05, 0.45], [0, 1]);
-  const centerHubOpacity = useTransform(scrollYProgress, [0.32, 0.56], [0.22, 1]);
-  const centerHubScale = useTransform(scrollYProgress, [0.32, 0.56], [0.95, 1]);
+  const centerHubScale = useTransform(scrollYProgress, [0.32, 0.56], [0.96, 1]);
   const rightCablesProgress = useTransform(scrollYProgress, [0.48, 0.82], [0, 1]);
-  const rightCardOpacity = useTransform(scrollYProgress, [0.58, 0.92], [0.18, 1]);
-  const rightCardX = useTransform(scrollYProgress, [0.58, 0.92], [20, 0]);
+  const rightCardX = useTransform(scrollYProgress, [0.58, 0.92], [18, 0]);
 
   useEffect(() => {
     if (!inView || userInteracted || prefersReduced) return;
@@ -234,7 +232,7 @@ export function ArchitectureFlow({
               style={
                 prefersReduced
                   ? undefined
-                  : { opacity: centerHubOpacity, scale: centerHubScale }
+                  : { scale: centerHubScale }
               }
               className="ns-glass-accent ns-glow-travel relative z-10 inline-flex items-center gap-2.5 rounded-[16px] px-4 py-3"
             >
@@ -242,8 +240,8 @@ export function ArchitectureFlow({
               <span className="text-xs font-semibold text-white">
                 {data.centerTopLabel}
               </span>
-              <ArrowRight className="h-3.5 w-3.5 text-ns-accent" />
-              <span className="rounded-lg bg-ns-accent/20 px-2.5 py-1 text-xs font-semibold text-ns-accent">
+              <ArrowRight className="h-3.5 w-3.5 text-ns-accent-soft" />
+              <span className="rounded-lg bg-ns-accent/20 px-2.5 py-1 text-xs font-semibold text-ns-accent-soft">
                 {data.centerBottomLabel}
               </span>
               <span className="h-2 w-2 rounded-full bg-ns-accent shadow-[0_0_8px_var(--ns-accent)]" />
@@ -255,7 +253,7 @@ export function ArchitectureFlow({
             style={
               prefersReduced
                 ? undefined
-                : { opacity: rightCardOpacity, x: rightCardX }
+                : { x: rightCardX }
             }
             className="ns-glass relative z-10 rounded-[24px] p-3.5 sm:p-4 lg:col-span-4"
           >
@@ -283,8 +281,8 @@ export function ArchitectureFlow({
                   <span className="text-sm font-semibold text-white">
                     {data.customerSeeBrand}
                   </span>
-                  <div className="flex items-center gap-1 text-xs text-ns-accent">
-                    <Star className="h-3.5 w-3.5 fill-ns-accent" />
+                  <div className="flex items-center gap-1 text-xs text-ns-accent-soft">
+                    <Star className="h-3.5 w-3.5 fill-ns-accent text-ns-accent" />
                     <span className="font-mono-tabular font-semibold">
                       {data.customerSeeRating}
                     </span>
@@ -292,10 +290,10 @@ export function ArchitectureFlow({
                 </div>
                 <div className="mt-2.5 flex gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-[#D4D6DA]">
-                    <Phone className="h-3 w-3 text-ns-accent" />
+                    <Phone className="h-3 w-3 text-ns-accent-soft" />
                     Call
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-ns-accent/45 bg-ns-accent/15 px-2.5 py-1 text-[11px] font-medium text-ns-accent">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-ns-accent/45 bg-ns-accent/15 px-2.5 py-1 text-[11px] font-medium text-ns-accent-soft">
                     <MessageCircle className="h-3 w-3" />
                     WhatsApp
                   </span>
@@ -317,7 +315,7 @@ export function ArchitectureFlow({
                   <span className="h-1.5 w-1.5 rounded-full bg-amber-400/70" />
                   <span className="h-1.5 w-1.5 rounded-full bg-ns-accent" />
                 </div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ns-accent">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ns-accent-soft">
                   {data.youGetTitle}
                 </span>
               </div>

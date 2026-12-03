@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import {
   deleteIndustry,
   deleteLocation,
@@ -33,19 +33,24 @@ export async function PUT(req: Request) {
     const body = await req.json();
     if (body.kind === "industry") {
       const industry = await upsertIndustry(body.data);
+      revalidateTag("cms");
       revalidatePath(`/industries/${industry.slug}`);
       revalidatePath("/sitemap.xml");
-      revalidatePath("/", "layout");
+      revalidateTag("cms");
+    revalidatePath("/", "layout");
       return NextResponse.json({ industry });
     }
     if (body.kind === "location") {
       const location = await upsertLocation(body.data);
+      revalidateTag("cms");
       revalidatePath(`/locations/${location.slug}`);
       revalidatePath("/sitemap.xml");
-      revalidatePath("/", "layout");
+      revalidateTag("cms");
+    revalidatePath("/", "layout");
       return NextResponse.json({ location });
     }
     const entry = await upsertSeoEntry(body.data);
+    revalidateTag("cms");
     revalidatePath(entry.path);
     revalidatePath("/sitemap.xml");
     return NextResponse.json({ entry });
@@ -67,6 +72,7 @@ export async function DELETE(req: Request) {
     } else {
       await deleteSeoEntry(id);
     }
+    revalidateTag("cms");
     revalidatePath("/", "layout");
     return NextResponse.json({ ok: true });
   });

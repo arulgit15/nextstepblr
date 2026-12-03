@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
 
 interface Particle {
   x: number;
@@ -21,34 +20,43 @@ export function PlanetaryHorizon({
   intensity?: "subtle" | "normal" | "strong";
   className?: string;
 }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const prefersReduced = useReducedMotion();
   const glowOpacity =
     intensity === "strong" ? 0.58 : intensity === "subtle" ? 0.25 : 0.42;
 
   useEffect(() => {
+    const wrapper = wrapperRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!wrapper || !canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     let rafId = 0;
+    let idleId = 0;
+    let timerId = 0;
+    let isVisible = true;
+    let disposed = false;
     let width = 0;
     let height = 0;
     const particles: Particle[] = [];
-    const count = intensity === "strong" ? 95 : intensity === "subtle" ? 40 : 65;
 
     function getAccentRgb(): string {
-      if (!canvas) return "46, 229, 157";
+      if (!canvas) return "254, 0, 0";
       const val = getComputedStyle(canvas)
         .getPropertyValue("--ns-accent-rgb")
         .trim();
-      return val || "46, 229, 157";
+      return val || "254, 0, 0";
     }
 
     function resize() {
       if (!canvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isMobile = window.innerWidth < 768;
+      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       canvas.width = width * dpr;
@@ -56,28 +64,15 @@ export function PlanetaryHorizon({
       ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    resize();
-    window.addEventListener("resize", resize);
-
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * (width || 1200),
-        y: Math.random() * (height || 700),
-        vx: (Math.random() - 0.5) * 0.14,
-        vy: -0.08 - Math.random() * 0.22,
-        r: 0.65 + Math.random() * 1.4,
-        alpha: 0.18 + Math.random() * 0.55,
-        accent: Math.random() > 0.35,
-        phase: Math.random() * Math.PI * 2,
-      });
-    }
-
     let t = 0;
+    let cachedAccentRgb = "254, 0, 0";
     function render() {
-      if (!ctx) return;
+      if (!ctx || disposed || !isVisible) {
+        rafId = 0;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       t += 0.012;
-      const accentRgb = getAccentRgb();
 
       for (const p of particles) {
         if (!prefersReduced) {
@@ -96,26 +91,117 @@ export function PlanetaryHorizon({
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.accent
-          ? `rgba(${accentRgb}, ${finalAlpha})`
+          ? `rgba(${cachedAccentRgb}, ${finalAlpha})`
           : `rgba(255, 255, 255, ${finalAlpha * 0.8})`;
         ctx.fill();
       }
 
-      if (!prefersReduced) {
+      if (!prefersReduced && isVisible) {
         rafId = requestAnimationFrame(render);
       }
     }
 
-    render();
+    function startParticles() {
+      if (disposed) return;
+      resize();
+      cachedAccentRgb = getAccentRgb();
+      const isMobile = window.innerWidth < 768;
+      const count = isMobile
+        ? intensity === "strong"
+          ? 28
+          : 18
+        : intensity === "strong"
+        ? 80
+        : intensity === "subtle"
+        ? 38
+        : 58;
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * (width || 1200),
+          y: Math.random() * (height || 700),
+          vx: (Math.random() - 0.5) * 0.14,
+          vy: -0.08 - Math.random() * 0.22,
+          r: 0.65 + Math.random() * 1.4,
+          alpha: 0.18 + Math.random() * 0.55,
+          accent: Math.random() > 0.35,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      if (isMobile || prefersReduced) {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.accent
+            ? `rgba(${cachedAccentRgb}, ${p.alpha})`
+            : `rgba(255, 255, 255, ${p.alpha * 0.8})`;
+          ctx.fill();
+        }
+        return;
+      }
+
+      if (isVisible) {
+        render();
+      }
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isVisible = Boolean(entry?.isIntersecting);
+        if (
+          isVisible &&
+          particles.length > 0 &&
+          window.innerWidth >= 768 &&
+          !prefersReduced &&
+          !rafId
+        ) {
+          rafId = requestAnimationFrame(render);
+        } else if (!isVisible && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(wrapper);
+
+    window.addEventListener("resize", resize);
+    if (window.innerWidth < 768) {
+      timerId = window.setTimeout(startParticles, 60);
+    } else {
+      const ric = (
+        window as Window & {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+          cancelIdleCallback?: (id: number) => void;
+        }
+      ).requestIdleCallback;
+
+      if (ric) {
+        idleId = ric(startParticles, { timeout: 600 });
+      } else {
+        timerId = window.setTimeout(startParticles, 200);
+      }
+    }
 
     return () => {
+      disposed = true;
+      observer.disconnect();
       cancelAnimationFrame(rafId);
+      if (timerId) window.clearTimeout(timerId);
+      const cic = (window as Window & { cancelIdleCallback?: (id: number) => void })
+        .cancelIdleCallback;
+      if (idleId && cic) cic(idleId);
       window.removeEventListener("resize", resize);
     };
-  }, [intensity, prefersReduced]);
+  }, [intensity]);
 
   return (
     <div
+      ref={wrapperRef}
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getCmsPage, getContactPage, publishCmsPage, saveCmsPage } from "@/lib/cms";
 import { withAdmin } from "@/lib/api-helpers";
 
@@ -29,6 +29,7 @@ export async function PUT(
     const body = await req.json();
     const publishNow = body.publishNow !== false;
     await saveCmsPage(slug, body.data, publishNow);
+    revalidateTag("cms");
     revalidatePath(slug === "home" ? "/" : `/${slug}`);
     return NextResponse.json({ ok: true, hasUnpublishedChanges: !publishNow });
   });
@@ -41,6 +42,7 @@ export async function POST(
   return withAdmin("editor", async () => {
     const { slug } = await context.params;
     await publishCmsPage(slug);
+    revalidateTag("cms");
     revalidatePath(slug === "home" ? "/" : `/${slug}`);
     return NextResponse.json({ ok: true, hasUnpublishedChanges: false });
   });

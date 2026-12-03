@@ -113,7 +113,12 @@ body {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  animation: ns-glow-rotate 4.5s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .ns-glow-travel::before {
+    animation: ns-glow-rotate 4.5s linear infinite;
+  }
 }
 
 .ns-input {

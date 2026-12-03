@@ -1,56 +1,10 @@
 import type { Metadata } from "next";
 import type React from "react";
-import {
-  Albert_Sans,
-  Cormorant_Garamond,
-  DM_Sans,
-  Fraunces,
-  Instrument_Serif,
-  JetBrains_Mono,
-  Lora,
-  Manrope,
-  Outfit,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-  Space_Grotesk,
-  Syne,
-} from "next/font/google";
 import "./globals.css";
 import { getSiteConfig } from "@/lib/cms";
 import { getContrastInk, hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
 import { resolveEditorialFontVar, resolvePrimaryFontVar } from "@/lib/font-catalog";
-
-const albertSans = Albert_Sans({ subsets: ["latin"], variable: "--font-albert-sans", display: "swap" });
-const plusJakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-plus-jakarta", display: "swap" });
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
-const syne = Syne({ subsets: ["latin"], variable: "--font-syne", display: "swap" });
-
-const instrumentSerif = Instrument_Serif({ subsets: ["latin"], weight: ["400"], style: ["normal", "italic"], variable: "--font-instrument-serif", display: "swap" });
-const playfairDisplay = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-playfair-display", display: "swap" });
-const cormorantGaramond = Cormorant_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-cormorant-garamond", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap" });
-const lora = Lora({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-lora", display: "swap" });
-
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono", display: "swap" });
-
-const FONT_VARS_CLASS = [
-  albertSans.variable,
-  plusJakarta.variable,
-  spaceGrotesk.variable,
-  manrope.variable,
-  dmSans.variable,
-  outfit.variable,
-  syne.variable,
-  instrumentSerif.variable,
-  playfairDisplay.variable,
-  cormorantGaramond.variable,
-  fraunces.variable,
-  lora.variable,
-  jetbrainsMono.variable,
-].join(" ");
+import { getActiveFontClasses } from "@/lib/fonts";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { data: config } = await getSiteConfig();
@@ -103,11 +57,15 @@ export default async function RootLayout({
   const bg = normalizeHex(config.brand.backgroundColor, "#000000");
   const primaryFontVar = resolvePrimaryFontVar(config.brand.fontPrimary);
   const editorialFontVar = resolveEditorialFontVar(config.brand.fontEditorial);
+  const activeFontClasses = getActiveFontClasses(
+    config.brand.fontPrimary,
+    config.brand.fontEditorial
+  );
 
   return (
     <html
       lang="en"
-      className={FONT_VARS_CLASS}
+      className={activeFontClasses}
       style={
         {
           "--ns-accent": accent,

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import {
   createBackupSnapshot,
   listBackups,
@@ -24,6 +24,7 @@ export async function POST(req: Request) {
           { status: 404 }
         );
       }
+      revalidateTag("cms");
       revalidatePath("/", "layout");
       return NextResponse.json({ ok: true });
     }

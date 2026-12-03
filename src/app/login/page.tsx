@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { PlanetaryHorizon } from "@/components/cosmic/PlanetaryHorizon";
 
 export default function LoginPage() {
@@ -50,9 +51,11 @@ export default function LoginPage() {
 
         <div className="ns-glass-accent rounded-[28px] p-8">
           <div className="flex items-center gap-3">
-            <img
-              src="/logo/nextstep-header.png"
-              alt="NextStep"
+            <BrandLogo
+              agencyName="NextStep"
+              width={122}
+              height={56}
+              priority
               className="h-9 w-auto object-contain"
             />
             <div className="border-l border-white/10 pl-3">

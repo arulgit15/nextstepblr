@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import {
   deletePortfolioCategory,
   deletePortfolioProject,
@@ -28,10 +28,12 @@ export async function POST(req: Request) {
     const body = await req.json();
     if (body.kind === "category") {
       const category = await upsertPortfolioCategory(body.data);
-      revalidatePath("/work");
+      revalidateTag("cms");
+    revalidatePath("/work");
       return NextResponse.json({ category }, { status: 201 });
     }
     const project = await upsertPortfolioProject(body.data);
+    revalidateTag("cms");
     revalidatePath("/work");
     return NextResponse.json({ project }, { status: 201 });
   });
@@ -42,7 +44,8 @@ export async function PUT(req: Request) {
     const body = await req.json();
     if (body.kind === "category") {
       const category = await upsertPortfolioCategory(body.data);
-      revalidatePath("/work");
+      revalidateTag("cms");
+    revalidatePath("/work");
       return NextResponse.json({ category });
     }
     if (body.kind === "reorder" && Array.isArray(body.items)) {
@@ -53,10 +56,12 @@ export async function PUT(req: Request) {
           await upsertPortfolioProject({ ...existing, sortOrder: item.sortOrder });
         }
       }
-      revalidatePath("/work");
+      revalidateTag("cms");
+    revalidatePath("/work");
       return NextResponse.json({ ok: true });
     }
     const project = await upsertPortfolioProject(body.data);
+    revalidateTag("cms");
     revalidatePath("/work");
     return NextResponse.json({ project });
   });
@@ -75,6 +80,7 @@ export async function DELETE(req: Request) {
     } else {
       await deletePortfolioProject(id);
     }
+    revalidateTag("cms");
     revalidatePath("/work");
     return NextResponse.json({ ok: true });
   });

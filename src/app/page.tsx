@@ -1,17 +1,33 @@
 import React from "react";
 import type { Metadata } from "next";
+import dynamicImport from "next/dynamic";
 import { getHomePage, listPricingPlans } from "@/lib/cms";
 import { getPublicShellData } from "@/lib/public-data";
 import { buildPageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { HeroSection } from "@/components/home/HeroSection";
-import { ServicesMosaic } from "@/components/home/ServicesMosaic";
-import { LaunchTimeline } from "@/components/home/LaunchTimeline";
-import { ArchitectureFlow } from "@/components/home/ArchitectureFlow";
-import { PricingSection } from "@/components/home/PricingSection";
-import { CoreSection } from "@/components/home/CoreSection";
-import { AiSearchSection } from "@/components/home/AiSearchSection";
-import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
+
+const ServicesMosaic = dynamicImport(() =>
+  import("@/components/home/ServicesMosaic").then((m) => m.ServicesMosaic)
+);
+const LaunchTimeline = dynamicImport(() =>
+  import("@/components/home/LaunchTimeline").then((m) => m.LaunchTimeline)
+);
+const ArchitectureFlow = dynamicImport(() =>
+  import("@/components/home/ArchitectureFlow").then((m) => m.ArchitectureFlow)
+);
+const PricingSection = dynamicImport(() =>
+  import("@/components/home/PricingSection").then((m) => m.PricingSection)
+);
+const CoreSection = dynamicImport(() =>
+  import("@/components/home/CoreSection").then((m) => m.CoreSection)
+);
+const AiSearchSection = dynamicImport(() =>
+  import("@/components/home/AiSearchSection").then((m) => m.AiSearchSection)
+);
+const CosmicCtaSection = dynamicImport(() =>
+  import("@/components/home/CosmicCtaSection").then((m) => m.CosmicCtaSection)
+);
 
 export const dynamic = "force-dynamic";
 

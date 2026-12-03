@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import {
   deleteTeamMember,
   listTeamMembers,
@@ -17,6 +17,7 @@ export async function POST(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     const member = await upsertTeamMember(body.data);
+    revalidateTag("cms");
     revalidatePath("/team");
     return NextResponse.json({ member }, { status: 201 });
   });
@@ -33,10 +34,12 @@ export async function PUT(req: Request) {
           await upsertTeamMember({ ...existing, sortOrder: item.sortOrder });
         }
       }
-      revalidatePath("/team");
+      revalidateTag("cms");
+    revalidatePath("/team");
       return NextResponse.json({ ok: true });
     }
     const member = await upsertTeamMember(body.data);
+    revalidateTag("cms");
     revalidatePath("/team");
     return NextResponse.json({ member });
   });
@@ -50,6 +53,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "ID required" }, { status: 400 });
     }
     await deleteTeamMember(id);
+    revalidateTag("cms");
     revalidatePath("/team");
     return NextResponse.json({ ok: true });
   });

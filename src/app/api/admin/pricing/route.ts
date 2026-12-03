@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import {
   deletePricingPlan,
   listPricingPlans,
@@ -17,6 +17,7 @@ export async function POST(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     const plan = await upsertPricingPlan(body.data);
+    revalidateTag("cms");
     revalidatePath("/");
     return NextResponse.json({ plan }, { status: 201 });
   });
@@ -26,6 +27,7 @@ export async function PUT(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
     const plan = await upsertPricingPlan(body.data);
+    revalidateTag("cms");
     revalidatePath("/");
     return NextResponse.json({ plan });
   });
@@ -39,6 +41,7 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: "ID required" }, { status: 400 });
     }
     await deletePricingPlan(id);
+    revalidateTag("cms");
     revalidatePath("/");
     return NextResponse.json({ ok: true });
   });

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Sparkles, X } from "lucide-react";
 import type { SiteConfigData } from "@/types/cms";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { NS_EASE } from "@/components/motion/MotionPrimitives";
 
 export function LeadModal({
@@ -101,14 +102,11 @@ export function LeadModal({
 
             {/* Brand mark */}
             <div className="mb-4 flex justify-center">
-              <img
-                src={
-                  config.brand.logoUrl &&
-                  config.brand.logoUrl !== "/images/nextstep-mark.svg"
-                    ? config.brand.logoUrl
-                    : "/logo/nextstep-header.png"
-                }
-                alt={config.brand.agencyName}
+              <BrandLogo
+                logoUrl={config.brand.logoUrl}
+                agencyName={config.brand.agencyName}
+                width={122}
+                height={56}
                 className="h-8 w-auto max-w-[150px] object-contain"
               />
             </div>

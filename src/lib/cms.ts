@@ -1,4 +1,6 @@
 import crypto from "node:crypto";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { getDb } from "@/lib/db/sqlite-db";
 import { getReadySupabase } from "@/lib/db/supabase-backend";
 import { DEFAULT_CONTACT_PAGE, DEFAULT_SITE_CONFIG } from "@/lib/default-seed";
@@ -27,6 +29,23 @@ import type {
   TeamPageData,
 } from "@/types/cms";
 
+function cachedPublished<TArgs extends unknown[], TRes>(
+  fn: (...args: TArgs) => Promise<TRes>,
+  keyParts: string[]
+): (...args: TArgs) => Promise<TRes> {
+  const cachedFn = unstable_cache(fn, keyParts, {
+    revalidate: 15,
+    tags: ["cms"],
+  });
+  return async (...args: TArgs) => {
+    try {
+      return await cachedFn(...args);
+    } catch {
+      return fn(...args);
+    }
+  };
+}
+
 function safeParse<T>(val: unknown, fallback: T): T {
   if (val === null || val === undefined) return fallback;
   if (typeof val !== "string") return val as T;
@@ -40,55 +59,84 @@ function safeParse<T>(val: unknown, fallback: T): T {
 // ============================================================================
 // Site Config (Draft / Published)
 // ============================================================================
+const readPublishedSiteConfig = cachedPublished(
+  async () => readSiteConfigDirect(false),
+  ["cms-site-config-published"]
+);
+
+const readSiteConfigCached = cache(
+  async (
+    draft: boolean
+  ): Promise<{
+    data: SiteConfigData;
+    hasUnpublishedChanges: boolean;
+    updatedAt: string;
+    publishedAt: string;
+  }> => {
+    return draft ? readSiteConfigDirect(true) : readPublishedSiteConfig();
+  }
+);
+
+async function readSiteConfigDirect(
+  draft: boolean
+): Promise<{
+  data: SiteConfigData;
+  hasUnpublishedChanges: boolean;
+  updatedAt: string;
+  publishedAt: string;
+}> {
+    const sb = await getReadySupabase();
+    if (sb) {
+      const { data: row } = await sb
+        .from("site_config")
+        .select("published_data, draft_data, has_unpublished_changes, updated_at, published_at")
+        .eq("id", "default")
+        .maybeSingle();
+
+      if (row) {
+        const picked = draft ? row.draft_data : row.published_data;
+        return {
+          data: safeParse<SiteConfigData>(picked, DEFAULT_SITE_CONFIG),
+          hasUnpublishedChanges: Boolean(row.has_unpublished_changes),
+          updatedAt: String(row.updated_at || new Date().toISOString()),
+          publishedAt: String(row.published_at || new Date().toISOString()),
+        };
+      }
+    }
+
+    const db = getDb();
+    const row = db
+      .prepare(
+        `SELECT published_data, draft_data, has_unpublished_changes, updated_at, published_at
+         FROM site_config WHERE id = 'default'`
+      )
+      .get() as {
+      published_data: string;
+      draft_data: string;
+      has_unpublished_changes: number;
+      updated_at: string;
+      published_at: string;
+    };
+
+    const data = draft
+      ? JSON.parse(row.draft_data)
+      : JSON.parse(row.published_data);
+
+    return {
+      data,
+      hasUnpublishedChanges: Boolean(row.has_unpublished_changes),
+      updatedAt: row.updated_at,
+      publishedAt: row.published_at,
+    };
+}
+
 export async function getSiteConfig(options?: { draft?: boolean }): Promise<{
   data: SiteConfigData;
   hasUnpublishedChanges: boolean;
   updatedAt: string;
   publishedAt: string;
 }> {
-  const sb = await getReadySupabase();
-  if (sb) {
-    const { data: row } = await sb
-      .from("site_config")
-      .select("published_data, draft_data, has_unpublished_changes, updated_at, published_at")
-      .eq("id", "default")
-      .maybeSingle();
-
-    if (row) {
-      const picked = options?.draft ? row.draft_data : row.published_data;
-      return {
-        data: safeParse<SiteConfigData>(picked, DEFAULT_SITE_CONFIG),
-        hasUnpublishedChanges: Boolean(row.has_unpublished_changes),
-        updatedAt: String(row.updated_at || new Date().toISOString()),
-        publishedAt: String(row.published_at || new Date().toISOString()),
-      };
-    }
-  }
-
-  const db = getDb();
-  const row = db
-    .prepare(
-      `SELECT published_data, draft_data, has_unpublished_changes, updated_at, published_at
-       FROM site_config WHERE id = 'default'`
-    )
-    .get() as {
-    published_data: string;
-    draft_data: string;
-    has_unpublished_changes: number;
-    updated_at: string;
-    published_at: string;
-  };
-
-  const data = options?.draft
-    ? JSON.parse(row.draft_data)
-    : JSON.parse(row.published_data);
-
-  return {
-    data,
-    hasUnpublishedChanges: Boolean(row.has_unpublished_changes),
-    updatedAt: row.updated_at,
-    publishedAt: row.published_at,
-  };
+  return readSiteConfigCached(Boolean(options?.draft));
 }
 
 export async function saveSiteConfig(data: SiteConfigData, publishNow = true) {
@@ -176,6 +224,92 @@ export async function publishSiteConfig() {
 // ============================================================================
 // CMS Pages (home, about, team, contact, legal)
 // ============================================================================
+const readPublishedCmsPage = cachedPublished(
+  async (slug: string) => readCmsPageDirect(slug, false),
+  ["cms-page-published"]
+);
+
+const readCmsPageCached = cache(
+  async (
+    slug: string,
+    draft: boolean
+  ): Promise<{
+    slug: string;
+    title: string;
+    data: unknown;
+    hasUnpublishedChanges: boolean;
+    status: PublishStatus;
+    updatedAt: string;
+    publishedAt: string;
+  } | null> => {
+    return draft ? readCmsPageDirect(slug, true) : readPublishedCmsPage(slug);
+  }
+);
+
+async function readCmsPageDirect(
+  slug: string,
+  draft: boolean
+): Promise<{
+  slug: string;
+  title: string;
+  data: unknown;
+  hasUnpublishedChanges: boolean;
+  status: PublishStatus;
+  updatedAt: string;
+  publishedAt: string;
+} | null> {
+    const sb = await getReadySupabase();
+    if (sb) {
+      const { data: row } = await sb
+        .from("cms_pages")
+        .select("slug, title, published_data, draft_data, has_unpublished_changes, status, updated_at, published_at")
+        .eq("slug", slug)
+        .maybeSingle();
+      if (!row) return null;
+      const raw = draft ? row.draft_data : row.published_data;
+      return {
+        slug: String(row.slug),
+        title: String(row.title),
+        data: safeParse<unknown>(raw, {}),
+        hasUnpublishedChanges: Boolean(row.has_unpublished_changes),
+        status: (row.status as PublishStatus) || "published",
+        updatedAt: String(row.updated_at),
+        publishedAt: String(row.published_at),
+      };
+    }
+
+    const db = getDb();
+    const row = db
+      .prepare(
+        `SELECT slug, title, published_data, draft_data, has_unpublished_changes, status, updated_at, published_at
+         FROM cms_pages WHERE slug = ?`
+      )
+      .get(slug) as
+      | {
+          slug: string;
+          title: string;
+          published_data: string;
+          draft_data: string;
+          has_unpublished_changes: number;
+          status: PublishStatus;
+          updated_at: string;
+          published_at: string;
+        }
+      | undefined;
+
+    if (!row) return null;
+
+    return {
+      slug: row.slug,
+      title: row.title,
+      data: draft ? JSON.parse(row.draft_data) : JSON.parse(row.published_data),
+      hasUnpublishedChanges: Boolean(row.has_unpublished_changes),
+      status: row.status,
+      updatedAt: row.updated_at,
+      publishedAt: row.published_at,
+    };
+}
+
 export async function getCmsPage<T>(
   slug: string,
   options?: { draft?: boolean }
@@ -188,57 +322,16 @@ export async function getCmsPage<T>(
   updatedAt: string;
   publishedAt: string;
 } | null> {
-  const sb = await getReadySupabase();
-  if (sb) {
-    const { data: row } = await sb
-      .from("cms_pages")
-      .select("slug, title, published_data, draft_data, has_unpublished_changes, status, updated_at, published_at")
-      .eq("slug", slug)
-      .maybeSingle();
-    if (!row) return null;
-    const raw = options?.draft ? row.draft_data : row.published_data;
-    return {
-      slug: String(row.slug),
-      title: String(row.title),
-      data: safeParse<T>(raw, {} as T),
-      hasUnpublishedChanges: Boolean(row.has_unpublished_changes),
-      status: (row.status as PublishStatus) || "published",
-      updatedAt: String(row.updated_at),
-      publishedAt: String(row.published_at),
-    };
-  }
-
-  const db = getDb();
-  const row = db
-    .prepare(
-      `SELECT slug, title, published_data, draft_data, has_unpublished_changes, status, updated_at, published_at
-       FROM cms_pages WHERE slug = ?`
-    )
-    .get(slug) as
-    | {
-        slug: string;
-        title: string;
-        published_data: string;
-        draft_data: string;
-        has_unpublished_changes: number;
-        status: PublishStatus;
-        updated_at: string;
-        published_at: string;
-      }
-    | undefined;
-
-  if (!row) return null;
-
-  return {
-    slug: row.slug,
-    title: row.title,
-    data: (options?.draft
-      ? JSON.parse(row.draft_data)
-      : JSON.parse(row.published_data)) as T,
-    hasUnpublishedChanges: Boolean(row.has_unpublished_changes),
-    status: row.status,
-    updatedAt: row.updated_at,
-    publishedAt: row.published_at,
+  const res = await readCmsPageCached(slug, Boolean(options?.draft));
+  if (!res) return null;
+  return res as {
+    slug: string;
+    title: string;
+    data: T;
+    hasUnpublishedChanges: boolean;
+    status: PublishStatus;
+    updatedAt: string;
+    publishedAt: string;
   };
 }
 
@@ -365,48 +458,67 @@ export async function getLegalPage(slug: string, draft = false) {
 // ============================================================================
 // Service Categories & Services
 // ============================================================================
+const listPublishedServiceCategories = cachedPublished(
+  async () => listServiceCategoriesDirect(false),
+  ["cms-service-categories-published"]
+);
+
+const listServiceCategoriesCached = cache(
+  async (includeHidden: boolean): Promise<ServiceCategory[]> => {
+    return includeHidden
+      ? listServiceCategoriesDirect(true)
+      : listPublishedServiceCategories();
+  }
+);
+
+async function listServiceCategoriesDirect(
+  includeHidden: boolean
+): Promise<ServiceCategory[]> {
+    const sb = await getReadySupabase();
+    if (sb) {
+      let q = sb.from("service_categories").select("*").order("sort_order", { ascending: true });
+      if (!includeHidden) q = q.eq("is_published", true);
+      const { data, error } = await q;
+      if (error) throw new Error(error.message);
+      return (data || []).map((r) => ({
+        id: String(r.id),
+        slug: String(r.slug),
+        name: String(r.name),
+        shortDescription: String(r.short_description || ""),
+        icon: String(r.icon || "Sparkles"),
+        sortOrder: Number(r.sort_order || 0),
+        isPublished: Boolean(r.is_published),
+      }));
+    }
+
+    const db = getDb();
+    const sql = includeHidden
+      ? `SELECT * FROM service_categories ORDER BY sort_order ASC`
+      : `SELECT * FROM service_categories WHERE is_published = 1 ORDER BY sort_order ASC`;
+    const rows = db.prepare(sql).all() as {
+      id: string;
+      slug: string;
+      name: string;
+      short_description: string;
+      icon: string;
+      sort_order: number;
+      is_published: number;
+    }[];
+    return rows.map((r) => ({
+      id: r.id,
+      slug: r.slug,
+      name: r.name,
+      shortDescription: r.short_description,
+      icon: r.icon,
+      sortOrder: r.sort_order,
+      isPublished: Boolean(r.is_published),
+    }));
+}
+
 export async function listServiceCategories(
   includeHidden = false
 ): Promise<ServiceCategory[]> {
-  const sb = await getReadySupabase();
-  if (sb) {
-    let q = sb.from("service_categories").select("*").order("sort_order", { ascending: true });
-    if (!includeHidden) q = q.eq("is_published", true);
-    const { data, error } = await q;
-    if (error) throw new Error(error.message);
-    return (data || []).map((r) => ({
-      id: String(r.id),
-      slug: String(r.slug),
-      name: String(r.name),
-      shortDescription: String(r.short_description || ""),
-      icon: String(r.icon || "Sparkles"),
-      sortOrder: Number(r.sort_order || 0),
-      isPublished: Boolean(r.is_published),
-    }));
-  }
-
-  const db = getDb();
-  const sql = includeHidden
-    ? `SELECT * FROM service_categories ORDER BY sort_order ASC`
-    : `SELECT * FROM service_categories WHERE is_published = 1 ORDER BY sort_order ASC`;
-  const rows = db.prepare(sql).all() as {
-    id: string;
-    slug: string;
-    name: string;
-    short_description: string;
-    icon: string;
-    sort_order: number;
-    is_published: number;
-  }[];
-  return rows.map((r) => ({
-    id: r.id,
-    slug: r.slug,
-    name: r.name,
-    shortDescription: r.short_description,
-    icon: r.icon,
-    sortOrder: r.sort_order,
-    isPublished: Boolean(r.is_published),
-  }));
+  return listServiceCategoriesCached(includeHidden);
 }
 
 export async function upsertServiceCategory(
@@ -506,7 +618,16 @@ function mapServiceRow(r: Record<string, unknown>): ServiceItem {
   };
 }
 
-export async function listServices(includeDrafts = false): Promise<ServiceItem[]> {
+const listPublishedServices = cachedPublished(
+  async () => listServicesDirect(false),
+  ["cms-services-published"]
+);
+
+const listServicesCached = cache(async (includeDrafts: boolean): Promise<ServiceItem[]> => {
+  return includeDrafts ? listServicesDirect(true) : listPublishedServices();
+});
+
+async function listServicesDirect(includeDrafts: boolean): Promise<ServiceItem[]> {
   const sb = await getReadySupabase();
   if (sb) {
     let q = sb
@@ -531,6 +652,10 @@ export async function listServices(includeDrafts = false): Promise<ServiceItem[]
     )
     .all() as Record<string, unknown>[];
   return rows.map(mapServiceRow);
+}
+
+export async function listServices(includeDrafts = false): Promise<ServiceItem[]> {
+  return listServicesCached(includeDrafts);
 }
 
 export async function getServiceBySlug(
@@ -991,7 +1116,16 @@ function mapPricingRow(r: Record<string, unknown>): PricingPlan {
   };
 }
 
+const listPublishedPricingPlans = cachedPublished(
+  async () => listPricingPlansDirect(false),
+  ["cms-pricing-published"]
+);
+
 export async function listPricingPlans(includeHidden = false): Promise<PricingPlan[]> {
+  return includeHidden ? listPricingPlansDirect(true) : listPublishedPricingPlans();
+}
+
+async function listPricingPlansDirect(includeHidden: boolean): Promise<PricingPlan[]> {
   const sb = await getReadySupabase();
   if (sb) {
     let q = sb.from("pricing_plans").select("*").order("sort_order", { ascending: true });
@@ -1104,7 +1238,16 @@ function mapIndustryRow(r: Record<string, unknown>): IndustryItem {
   };
 }
 
-export async function listIndustries(includeDrafts = false): Promise<IndustryItem[]> {
+const listPublishedIndustries = cachedPublished(
+  async () => listIndustriesDirect(false),
+  ["cms-industries-published"]
+);
+
+const listIndustriesCached = cache(async (includeDrafts: boolean): Promise<IndustryItem[]> => {
+  return includeDrafts ? listIndustriesDirect(true) : listPublishedIndustries();
+});
+
+async function listIndustriesDirect(includeDrafts: boolean): Promise<IndustryItem[]> {
   const sb = await getReadySupabase();
   if (sb) {
     let q = sb.from("industries").select("*").order("sort_order", { ascending: true });
@@ -1120,6 +1263,10 @@ export async function listIndustries(includeDrafts = false): Promise<IndustryIte
     .prepare(`SELECT * FROM industries ${where} ORDER BY sort_order ASC`)
     .all() as Record<string, unknown>[];
   return rows.map(mapIndustryRow);
+}
+
+export async function listIndustries(includeDrafts = false): Promise<IndustryItem[]> {
+  return listIndustriesCached(includeDrafts);
 }
 
 export async function getIndustryBySlug(slug: string): Promise<IndustryItem | null> {
@@ -1206,7 +1353,16 @@ function mapLocationRow(r: Record<string, unknown>): LocationItem {
   };
 }
 
-export async function listLocations(includeDrafts = false): Promise<LocationItem[]> {
+const listPublishedLocations = cachedPublished(
+  async () => listLocationsDirect(false),
+  ["cms-locations-published"]
+);
+
+const listLocationsCached = cache(async (includeDrafts: boolean): Promise<LocationItem[]> => {
+  return includeDrafts ? listLocationsDirect(true) : listPublishedLocations();
+});
+
+async function listLocationsDirect(includeDrafts: boolean): Promise<LocationItem[]> {
   const sb = await getReadySupabase();
   if (sb) {
     let q = sb.from("locations").select("*").order("sort_order", { ascending: true });
@@ -1222,6 +1378,10 @@ export async function listLocations(includeDrafts = false): Promise<LocationItem
     .prepare(`SELECT * FROM locations ${where} ORDER BY sort_order ASC`)
     .all() as Record<string, unknown>[];
   return rows.map(mapLocationRow);
+}
+
+export async function listLocations(includeDrafts = false): Promise<LocationItem[]> {
+  return listLocationsCached(includeDrafts);
 }
 
 export async function getLocationBySlug(slug: string): Promise<LocationItem | null> {
@@ -1331,23 +1491,32 @@ export async function listSeoEntries(): Promise<SeoEntry[]> {
   return rows.map(mapSeoRow);
 }
 
-export async function getSeoForPath(path: string): Promise<SeoEntry | null> {
-  const sb = await getReadySupabase();
-  if (sb) {
-    const { data, error } = await sb
-      .from("seo_entries")
-      .select("*")
-      .eq("path", path)
-      .maybeSingle();
-    if (error) throw new Error(error.message);
-    return data ? mapSeoRow(data as Record<string, unknown>) : null;
-  }
+const getSeoForPathCached = cache(
+  cachedPublished(
+    async (path: string): Promise<SeoEntry | null> => {
+      const sb = await getReadySupabase();
+      if (sb) {
+        const { data, error } = await sb
+          .from("seo_entries")
+          .select("*")
+          .eq("path", path)
+          .maybeSingle();
+        if (error) throw new Error(error.message);
+        return data ? mapSeoRow(data as Record<string, unknown>) : null;
+      }
 
-  const db = getDb();
-  const row = db
-    .prepare(`SELECT * FROM seo_entries WHERE path = ?`)
-    .get(path) as Record<string, unknown> | undefined;
-  return row ? mapSeoRow(row) : null;
+      const db = getDb();
+      const row = db
+        .prepare(`SELECT * FROM seo_entries WHERE path = ?`)
+        .get(path) as Record<string, unknown> | undefined;
+      return row ? mapSeoRow(row) : null;
+    },
+    ["cms-seo-by-path"]
+  )
+);
+
+export async function getSeoForPath(path: string): Promise<SeoEntry | null> {
+  return getSeoForPathCached(path);
 }
 
 export async function upsertSeoEntry(

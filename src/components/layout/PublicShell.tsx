@@ -1,8 +1,8 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Script from "next/script";
-import Lenis from "lenis";
 import type {
   IndustryItem,
   LocationItem,
@@ -12,8 +12,12 @@ import type {
 } from "@/types/cms";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { LeadModal } from "@/components/layout/LeadModal";
 import { hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
+
+const LeadModal = dynamic(
+  () => import("@/components/layout/LeadModal").then((m) => m.LeadModal),
+  { ssr: false }
+);
 
 interface ModalCtx {
   openLeadModal: (source?: string) => void;
@@ -53,22 +57,53 @@ export function PublicShell({
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (prefersReduced || !finePointer) return;
 
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-    });
+    let disposed = false;
     let rafId = 0;
-    function raf(time: number) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
+    let timerId = 0;
+    let lenisInstance: { raf: (t: number) => void; destroy: () => void } | null = null;
+
+    const initLenis = () => {
+      import("lenis").then(({ default: Lenis }) => {
+        if (disposed) return;
+        const lenis = new Lenis({
+          lerp: 0.085,
+          smoothWheel: true,
+        });
+        lenisInstance = lenis;
+        const raf = (time: number) => {
+          if (disposed) return;
+          lenis.raf(time);
+          rafId = requestAnimationFrame(raf);
+        };
+        rafId = requestAnimationFrame(raf);
+      });
+    };
+
+    const ric = (
+      window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      }
+    ).requestIdleCallback;
+
+    let idleId = 0;
+    if (ric) {
+      idleId = ric(initLenis, { timeout: 1200 });
+    } else {
+      timerId = window.setTimeout(initLenis, 400);
     }
-    rafId = requestAnimationFrame(raf);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(rafId);
-      lenis.destroy();
+      if (timerId) window.clearTimeout(timerId);
+      const cic = (window as Window & { cancelIdleCallback?: (id: number) => void })
+        .cancelIdleCallback;
+      if (idleId && cic) cic(idleId);
+      lenisInstance?.destroy();
     };
   }, []);
 
@@ -193,12 +228,14 @@ export function PublicShell({
         industries={industries}
         locations={locations}
       />
-      <LeadModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        config={config}
-        source={modalSource}
-      />
+      {modalOpen && (
+        <LeadModal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          config={config}
+          source={modalSource}
+        />
+      )}
     </LeadModalContext.Provider>
     </div>
   );

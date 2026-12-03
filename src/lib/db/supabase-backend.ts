@@ -24,6 +24,7 @@ declare global {
   var __nextstepSupabaseState:
     | { status: "ready" | "unmigrated"; checkedAt: number }
     | undefined;
+  var __nextstepSupabaseProbePromise: Promise<boolean> | undefined;
   var __nextstepSupabaseSeedPromise: Promise<void> | undefined;
 }
 
@@ -340,21 +341,37 @@ export async function getReadySupabase(): Promise<SupabaseClient | null> {
   if (!sb) return null;
 
   if (cached?.status !== "ready") {
-    const [cfgCheck, adminCheck] = await Promise.all([
-      sb.from("site_config").select("id").limit(1),
-      sb.from("admin_users").select("id").limit(1),
-    ]);
-    if (cfgCheck.error || adminCheck.error) {
-      if (cached?.status !== "unmigrated") {
-        console.warn(
-          "[NextStep Supabase] Falling back to SQLite until supabase/migrations/002_cms_app_compat.sql is applied:",
-          cfgCheck.error?.message || adminCheck.error?.message
-        );
-      }
-      globalThis.__nextstepSupabaseState = { status: "unmigrated", checkedAt: Date.now() };
-      return null;
+    if (!globalThis.__nextstepSupabaseProbePromise) {
+      globalThis.__nextstepSupabaseProbePromise = Promise.all([
+        sb.from("site_config").select("id").limit(1),
+        sb.from("admin_users").select("id").limit(1),
+      ])
+        .then(([cfgCheck, adminCheck]) => {
+          if (cfgCheck.error || adminCheck.error) {
+            if (globalThis.__nextstepSupabaseState?.status !== "unmigrated") {
+              console.warn(
+                "[NextStep Supabase] Falling back to SQLite until supabase/migrations/002_cms_app_compat.sql is applied:",
+                cfgCheck.error?.message || adminCheck.error?.message
+              );
+            }
+            globalThis.__nextstepSupabaseState = {
+              status: "unmigrated",
+              checkedAt: Date.now(),
+            };
+            return false;
+          }
+          globalThis.__nextstepSupabaseState = {
+            status: "ready",
+            checkedAt: Date.now(),
+          };
+          return true;
+        })
+        .finally(() => {
+          globalThis.__nextstepSupabaseProbePromise = undefined;
+        });
     }
-    globalThis.__nextstepSupabaseState = { status: "ready", checkedAt: Date.now() };
+    const ready = await globalThis.__nextstepSupabaseProbePromise;
+    if (!ready) return null;
   }
 
   if (!globalThis.__nextstepSupabaseSeedPromise) {

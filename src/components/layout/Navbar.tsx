@@ -1,14 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "framer-motion";
 import {
   ArrowRight,
   Code2,
@@ -22,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import type { ServiceCategory, SiteConfigData } from "@/types/cms";
-import { MagneticButton, NS_EASE } from "@/components/motion/MotionPrimitives";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Search,
@@ -47,11 +41,15 @@ export function Navbar({
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 40);
-  });
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
@@ -84,14 +82,12 @@ export function Navbar({
             className="group flex h-11 items-center gap-2.5 rounded-full px-2 transition"
             aria-label={`${config.brand.agencyName} Home`}
           >
-            <img
-              src={
-                config.brand.logoUrl &&
-                config.brand.logoUrl !== "/images/nextstep-mark.svg"
-                  ? config.brand.logoUrl
-                  : "/logo/nextstep-header.png"
-              }
-              alt={config.brand.agencyName}
+            <BrandLogo
+              logoUrl={config.brand.logoUrl}
+              agencyName={config.brand.agencyName}
+              width={122}
+              height={56}
+              priority
               className="h-8 w-auto max-w-[150px] object-contain sm:h-9"
             />
           </Link>
@@ -129,12 +125,13 @@ export function Navbar({
 
           {/* Right Action Controls */}
           <div className="hidden items-center gap-3 md:flex">
-            <MagneticButton
+            <button
+              type="button"
               onClick={onOpenModal}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white px-5 text-xs font-semibold text-black transition hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white px-5 text-xs font-semibold text-black transition hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink active:scale-[0.97]"
             >
               <span>{config.navigation.ctaLabel}</span>
-            </MagneticButton>
+            </button>
           </div>
 
           {/* Mobile Hamburger */}
@@ -149,15 +146,8 @@ export function Navbar({
         </div>
 
         {/* Interactive Glassmorphism Mega Menu */}
-        <AnimatePresence>
-          {megaOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: 8, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 6, scale: 0.99 }}
-              transition={{ duration: 0.28, ease: NS_EASE }}
-              className="ns-glass mx-auto mt-3 hidden max-w-[920px] rounded-[28px] p-6 md:grid md:grid-cols-12 md:gap-6"
-            >
+        {megaOpen && (
+          <div className="ns-glass mx-auto mt-3 hidden max-w-[920px] rounded-[28px] p-6 md:grid md:grid-cols-12 md:gap-6">
               <div className="col-span-4 flex flex-col justify-between border-r border-white/10 pr-5">
                 <div>
                   <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ns-accent">
@@ -232,20 +222,12 @@ export function Navbar({
                   );
                 })}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+        )}
 
         {/* Mobile Drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: NS_EASE }}
-              className="ns-glass mt-3 rounded-[24px] p-5 md:hidden"
-            >
+        {mobileOpen && (
+          <div className="ns-glass mt-3 rounded-[24px] p-5 md:hidden">
               <div className="flex flex-col gap-1.5">
                 {config.navigation.items.map((item) => (
                   <Link
@@ -277,9 +259,8 @@ export function Navbar({
               >
                 {config.navigation.ctaLabel}
               </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+        )}
       </header>
     </>
   );
