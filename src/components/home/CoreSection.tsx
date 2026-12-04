@@ -1,91 +1,106 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import React, { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Minus, Plus } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 
 export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
-  const gridRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(gridRef, { once: true, amount: 0.25 });
+  const [activeIdx, setActiveIdx] = useState<number>(0);
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="relative bg-[var(--ns-bg)] py-24 sm:py-32">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-        <Reveal className="text-center">
-          <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#8B919A]">
-            {data.eyebrow}
+    <section className="relative border-b border-white/[0.08] bg-[var(--ns-bg)] py-20 sm:py-28">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+              {data.eyebrow}
+            </span>
+            <h2 className="mt-2.5 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+              {data.headline}
+            </h2>
+          </div>
+          <span className="font-mono-tabular text-xs text-[#9CA3AF]">
+            01 — 0{data.pillars.length} Studio Principles
           </span>
-          <h2 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-            {data.headline}
-          </h2>
         </Reveal>
 
-        <div
-          ref={gridRef}
-          className="relative mt-16 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-0"
-        >
-          {/* Animated Horizontal Connector Line */}
-          <motion.div
-            aria-hidden="true"
-            initial={prefersReduced ? false : { scaleX: 0 }}
-            animate={inView ? { scaleX: 1 } : undefined}
-            transition={{ duration: 1.0, ease: NS_EASE }}
-            style={{ transformOrigin: "left center" }}
-            className="pointer-events-none absolute inset-x-0 top-[76px] hidden h-px bg-gradient-to-r from-ns-accent/60 via-white/20 to-ns-accent/60 lg:block"
-          />
-
-          {data.pillars.map((pillar, idx) => (
-            <motion.div
-              key={pillar.letter}
-              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-              animate={inView ? { opacity: 1, y: 0 } : undefined}
-              transition={{
-                duration: 0.75,
-                delay: idx * 0.08,
-                ease: NS_EASE,
-              }}
-              className="relative border-t border-white/10 pt-8 lg:border-t-0 lg:border-r lg:border-white/8 lg:px-7 lg:pt-0 lg:last:border-r-0"
-            >
-              {/* Giant Watermark Letter */}
-              <motion.div
-                aria-hidden="true"
-                initial={prefersReduced ? false : { opacity: 0, y: 14 }}
-                animate={inView ? { opacity: 1, y: 0 } : undefined}
-                transition={{
-                  duration: 0.9,
-                  delay: 0.12 + idx * 0.08,
-                  ease: NS_EASE,
-                }}
-                className="pointer-events-none select-none text-7xl font-bold leading-none text-white/[0.06] sm:text-8xl"
+        {/* Interactive Expanding Manifesto Rows (Distinct from 4-col grids) */}
+        <div className="divide-y divide-white/12 border-y border-white/12">
+          {data.pillars.map((pillar, idx) => {
+            const open = activeIdx === idx;
+            return (
+              <div
+                key={pillar.number}
+                onMouseEnter={() => setActiveIdx(idx)}
+                className={`relative transition-colors ${
+                  open ? "bg-white/[0.03]" : "hover:bg-white/[0.015]"
+                }`}
               >
-                {pillar.letter}
-              </motion.div>
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-y-0 left-0 w-[3px] bg-ns-accent transition-transform duration-300 origin-top ${
+                    open ? "scale-y-100" : "scale-y-0"
+                  }`}
+                />
 
-              {/* Pop-in Green Timeline Node */}
-              <motion.div
-                initial={prefersReduced ? false : { scale: 0 }}
-                animate={inView ? { scale: 1 } : undefined}
-                transition={{
-                  duration: 0.45,
-                  delay: 0.25 + idx * 0.1,
-                  ease: NS_EASE,
-                }}
-                className="relative z-10 -mt-2 mb-5 hidden h-3 w-3 rounded-full bg-ns-accent shadow-[0_0_14px_rgba(var(--ns-accent-rgb), )] lg:block"
-              />
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  onClick={() => setActiveIdx(open ? -1 : idx)}
+                  className="flex w-full items-center justify-between gap-6 px-4 py-6 text-left sm:px-6 sm:py-7"
+                >
+                  <div className="flex items-center gap-5 sm:gap-8">
+                    <span className="font-mono-tabular text-xs font-semibold text-ns-accent-soft sm:text-sm">
+                      {pillar.number}
+                    </span>
+                    <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                      {pillar.title}
+                    </h3>
+                  </div>
 
-              <span className="font-mono-tabular text-xs font-semibold text-[#8B919A]">
-                {pillar.number}
-              </span>
-              <h3 className="mt-2 text-2xl font-semibold text-white">
-                {pillar.title}
-              </h3>
-              <p className="mt-3 text-xs leading-relaxed text-[#A3A7AD] sm:text-sm">
-                {pillar.description}
-              </p>
-            </motion.div>
-          ))}
+                  <div className="flex items-center gap-5">
+                    <span className="hidden font-editorial text-2xl italic text-white/30 sm:inline">
+                      {pillar.letter}
+                    </span>
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center border transition ${
+                        open
+                          ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
+                          : "border-white/15 bg-black text-white"
+                      }`}
+                    >
+                      {open ? (
+                        <Minus className="h-4 w-4" />
+                      ) : (
+                        <Plus className="h-4 w-4" />
+                      )}
+                    </span>
+                  </div>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {open && (
+                    <motion.div
+                      initial={
+                        prefersReduced ? false : { height: 0, opacity: 0 }
+                      }
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: NS_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <p className="max-w-[66ch] px-4 pb-7 text-sm leading-relaxed text-[#B5BAC2] sm:pl-20 sm:pr-12 sm:text-base">
+                        {pillar.description}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

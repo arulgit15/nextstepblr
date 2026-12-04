@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown,
   ArrowLeft,
@@ -12,7 +12,7 @@ import {
   Quote,
 } from "lucide-react";
 import type { PortfolioCategory, PortfolioProject } from "@/types/cms";
-import { PlanetaryHorizon } from "@/components/cosmic/PlanetaryHorizon";
+import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
@@ -39,10 +39,6 @@ export function WorkShowcase({
 
   const safeIndex = activeIndex >= filtered.length ? 0 : activeIndex;
   const activeProject = filtered[safeIndex];
-  const adjacentProjects = filtered
-    .map((p, i) => ({ project: p, idx: i }))
-    .filter((entry) => entry.idx !== safeIndex)
-    .slice(0, 2);
 
   function selectCategory(catId: string) {
     setSelectedCat(catId);
@@ -60,66 +56,78 @@ export function WorkShowcase({
 
   return (
     <div className="bg-[var(--ns-bg)]">
-      {/* Hero */}
-      <section className="relative flex min-h-[78dvh] flex-col items-center justify-center overflow-hidden bg-[var(--ns-bg)] px-4 pt-28 pb-24 text-center sm:px-8">
-        <PlanetaryHorizon intensity="strong" />
-        <Reveal className="relative z-10 mx-auto max-w-[860px]">
-          <h1 className="text-5xl font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-7xl">
-            Work that helps brands <br />
-            <span className="font-editorial font-normal italic text-ns-accent">
-              get found, chosen and remembered
-            </span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-[54ch] text-sm text-[#B5BAC2] sm:text-base">
-            Websites, brand identities, UI/UX cockpits, and performance engines
-            engineered to bring our clients measurable pipeline.
-          </p>
-          <a
-            href="#case-studies"
-            className="ns-glass-accent ns-glow-travel mt-8 inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:bg-ns-accent hover:text-ns-accent-ink"
-          >
-            <span>See the work</span>
-            <ArrowDown className="h-3.5 w-3.5" />
-          </a>
-        </Reveal>
-      </section>
+      {/* Editorial Showcase Hero + Client Ticker */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-16 sm:px-8 lg:pt-36">
+        <SignalGridBackdrop variant="grid" />
 
-      {/* Client Strip */}
-      <section className="border-y border-white/8 bg-[var(--ns-bg)] px-4 py-7 sm:px-8">
-        <div className="mx-auto max-w-[1280px] text-center">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8B919A]">
-            Trusted by ambitious teams across India &amp; globally
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
-            {clientLogos.map((logo) => (
-              <span
-                key={logo}
-                className="text-sm font-semibold tracking-wider text-white/45 transition hover:text-white/85"
-              >
-                {logo}
+        <div className="relative z-10 mx-auto max-w-[1360px]">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+                Selected Work · {String(projects.length).padStart(2, "0")} Case Studies
               </span>
-            ))}
+              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-7xl">
+                Work that helps brands{" "}
+                <span className="font-editorial font-normal italic text-ns-accent">
+                  get found, chosen and remembered
+                </span>
+              </h1>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-sm leading-relaxed text-[#B5BAC2] sm:text-base">
+                Websites, brand identities, UI/UX cockpits, and performance
+                engines engineered to bring our clients measurable pipeline.
+              </p>
+              <a
+                href="#case-studies"
+                className="mt-6 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-black"
+              >
+                <span>See case studies</span>
+                <ArrowDown className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </div>
+
+          {clientLogos.length > 0 && (
+            <div className="mt-14 border-t border-white/10 pt-6">
+              <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
+                <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[#9CA3AF]">
+                  Partner brands:
+                </span>
+                {clientLogos.map((logo) => (
+                  <span
+                    key={logo}
+                    className="text-xs font-semibold uppercase tracking-wider text-white/60 transition hover:text-white"
+                  >
+                    {logo}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Stacked Interactive Case Study Deck */}
-      <section id="case-studies" className="bg-[var(--ns-bg)] px-4 py-14 sm:px-8 sm:py-20">
-        <div className="mx-auto max-w-[1260px]">
-          <Reveal className="text-center">
+      {/* Split-Stage Interactive Case Study Stage */}
+      <section
+        id="case-studies"
+        className="border-b border-white/[0.08] bg-[#040406] px-4 py-16 sm:px-8 sm:py-24"
+      >
+        <div className="mx-auto max-w-[1360px]">
+          <Reveal className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
             <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
               See the work. Hear it from the client.
             </h2>
 
-            {/* Category Filters */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+            {/* Segmented Filter Underline Bar */}
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => selectCategory("all")}
-                className={`h-9 rounded-full px-4 text-xs font-semibold transition ${
+                className={`h-9 border px-4 text-xs font-semibold transition ${
                   selectedCat === "all"
-                    ? "bg-ns-accent text-ns-accent-ink"
-                    : "border border-white/10 bg-white/[0.03] text-[#B5BAC2] hover:text-white"
+                    ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
+                    : "border-white/12 bg-black text-[#B5BAC2] hover:text-white"
                 }`}
               >
                 All work
@@ -129,10 +137,10 @@ export function WorkShowcase({
                   key={c.id}
                   type="button"
                   onClick={() => selectCategory(c.id)}
-                  className={`h-9 rounded-full px-4 text-xs font-semibold transition ${
+                  className={`h-9 border px-4 text-xs font-semibold transition ${
                     selectedCat === c.id
-                      ? "bg-ns-accent text-ns-accent-ink"
-                      : "border border-white/10 bg-white/[0.03] text-[#B5BAC2] hover:text-white"
+                      ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
+                      : "border-white/12 bg-black text-[#B5BAC2] hover:text-white"
                   }`}
                 >
                   {c.name}
@@ -142,210 +150,199 @@ export function WorkShowcase({
           </Reveal>
 
           {activeProject ? (
-            <div className="mt-8 flex items-stretch gap-3">
-              {/* Active Project Deck */}
+            <div className="mt-8">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeProject.id}
-                  initial={{ opacity: 0, x: direction * 36 }}
+                  initial={{ opacity: 0, x: direction * 24 }}
                   animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -direction * 36 }}
-                  transition={{ duration: 0.38, ease: NS_EASE }}
-                  className="ns-glass-accent ns-glow-travel flex-1 rounded-[26px] p-5 sm:p-6"
+                  exit={{ opacity: 0, x: -direction * 24 }}
+                  transition={{ duration: 0.34, ease: NS_EASE }}
+                  className="ns-panel grid grid-cols-1 lg:grid-cols-12"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-                    <div className="flex items-center gap-3">
-                      <span className="h-2.5 w-2.5 rounded-full bg-ns-accent" />
-                      <span className="text-xs font-semibold text-[#D4D6DA]">
-                        Project · {activeProject.clientName}
+                  {/* Left: Media Frame */}
+                  <div className="border-b border-white/10 bg-black p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
+                    <div className="mb-3 flex items-center justify-between font-mono-tabular text-[11px] text-[#9CA3AF]">
+                      <span>CLIENT · {activeProject.clientName}</span>
+                      <span>
+                        {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                        {String(filtered.length).padStart(2, "0")}
                       </span>
                     </div>
-                    <span className="font-mono-tabular text-xs text-[#8B919A]">
-                      {String(safeIndex + 1).padStart(2, "0")} /{" "}
-                      {String(filtered.length).padStart(2, "0")}
-                    </span>
-                  </div>
 
-                  <div className="mt-4 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-                    {/* Left: Image / Mockup Slider */}
-                    <div className="lg:col-span-6">
-                      <div className="relative overflow-hidden rounded-[18px] border border-white/10 bg-[#0A0C0A]">
-                        {activeProject.videoUrl ? (
-                          <video
-                            src={activeProject.videoUrl}
-                            controls
-                            className="aspect-[16/10] max-h-[330px] w-full object-cover"
-                          />
-                        ) : (
-                          <img
-                            src={
-                              activeProject.images[slideIndex] ||
-                              activeProject.images[0] ||
-                              "/images/work-saas.svg"
-                            }
-                            alt={activeProject.title}
-                            className="aspect-[16/10] max-h-[330px] w-full object-cover"
-                          />
-                        )}
-                      </div>
-
-                      {activeProject.images.length > 1 && (
-                        <div className="mt-2.5 flex items-center justify-center gap-2">
-                          {activeProject.images.map((imgUrl, sIdx) => (
-                            <button
-                              key={imgUrl + sIdx}
-                              type="button"
-                              onClick={() => setSlideIndex(sIdx)}
-                              aria-label={`View slide ${sIdx + 1}`}
-                              className={`h-8 w-12 overflow-hidden rounded-lg border transition ${
-                                slideIndex === sIdx
-                                  ? "border-ns-accent opacity-100"
-                                  : "border-white/10 opacity-50 hover:opacity-80"
-                              }`}
-                            >
-                              <img
-                                src={imgUrl}
-                                alt=""
-                                className="h-full w-full object-cover"
-                              />
-                            </button>
-                          ))}
-                        </div>
+                    <div className="overflow-hidden border border-white/10 bg-[#0A0C0E]">
+                      {activeProject.videoUrl ? (
+                        <video
+                          src={activeProject.videoUrl}
+                          controls
+                          className="aspect-[16/10] w-full object-cover"
+                        />
+                      ) : (
+                        <img
+                          src={
+                            activeProject.images[slideIndex] ||
+                            activeProject.images[0] ||
+                            "/images/work-saas.svg"
+                          }
+                          alt={activeProject.title}
+                          className="aspect-[16/10] w-full object-cover"
+                        />
                       )}
                     </div>
 
-                    {/* Right: Details + Testimonial */}
-                    <div className="flex flex-col justify-between lg:col-span-6">
-                      <div>
-                        <span className="inline-flex rounded-full border border-ns-accent/35 bg-ns-accent/10 px-3 py-0.5 text-[11px] font-semibold text-ns-accent">
-                          {activeProject.categoryName || "Case Study"}
-                        </span>
-                        <h3 className="mt-2 text-xl font-semibold text-white sm:text-2xl">
-                          {activeProject.title}
-                        </h3>
-                        <p className="mt-2 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
-                          {activeProject.summary}
-                        </p>
+                    {activeProject.images.length > 1 && (
+                      <div className="mt-3 flex items-center gap-2">
+                        {activeProject.images.map((imgUrl, sIdx) => (
+                          <button
+                            key={imgUrl + sIdx}
+                            type="button"
+                            onClick={() => setSlideIndex(sIdx)}
+                            aria-label={`View slide ${sIdx + 1}`}
+                            className={`h-9 w-14 overflow-hidden border transition ${
+                              slideIndex === sIdx
+                                ? "border-ns-accent opacity-100"
+                                : "border-white/10 opacity-50 hover:opacity-85"
+                            }`}
+                          >
+                            <img
+                              src={imgUrl}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
 
-                        {activeProject.metricsHighlight && (
-                          <div className="mt-3 rounded-[12px] border border-ns-accent/30 bg-ns-accent/[0.08] px-3.5 py-2 text-xs font-semibold text-ns-accent">
-                            Impact: {activeProject.metricsHighlight}
-                          </div>
-                        )}
+                  {/* Right: Case Study Brief & Testimonial */}
+                  <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                    <div>
+                      <span className="border border-ns-accent/40 bg-ns-accent/15 px-3 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
+                        {activeProject.categoryName || "Case Study"}
+                      </span>
+                      <h3 className="mt-3 text-2xl font-semibold text-white">
+                        {activeProject.title}
+                      </h3>
+                      <p className="mt-2.5 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
+                        {activeProject.summary}
+                      </p>
 
-                        {activeProject.testimonialQuote && (
-                          <div className="mt-3.5 rounded-[16px] border border-white/10 bg-black/60 p-4">
-                            <Quote className="h-3.5 w-3.5 text-ns-accent" />
-                            <p className="mt-1.5 text-xs italic leading-relaxed text-[#F5F3EE] sm:text-sm">
-                              &ldquo;{activeProject.testimonialQuote}&rdquo;
-                            </p>
-                            <div className="mt-2 text-[11px]">
-                              <span className="font-semibold text-white">
-                                {activeProject.testimonialAuthor}
-                              </span>
-                              <span className="text-[#8B919A]">
-                                {" "}
-                                · {activeProject.testimonialRole}
-                              </span>
-                            </div>
-                          </div>
-                        )}
-
-                        <div className="mt-3.5 flex flex-wrap gap-1.5">
-                          {activeProject.deliverables.map((del) => (
-                            <span
-                              key={del}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-[#D4D6DA]"
-                            >
-                              <Check className="h-3 w-3 text-ns-accent" />
-                              <span>{del}</span>
-                            </span>
-                          ))}
+                      {activeProject.metricsHighlight && (
+                        <div className="mt-5 border-l-2 border-ns-accent bg-ns-accent/[0.08] px-4 py-3 text-xs font-semibold text-ns-accent-soft">
+                          Impact: {activeProject.metricsHighlight}
                         </div>
+                      )}
+
+                      {activeProject.testimonialQuote && (
+                        <div className="mt-5 border border-white/10 bg-black/70 p-4">
+                          <Quote className="h-3.5 w-3.5 text-ns-accent-soft" />
+                          <p className="mt-2 text-xs italic leading-relaxed text-[#F5F3EE] sm:text-sm">
+                            &ldquo;{activeProject.testimonialQuote}&rdquo;
+                          </p>
+                          <div className="mt-2.5 text-[11px]">
+                            <span className="font-semibold text-white">
+                              {activeProject.testimonialAuthor}
+                            </span>
+                            <span className="text-[#9CA3AF]">
+                              {" "}
+                              · {activeProject.testimonialRole}
+                            </span>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {activeProject.deliverables.map((del) => (
+                          <span
+                            key={del}
+                            className="inline-flex items-center gap-1.5 border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[11px] text-[#D4D6DA]"
+                          >
+                            <Check className="h-3 w-3 text-ns-accent-soft" />
+                            <span>{del}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => stepProject(-1)}
+                          aria-label="Previous project"
+                          className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-black text-white hover:border-ns-accent"
+                        >
+                          <ArrowLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => stepProject(1)}
+                          aria-label="Next project"
+                          className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-black text-white hover:border-ns-accent"
+                        >
+                          <ArrowRight className="h-4 w-4" />
+                        </button>
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => stepProject(-1)}
-                            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-4 text-xs font-medium text-white hover:border-ns-accent/50"
+                      <div className="flex items-center gap-2">
+                        {activeProject.liveUrl && (
+                          <a
+                            href={activeProject.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex h-10 items-center gap-1.5 border border-white/15 px-3.5 text-xs font-medium text-white hover:border-ns-accent"
                           >
-                            <ArrowLeft className="h-3.5 w-3.5" />
-                            <span>Previous</span>
-                          </button>
-                          <span className="font-mono-tabular px-2 text-xs text-[#8B919A]">
-                            {safeIndex + 1} / {filtered.length}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => stepProject(1)}
-                            className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.03] px-4 text-xs font-medium text-white hover:border-ns-accent/50"
-                          >
-                            <span>Next</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          {activeProject.liveUrl && (
-                            <a
-                              href={activeProject.liveUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 px-4 text-xs font-medium text-white transition hover:border-ns-accent hover:text-ns-accent"
-                            >
-                              <span>Live site</span>
-                              <ExternalLink className="h-3.5 w-3.5" />
-                            </a>
-                          )}
-                          <Link
-                            href={`/contact?project=${encodeURIComponent(
-                              activeProject.title
-                            )}`}
-                            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-5 text-xs font-semibold text-black transition hover:bg-ns-accent"
-                          >
-                            <span>Build something similar</span>
+                            <span>Live site</span>
                             <ExternalLink className="h-3.5 w-3.5" />
-                          </Link>
-                        </div>
+                          </a>
+                        )}
+                        <Link
+                          href={`/contact?project=${encodeURIComponent(
+                            activeProject.title
+                          )}`}
+                          className="inline-flex h-10 items-center gap-1.5 bg-ns-accent px-4 text-xs font-semibold text-ns-accent-ink transition hover:bg-white hover:text-black"
+                        >
+                          <span>Build similar</span>
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </Link>
                       </div>
                     </div>
                   </div>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Vertical Peeking Adjacent Tabs (Desktop) */}
-              {adjacentProjects.map(({ project, idx }) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() => {
-                    setDirection(idx > safeIndex ? 1 : -1);
-                    setActiveIndex(idx);
-                    setSlideIndex(0);
-                  }}
-                  title={`Switch to ${project.title}`}
-                  className="ns-glass hidden w-12 shrink-0 flex-col items-center justify-between rounded-[20px] py-6 transition hover:border-ns-accent/50 xl:flex"
-                >
-                  <span className="font-mono-tabular text-[11px] text-[#8B919A]">
-                    0{idx + 1}
-                  </span>
-                  <span
-                    className="whitespace-nowrap text-xs font-medium text-[#D4D6DA]"
-                    style={{
-                      writingMode: "vertical-rl",
-                      transform: "rotate(180deg)",
-                    }}
-                  >
-                    {project.title}
-                  </span>
-                  <span className="h-2 w-2 rounded-full bg-ns-accent/40" />
-                </button>
-              ))}
+              {/* Project Directory Index Strip */}
+              {filtered.length > 1 && (
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {filtered.map((p, idx) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        setDirection(idx >= safeIndex ? 1 : -1);
+                        setActiveIndex(idx);
+                        setSlideIndex(0);
+                      }}
+                      className={`border p-3 text-left transition ${
+                        idx === safeIndex
+                          ? "border-ns-accent bg-ns-accent/15 text-white"
+                          : "border-white/10 bg-black text-[#9CA3AF] hover:border-white/25 hover:text-white"
+                      }`}
+                    >
+                      <div className="font-mono-tabular text-[10px] text-ns-accent-soft">
+                        0{idx + 1} · {p.clientName}
+                      </div>
+                      <div className="mt-1 truncate text-xs font-semibold">
+                        {p.title}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           ) : (
-            <div className="ns-glass mt-12 rounded-[24px] p-12 text-center text-sm text-[#A3A7AD]">
+            <div className="mt-10 border border-white/12 bg-black p-12 text-center text-sm text-[#A3A7AD]">
               No projects published in this category yet.
             </div>
           )}

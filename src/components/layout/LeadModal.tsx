@@ -89,13 +89,17 @@ export function LeadModal({
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.4, ease: NS_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="ns-glass-accent relative w-full max-w-[460px] rounded-[32px] p-7 sm:p-8"
+            className="ns-panel-accent relative w-full max-w-[460px] p-7 sm:p-8"
           >
+            <div className="pointer-events-none absolute top-0 left-0 h-3 w-3 border-t-2 border-l-2 border-ns-accent" />
+            <div className="pointer-events-none absolute top-0 right-0 h-3 w-3 border-t-2 border-r-2 border-ns-accent" />
+            <div className="pointer-events-none absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-ns-accent" />
+            <div className="pointer-events-none absolute right-0 bottom-0 h-3 w-3 border-r-2 border-b-2 border-ns-accent" />
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[#A3A7AD] transition hover:border-white/25 hover:text-white"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center border border-white/12 bg-white/5 text-[#A3A7AD] transition hover:border-ns-accent hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>

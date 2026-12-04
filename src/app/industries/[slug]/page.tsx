@@ -7,7 +7,7 @@ import { getIndustryBySlug } from "@/lib/cms";
 import { getPublicShellData } from "@/lib/public-data";
 import { buildPageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/PublicShell";
-import { PlanetaryHorizon } from "@/components/cosmic/PlanetaryHorizon";
+import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 export const dynamic = "force-dynamic";
@@ -44,24 +44,24 @@ export default async function IndustryPage({
 
   return (
     <PublicShell {...shell}>
-      <section className="relative flex min-h-[65dvh] flex-col items-center justify-center overflow-hidden bg-[var(--ns-bg)] px-4 pt-28 pb-24 text-center sm:px-8">
-        <PlanetaryHorizon intensity="normal" />
-        <div className="relative z-10 mx-auto max-w-[840px]">
-          <span className="inline-flex rounded-full border border-ns-accent/35 bg-ns-accent/10 px-4 py-1 text-xs font-semibold text-ns-accent">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+        <SignalGridBackdrop variant="grid" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
+          <span className="inline-flex border border-ns-accent/40 bg-ns-accent/15 px-3.5 py-1 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-ns-accent-soft">
             Industry Playbook · {industry.name}
           </span>
-          <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-6xl">
+          <h1 className="mt-5 max-w-[18ch] text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-6xl">
             {industry.headline}
           </h1>
-          <p className="mx-auto mt-4 max-w-[58ch] text-sm text-[#B5BAC2] sm:text-base">
+          <p className="mt-4 max-w-[58ch] text-sm leading-relaxed text-[#B5BAC2] sm:text-base">
             {industry.description}
           </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1180px] px-4 py-20 sm:px-8">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-          <div className="ns-glass rounded-[24px] p-7">
+      <section className="mx-auto max-w-[1280px] px-4 py-20 sm:px-8">
+        <div className="grid grid-cols-1 divide-y divide-white/10 border border-white/12 bg-[#08090C] md:grid-cols-2 md:divide-x md:divide-y-0">
+          <div className="p-7 sm:p-9">
             <h2 className="text-xl font-semibold text-white">
               Bottlenecks we solve
             </h2>
@@ -78,7 +78,7 @@ export default async function IndustryPage({
             </ul>
           </div>
 
-          <div className="ns-glass-accent rounded-[24px] p-7">
+          <div className="ns-panel-accent p-7 sm:p-9">
             <h2 className="text-xl font-semibold text-white">
               How NextStep scales {industry.name}
             </h2>
@@ -88,7 +88,7 @@ export default async function IndustryPage({
                   key={s}
                   className="flex items-start gap-3 text-sm text-[#D4D6DA]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ns-accent" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-ns-accent-soft" />
                   <span>{s}</span>
                 </li>
               ))}
@@ -100,17 +100,17 @@ export default async function IndustryPage({
           <h3 className="text-lg font-semibold text-white">
             Recommended services for {industry.name}
           </h3>
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 divide-y divide-white/10 border border-white/12 bg-[#08090C] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {shell.services.slice(0, 3).map((svc) => (
               <Link
                 key={svc.id}
                 href={`/services/${svc.slug}`}
-                className="ns-glass group flex items-center justify-between rounded-[18px] p-5 transition hover:border-ns-accent/45"
+                className="group flex items-center justify-between p-5 transition hover:bg-white/[0.04]"
               >
                 <span className="text-sm font-semibold text-white">
                   {svc.title}
                 </span>
-                <ArrowRight className="h-4 w-4 text-ns-accent" />
+                <ArrowRight className="h-4 w-4 text-ns-accent-soft" />
               </Link>
             ))}
           </div>

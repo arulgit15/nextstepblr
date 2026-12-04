@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import type { HomepageData, PricingPlan } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
@@ -21,22 +21,26 @@ export function PricingSection({
   plans: PricingPlan[];
 }) {
   const [billing, setBilling] = useState<PricingPlan["billingType"]>("hourly");
-  const prefersReduced = useReducedMotion();
   const filtered = plans.filter((p) => p.billingType === billing && p.isVisible);
 
   return (
-    <section className="relative bg-[var(--ns-bg)] py-24 sm:py-32">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        <Reveal className="mx-auto max-w-[740px] text-center">
-          <h2 className="text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
-            {copy.headline}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[#A3A7AD] sm:text-base">
-            {copy.description}
-          </p>
+    <section className="relative border-b border-white/[0.08] bg-[#040406] py-20 sm:py-28">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+        {/* Asymmetric Header: Title Left + Architectural Billing Toggle Right */}
+        <Reveal className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+          <div className="max-w-[600px]">
+            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+              Transparent Retainers
+            </span>
+            <h2 className="mt-2.5 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+              {copy.headline}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#A3A7AD] sm:text-base">
+              {copy.description}
+            </p>
+          </div>
 
-          {/* Animated Segmented Switcher */}
-          <div className="ns-glass mt-8 inline-flex flex-wrap items-center justify-center gap-1 rounded-full p-1.5">
+          <div className="inline-flex w-fit flex-wrap border border-white/15 bg-black p-1">
             {TABS.map((tab) => {
               const active = billing === tab.key;
               return (
@@ -44,15 +48,15 @@ export function PricingSection({
                   key={tab.key}
                   type="button"
                   onClick={() => setBilling(tab.key)}
-                  className={`relative h-10 rounded-full px-5 text-xs font-semibold transition sm:text-sm ${
+                  className={`relative h-10 px-4 text-xs font-semibold transition sm:px-5 ${
                     active ? "text-ns-accent-ink" : "text-[#B5BAC2] hover:text-white"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="pricing-tab-pill"
-                      transition={{ duration: 0.38, ease: NS_EASE }}
-                      className="absolute inset-0 rounded-full bg-ns-accent shadow-[0_0_18px_rgba(var(--ns-accent-rgb), )]"
+                      transition={{ duration: 0.34, ease: NS_EASE }}
+                      className="absolute inset-0 bg-ns-accent"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -62,50 +66,39 @@ export function PricingSection({
           </div>
         </Reveal>
 
-        <div className="mt-12">
+        <div className="mt-10">
           {filtered.length === 0 ? (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: NS_EASE }}
-              className="ns-dot-matrix ns-glass mx-auto max-w-3xl rounded-[24px] p-12 text-center"
-            >
+            <div className="ns-dot-matrix border border-white/12 bg-black p-12 text-center">
               <p className="text-sm text-[#D4D6DA]">{copy.bundleNotice}</p>
-            </motion.div>
+            </div>
           ) : (
             <div
-              className={`grid grid-cols-1 gap-6 ${
+              className={`grid grid-cols-1 divide-y divide-white/12 border border-white/12 bg-[#08090C] md:divide-x md:divide-y-0 ${
                 filtered.length === 1
-                  ? "mx-auto max-w-md"
+                  ? "mx-auto max-w-lg"
                   : filtered.length === 2
-                  ? "mx-auto max-w-4xl md:grid-cols-2"
+                  ? "md:grid-cols-2"
                   : "md:grid-cols-3"
               }`}
             >
-              {filtered.map((plan, idx) => (
-                <motion.div
-                  key={`${plan.name}-${idx}`}
-                  initial={prefersReduced ? false : { opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.12 }}
-                  transition={{
-                    duration: 0.85,
-                    delay: idx * 0.1,
-                    ease: NS_EASE,
-                  }}
-                  className={`flex flex-col justify-between rounded-[24px] p-7 transition ${
-                    plan.isHighlighted
-                      ? "ns-glass-accent ns-glow-travel"
-                      : "ns-glass hover:border-white/15"
+              {filtered.map((plan) => (
+                <div
+                  key={plan.id}
+                  className={`relative flex flex-col justify-between p-7 sm:p-8 ${
+                    plan.isHighlighted ? "bg-[#0F1014]" : ""
                   }`}
                 >
+                  {plan.isHighlighted && (
+                    <div className="absolute inset-x-0 top-0 h-[3px] bg-ns-accent" />
+                  )}
+
                   <div>
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="text-xl font-semibold text-white">
                         {plan.name}
                       </h3>
                       {plan.badge && (
-                        <span className="rounded-full bg-ns-accent px-3 py-0.5 text-[11px] font-semibold text-ns-accent-ink">
+                        <span className="bg-ns-accent px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-ink">
                           {plan.badge}
                         </span>
                       )}
@@ -114,54 +107,58 @@ export function PricingSection({
                       {plan.subtitle}
                     </p>
 
-                    {/* In-place Price Morphing */}
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={`${plan.id}-${plan.priceLabel}`}
-                        initial={prefersReduced ? false : { opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={prefersReduced ? undefined : { opacity: 0, y: -6 }}
-                        transition={{ duration: 0.22, ease: NS_EASE }}
-                      >
-                        <div className="mt-6 flex items-baseline gap-2">
-                          <span className="font-mono-tabular text-4xl font-bold tracking-tight text-white">
+                    <div className="mt-6 border-y border-white/10 py-5">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={`${plan.id}-${plan.priceLabel}`}
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -8 }}
+                          transition={{ duration: 0.25, ease: NS_EASE }}
+                          className="flex items-baseline gap-1.5"
+                        >
+                          <span className="font-mono-tabular text-4xl font-semibold tracking-tight text-white">
                             {plan.priceLabel}
                           </span>
-                          <span className="text-xs text-[#8B919A]">
-                            {plan.pricePeriod}
-                          </span>
-                        </div>
-                        <p className="mt-2 min-h-[32px] text-[11px] leading-relaxed text-[#8B919A]">
+                          {plan.pricePeriod && (
+                            <span className="text-xs text-[#9CA3AF]">
+                              {plan.pricePeriod}
+                            </span>
+                          )}
+                        </motion.div>
+                      </AnimatePresence>
+                      {plan.billingNote && (
+                        <p className="mt-1 font-mono-tabular text-[11px] text-[#9CA3AF]">
                           {plan.billingNote}
                         </p>
-                      </motion.div>
-                    </AnimatePresence>
+                      )}
+                    </div>
 
-                    <Link
-                      href={plan.ctaHref || "/contact"}
-                      className={`mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-full text-xs font-semibold transition ${
-                        plan.isHighlighted
-                          ? "bg-ns-accent text-ns-accent-ink hover:bg-white hover:text-black"
-                          : "border border-white/12 bg-white/[0.04] text-white hover:border-ns-accent/60 hover:bg-white/10"
-                      }`}
-                    >
-                      <span>{plan.ctaLabel}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                    <ul className="mt-6 space-y-3">
+                      {plan.features.map((feat) => (
+                        <li
+                          key={feat}
+                          className="flex items-start gap-2.5 text-xs text-[#D4D6DA]"
+                        >
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <ul className="mt-7 space-y-3 border-t border-white/8 pt-6">
-                    {plan.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2.5 text-xs text-[#D4D6DA]"
-                      >
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ns-accent" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
+                  <Link
+                    href={plan.ctaHref || "/contact"}
+                    className={`group mt-8 flex h-12 w-full items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] transition ${
+                      plan.isHighlighted
+                        ? "bg-ns-accent text-ns-accent-ink hover:bg-white hover:text-black"
+                        : "border border-white/15 bg-white/[0.04] text-white hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink"
+                    }`}
+                  >
+                    <span>{plan.ctaLabel}</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
               ))}
             </div>
           )}

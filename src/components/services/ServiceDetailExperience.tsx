@@ -2,10 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Plus } from "lucide-react";
 import type { IndustryItem, ServiceItem } from "@/types/cms";
-import { PlanetaryHorizon } from "@/components/cosmic/PlanetaryHorizon";
+import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
@@ -17,123 +17,185 @@ export function ServiceDetailExperience({
   industries: IndustryItem[];
 }) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [specTab, setSpecTab] = useState<"problem" | "what" | "timeline">("problem");
 
   return (
     <div className="bg-[var(--ns-bg)]">
-      {/* Hero */}
-      <section className="relative flex min-h-[70dvh] flex-col items-center justify-center overflow-hidden bg-[var(--ns-bg)] px-4 pt-28 pb-24 text-center sm:px-8">
-        <PlanetaryHorizon intensity="normal" />
-        <Reveal className="relative z-10 mx-auto max-w-[840px]">
-          <span className="inline-flex rounded-full border border-white/10 bg-white/[0.04] px-4 py-1 text-xs font-medium text-ns-accent">
-            {service.categoryName || service.heroBadge}
-          </span>
-          <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-[-0.03em] text-white sm:text-6xl">
-            {service.title}
-          </h1>
-          <p className="mx-auto mt-4 max-w-[58ch] text-sm text-[#B5BAC2] sm:text-base">
-            {service.tagline}
-          </p>
-          <div className="mt-8 flex justify-center gap-3">
-            <Link
-              href={`/contact?service=${encodeURIComponent(service.title)}`}
-              className="ns-glass-accent inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:bg-ns-accent hover:text-ns-accent-ink"
-            >
-              <span>Start this service</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-        </Reveal>
-      </section>
+      {/* Asymmetric Product-Spec Hero */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+        <SignalGridBackdrop variant="grid" />
 
-      {/* 1-3: Problem, Explanation, Expected Timeline */}
-      <section className="mx-auto max-w-[1220px] px-4 py-20 sm:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-            <span className="inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] font-medium text-ns-accent">
-              {service.heroBadge || "Why it matters"}
+        <div className="relative z-10 mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="inline-flex border border-white/15 bg-white/[0.04] px-3.5 py-1 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-ns-accent-soft">
+              {service.categoryName || service.heroBadge}
             </span>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              What {service.title.split("(")[0].trim()} solves for your growth
-            </h2>
-            {service.imageUrl && (
-              <div className="ns-glass mt-6 overflow-hidden rounded-[20px] p-2">
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-6xl">
+              {service.title}
+            </h1>
+            <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[#B5BAC2] sm:text-base">
+              {service.tagline}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href={`/contact?service=${encodeURIComponent(service.title)}`}
+                className="inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-black"
+              >
+                <span>Start this service</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex h-11 items-center border border-white/15 bg-white/[0.03] px-5 text-xs font-semibold text-white transition hover:border-ns-accent"
+              >
+                All services
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            {service.imageUrl ? (
+              <div className="ns-panel overflow-hidden p-2">
                 <img
                   src={service.imageUrl}
                   alt={service.title}
-                  className="aspect-[16/10] w-full rounded-[14px] object-cover"
+                  className="aspect-[16/10] w-full object-cover"
                 />
+              </div>
+            ) : (
+              <div className="ns-panel-accent p-7">
+                <div className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-ns-accent-soft">
+                  Scope Overview
+                </div>
+                <div className="mt-4 grid grid-cols-2 divide-x divide-white/10 border border-white/10 bg-black/70">
+                  <div className="p-4">
+                    <div className="font-mono-tabular text-2xl font-semibold text-white">
+                      {service.deliverables.length}
+                    </div>
+                    <div className="mt-1 text-[11px] text-[#9CA3AF]">
+                      Core deliverables
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <div className="font-mono-tabular text-2xl font-semibold text-ns-accent-soft">
+                      {service.processSteps.length} steps
+                    </div>
+                    <div className="mt-1 text-[11px] text-[#9CA3AF]">
+                      Execution cadence
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-4 text-xs leading-relaxed text-[#D4D6DA]">
+                  {service.shortDescription}
+                </p>
               </div>
             )}
           </div>
+        </div>
+      </section>
 
-          <div className="space-y-6 lg:col-span-7">
-            <Reveal className="ns-glass rounded-[22px] p-7">
-              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-ns-accent">
+      {/* Strategic Breakdown: Interactive Spec Switcher + Manifesto Columns */}
+      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
+        <div className="mx-auto max-w-[1280px]">
+          <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+                {service.heroBadge || "Why it matters"}
+              </span>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                What {service.title.split("(")[0].trim()} solves for your growth
+              </h2>
+            </div>
+
+            <div className="inline-flex w-fit border border-white/15 bg-black p-1 sm:hidden">
+              {(["problem", "what", "timeline"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setSpecTab(k)}
+                  className={`px-3 py-1.5 text-[11px] font-semibold uppercase ${
+                    specTab === k
+                      ? "bg-ns-accent text-ns-accent-ink"
+                      : "text-[#A3A7AD]"
+                  }`}
+                >
+                  {k === "problem" ? "Problem" : k === "what" ? "Approach" : "Timeline"}
+                </button>
+              ))}
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 divide-y divide-white/10 border border-white/12 bg-[#08090C] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div
+              className={`p-7 ${specTab !== "problem" ? "hidden sm:block" : ""}`}
+            >
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-ns-accent-soft">
                 01 · {service.problemTitle || "The Problem"}
               </span>
-              <p className="mt-3 text-base leading-relaxed text-white sm:text-lg">
+              <p className="mt-4 text-sm leading-relaxed text-white sm:text-base">
                 {service.problemDescription}
               </p>
-            </Reveal>
-
-            <Reveal delay={0.08} className="ns-glass rounded-[22px] p-7">
-              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8B919A]">
+            </div>
+            <div className={`p-7 ${specTab !== "what" ? "hidden sm:block" : ""}`}>
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9CA3AF]">
                 02 · What It Is
               </span>
-              <p className="mt-3 text-sm leading-relaxed text-[#D4D6DA]">
+              <p className="mt-4 text-sm leading-relaxed text-[#D4D6DA]">
                 {service.whatItIs}
               </p>
-            </Reveal>
-
-            <Reveal delay={0.14} className="ns-glass rounded-[22px] p-7">
-              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8B919A]">
+            </div>
+            <div
+              className={`p-7 ${specTab !== "timeline" ? "hidden sm:block" : ""}`}
+            >
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#9CA3AF]">
                 03 · How Long It Takes
               </span>
-              <p className="mt-3 text-sm leading-relaxed text-[#D4D6DA]">
+              <p className="mt-4 text-sm leading-relaxed text-[#D4D6DA]">
                 {service.timelineExpectation}
               </p>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4: Six Deliverables */}
-      <section className="mx-auto max-w-[1220px] px-4 py-20 sm:px-8">
-        <Reveal className="text-center">
-          <span className="inline-flex rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-[11px] text-[#D4D6DA]">
-            What you get
-          </span>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            Done properly, end to end
-          </h2>
-        </Reveal>
+      {/* Deliverables Tabular Ledger Rows */}
+      <section className="border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
+        <div className="mx-auto max-w-[1220px]">
+          <Reveal className="mb-10">
+            <span className="font-mono-tabular text-[11px] uppercase tracking-[0.2em] text-ns-accent-soft">
+              What you get
+            </span>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              Done properly, end to end
+            </h2>
+          </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {service.deliverables.map((d, idx) => (
-            <Reveal key={d.number + d.title} delay={idx * 0.05}>
-              <div className="ns-glass flex h-full flex-col justify-between rounded-[20px] p-6">
-                <div>
-                  <span className="font-mono-tabular text-xs font-semibold text-ns-accent">
-                    {d.number}
-                  </span>
-                  <h3 className="mt-3 text-lg font-semibold text-white">
-                    {d.title}
-                  </h3>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-[#A3A7AD]">
+          <div className="divide-y divide-white/10 border-y border-white/10">
+            {service.deliverables.map((d) => (
+              <div
+                key={d.number + d.title}
+                className="group grid grid-cols-1 gap-3 border-l-2 border-transparent py-6 pl-4 transition hover:border-ns-accent hover:bg-white/[0.02] md:grid-cols-12 md:items-center md:gap-8"
+              >
+                <span className="font-mono-tabular text-xs font-semibold text-ns-accent-soft md:col-span-1">
+                  {d.number}
+                </span>
+                <h3 className="text-lg font-semibold text-white md:col-span-4">
+                  {d.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-[#A3A7AD] sm:text-sm md:col-span-7">
                   {d.description}
                 </p>
               </div>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 5: Four-Step Execution Process */}
-      <section className="border-y border-white/8 bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1220px]">
-          <Reveal className="text-center">
-            <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8B919A]">
+      {/* Four-Step Execution Sprint Track */}
+      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
+        <div className="mx-auto max-w-[1280px]">
+          <Reveal>
+            <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#9CA3AF]">
               How we run it
             </span>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
@@ -141,17 +203,20 @@ export function ServiceDetailExperience({
             </h2>
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-4">
             {service.processSteps.map((st, idx) => (
               <Reveal
                 key={st.step + st.title}
-                delay={idx * 0.08}
-                className="relative border-t border-white/15 pt-8"
+                delay={idx * 0.07}
+                className="border border-white/12 bg-[#08090C] p-6"
               >
-                <span className="font-mono-tabular absolute -top-4 left-0 flex h-8 w-8 items-center justify-center rounded-full border border-ns-accent/60 bg-[var(--ns-bg)] text-xs font-semibold text-ns-accent">
-                  {st.step}
-                </span>
-                <h3 className="text-lg font-semibold text-white">{st.title}</h3>
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span className="font-mono-tabular text-xs font-semibold text-ns-accent-soft">
+                    STEP {st.step}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 text-white/25" />
+                </div>
+                <h3 className="mt-4 text-lg font-semibold text-white">{st.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#A3A7AD]">
                   {st.description}
                 </p>
@@ -161,32 +226,30 @@ export function ServiceDetailExperience({
         </div>
       </section>
 
-      {/* 6: Animated Monthly Reporting Dashboard */}
-      <section className="mx-auto max-w-[1220px] px-4 py-20 sm:px-8">
-        <Reveal className="text-center">
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8B919A]">
-            Reporting
-          </span>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            What you&apos;ll see every month
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.1} className="ns-glass mt-10 rounded-[24px] p-6 sm:p-8">
-          <div className="mb-6 flex items-center justify-between border-b border-white/8 pb-4 text-[11px] uppercase tracking-[0.18em] text-[#8B919A]">
-            <span>Monthly Report</span>
-            <span className="font-mono-tabular text-ns-accent">
-              {String(service.monthlyMetrics.length).padStart(2, "0")} Measures
+      {/* Monthly Telemetry Dashboard */}
+      <section className="border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
+        <div className="mx-auto max-w-[1280px]">
+          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#9CA3AF]">
+                Reporting
+              </span>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                What you&apos;ll see every month
+              </h2>
+            </div>
+            <span className="font-mono-tabular text-xs text-ns-accent-soft">
+              {String(service.monthlyMetrics.length).padStart(2, "0")} Live Metrics
             </span>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.monthlyMetrics.map((m) => (
               <div
                 key={m.number}
-                className="rounded-[16px] border border-white/8 bg-black/70 p-5"
+                className="border border-white/12 bg-[#07080B] p-5"
               >
-                <span className="font-mono-tabular text-[11px] text-[#8B919A]">
+                <span className="font-mono-tabular text-[11px] text-[#9CA3AF]">
                   {m.number}
                 </span>
                 <h3 className="mt-2 min-h-[40px] text-sm font-semibold text-white">
@@ -200,15 +263,15 @@ export function ServiceDetailExperience({
                       whileInView={{ scaleY: 1 }}
                       viewport={{ once: true }}
                       transition={{
-                        duration: 0.6,
-                        delay: bIdx * 0.05,
+                        duration: 0.55,
+                        delay: bIdx * 0.04,
                         ease: NS_EASE,
                       }}
                       style={{
                         height: `${Math.max(18, height)}%`,
                         transformOrigin: "bottom",
                       }}
-                      className={`flex-1 rounded-sm ${
+                      className={`flex-1 ${
                         bIdx >= m.bars.length - 3
                           ? "bg-ns-accent"
                           : "bg-white/20"
@@ -219,98 +282,82 @@ export function ServiceDetailExperience({
               </div>
             ))}
           </div>
-        </Reveal>
-      </section>
-
-      {/* 7: Industries Served */}
-      <section className="mx-auto max-w-[1220px] px-4 py-16 sm:px-8">
-        <Reveal className="text-center">
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8B919A]">
-            By industry
-          </span>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Built for high-growth categories
-          </h2>
-        </Reveal>
-
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {industries.slice(0, 6).map((ind, idx) => (
-            <Link
-              key={ind.id}
-              href={`/industries/${ind.slug}`}
-              className="ns-glass group rounded-[18px] p-5 transition hover:border-ns-accent/45"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-mono-tabular text-[11px] text-[#8B919A]">
-                  0{idx + 1}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#8B919A] group-hover:text-ns-accent" />
-              </div>
-              <h3 className="mt-2 text-base font-semibold text-white">
-                {ind.name}
-              </h3>
-              <p className="mt-1.5 line-clamp-2 text-xs text-[#A3A7AD]">
-                {ind.description}
-              </p>
-            </Link>
-          ))}
         </div>
       </section>
 
-      {/* 8: Interactive FAQs */}
-      <section className="mx-auto max-w-[900px] px-4 py-20 sm:px-8">
-        <Reveal className="text-center">
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8B919A]">
-            FAQ
-          </span>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            Questions people ask
-          </h2>
-        </Reveal>
-
-        <div className="mt-10 space-y-3">
-          {service.faqs.map((faq, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <div
-                key={faq.question}
-                className="ns-glass overflow-hidden rounded-[18px]"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+      {/* Industries & Compact FAQ Accordion Split */}
+      <section className="bg-[#040406] px-4 py-20 sm:px-8">
+        <div className="mx-auto max-w-[1280px]">
+          <div className="mb-16">
+            <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#9CA3AF]">
+              Industries Served
+            </span>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {industries.slice(0, 6).map((ind) => (
+                <Link
+                  key={ind.id}
+                  href={`/industries/${ind.slug}`}
+                  className="inline-flex items-center gap-2 border border-white/12 bg-[#0A0B0E] px-4 py-2 text-xs font-medium text-white transition hover:border-ns-accent hover:text-ns-accent-soft"
                 >
-                  <span className="text-sm font-semibold text-white sm:text-base">
-                    {faq.question}
-                  </span>
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-ns-accent">
-                    {isOpen ? (
-                      <ChevronDown className="h-4 w-4 rotate-180 transition-transform" />
-                    ) : (
-                      <Plus className="h-4 w-4" />
-                    )}
-                  </span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: NS_EASE }}
-                      className="overflow-hidden"
+                  <span>{ind.name}</span>
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <span className="font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-ns-accent-soft">
+                FAQ
+              </span>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Questions people ask
+              </h2>
+            </div>
+
+            <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-8">
+              {service.faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 py-5 text-left"
                     >
-                      <p className="border-t border-white/8 px-6 py-4 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
-                        {faq.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+                      <span className="text-sm font-semibold text-white sm:text-base">
+                        {faq.question}
+                      </span>
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-white/15 text-ns-accent-soft">
+                        {isOpen ? (
+                          <ChevronDown className="h-4 w-4 rotate-180 transition-transform" />
+                        ) : (
+                          <Plus className="h-4 w-4" />
+                        )}
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.25, ease: NS_EASE }}
+                          className="overflow-hidden"
+                        >
+                          <p className="pb-5 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
+                            {faq.answer}
+                          </p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 

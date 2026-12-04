@@ -54,12 +54,12 @@ export function Footer({
   }
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/8 bg-[var(--ns-bg)] pt-16 pb-10">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
-        {/* Top Row: Brand Info, Sitemap, Resources, Newsletter */}
-        <div className="grid grid-cols-1 gap-10 pb-14 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
+    <footer className="relative overflow-hidden border-t border-white/12 bg-[var(--ns-bg)] pt-16 pb-10">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
+        {/* Tier 1: Swiss Editorial Masthead Split — Newsletter Brief + Coordinates */}
+        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <Link href="/" className="inline-flex items-center">
               <BrandLogo
                 logoUrl={config.brand.logoUrl}
                 agencyName={config.brand.agencyName}
@@ -68,14 +68,17 @@ export function Footer({
                 className="h-10 w-auto max-w-[175px] object-contain"
               />
             </Link>
+            <p className="mt-5 max-w-[40ch] text-sm leading-relaxed text-[#B5BAC2]">
+              {config.brand.tagline}
+            </p>
 
-            <div className="mt-6 space-y-3 text-xs leading-relaxed text-[#A3A7AD]">
+            <div className="mt-6 space-y-2.5 text-xs text-[#A3A7AD]">
               <p className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ns-accent" />
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
                 <span>{config.contact.address}</span>
               </p>
               <p className="flex items-center gap-2.5">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-ns-accent" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
                 <a
                   href={`mailto:${config.contact.email}`}
                   className="hover:text-white"
@@ -84,7 +87,7 @@ export function Footer({
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-ns-accent" />
+                <Phone className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
                 <a
                   href={`tel:${config.contact.phone.replace(/\s+/g, "")}`}
                   className="hover:text-white"
@@ -94,14 +97,14 @@ export function Footer({
               </p>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-2">
               {config.footer.socialLinks.map((s) => (
                 <a
                   key={s.platform}
                   href={s.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-medium text-[#D4D6DA] transition hover:border-ns-accent/50 hover:text-white"
+                  className="border border-white/12 bg-white/[0.03] px-3 py-1.5 text-[11px] font-medium text-[#D4D6DA] transition hover:border-ns-accent hover:text-white"
                 >
                   {s.platform}
                 </a>
@@ -109,34 +112,34 @@ export function Footer({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 lg:col-span-4">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-3">
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B919A]">
-                Site Map
+              <h3 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
+                Studio
               </h3>
               <ul className="mt-4 space-y-2.5 text-xs text-[#D4D6DA]">
                 <li>
-                  <Link href="/about" className="hover:text-ns-accent">
+                  <Link href="/about" className="hover:text-ns-accent-soft">
                     About us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="hover:text-ns-accent">
+                  <Link href="/services" className="hover:text-ns-accent-soft">
                     All services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/work" className="hover:text-ns-accent">
-                    Work & case studies
+                  <Link href="/work" className="hover:text-ns-accent-soft">
+                    Case studies
                   </Link>
                 </li>
                 <li>
-                  <Link href="/team" className="hover:text-ns-accent">
+                  <Link href="/team" className="hover:text-ns-accent-soft">
                     Our team
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="hover:text-ns-accent">
+                  <Link href="/contact" className="hover:text-ns-accent-soft">
                     Contact us
                   </Link>
                 </li>
@@ -144,22 +147,28 @@ export function Footer({
             </div>
 
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B919A]">
-                Resources
+              <h3 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
+                Legal
               </h3>
               <ul className="mt-4 space-y-2.5 text-xs text-[#D4D6DA]">
                 <li>
-                  <Link href="/terms" className="hover:text-ns-accent">
+                  <Link href="/terms" className="hover:text-ns-accent-soft">
                     Terms of use
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy-policy" className="hover:text-ns-accent">
+                  <Link
+                    href="/privacy-policy"
+                    className="hover:text-ns-accent-soft"
+                  >
                     Privacy policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/refund-policy" className="hover:text-ns-accent">
+                  <Link
+                    href="/refund-policy"
+                    className="hover:text-ns-accent-soft"
+                  >
                     Refund policy
                   </Link>
                 </li>
@@ -167,38 +176,39 @@ export function Footer({
             </div>
           </div>
 
-          {/* Newsletter Card */}
+          {/* Inline Signal Dispatch Newsletter */}
           <div className="lg:col-span-4">
-            <div className="ns-glass rounded-[20px] p-5 sm:p-6">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
-                Join us
-              </span>
-              <h3 className="mt-2 text-lg font-semibold leading-snug text-white">
+            <div className="ns-panel p-6">
+              <div className="flex items-center justify-between">
+                <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+                  Signal Dispatch
+                </span>
+                <span className="h-2 w-2 bg-ns-accent" />
+              </div>
+              <h3 className="mt-2.5 text-lg font-semibold leading-snug text-white">
                 {config.footer.newsletterTitle}
               </h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[#A3A7AD]">
                 {config.footer.newsletterSubtitle}
               </p>
 
-              <form onSubmit={handleSubscribe} className="mt-4">
-                <div className="flex items-center gap-2 rounded-full border border-white/10 bg-black/70 p-1.5 pl-4">
+              <form onSubmit={handleSubscribe} className="mt-5">
+                <div className="flex items-stretch border border-white/15 bg-black">
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
+                    placeholder="you@company.com"
                     aria-label="Newsletter email"
-                    className="w-full bg-transparent text-xs text-white placeholder:text-[#8B919A] focus:outline-none"
+                    className="h-11 w-full bg-transparent px-3.5 text-xs text-white placeholder:text-[#8B919A] focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-black transition hover:bg-ns-accent"
+                    className="inline-flex h-11 shrink-0 items-center gap-1.5 bg-ns-accent px-4 text-xs font-semibold text-ns-accent-ink transition hover:bg-white hover:text-black"
                   >
-                    <span>
-                      {status === "done" ? "Joined" : "Subscribe"}
-                    </span>
+                    <span>{status === "done" ? "Joined" : "Subscribe"}</span>
                     {status === "done" ? (
                       <Check className="h-3.5 w-3.5" />
                     ) : (
@@ -208,8 +218,8 @@ export function Footer({
                 </div>
                 {msg && (
                   <p
-                    className={`mt-2 text-[11px] ${
-                      status === "error" ? "text-red-400" : "text-ns-accent"
+                    className={`mt-2.5 text-[11px] ${
+                      status === "error" ? "text-red-400" : "text-ns-accent-soft"
                     }`}
                   >
                     {msg}
@@ -220,83 +230,103 @@ export function Footer({
           </div>
         </div>
 
-        {/* Programmatic SEO Directories — 3 Columns Side-by-Side */}
-        <div className="grid grid-cols-1 gap-10 border-t border-white/8 py-12 md:grid-cols-3">
-          <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8B919A]">
-              Services
-            </span>
-            <h4 className="mt-1 text-base font-semibold text-white">
+        {/* Tier 2: Hairline Directory Matrix */}
+        <div className="grid grid-cols-1 divide-y divide-white/[0.08] border-b border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="py-10 md:pr-8">
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
+                01 · Services
+              </span>
+              <span className="font-mono-tabular text-[10px] text-ns-accent-soft">
+                {services.length}
+              </span>
+            </div>
+            <h4 className="mt-2 text-sm font-semibold text-white">
               Growth Services by {config.brand.agencyName}
             </h4>
-            <div className="mt-4 flex flex-col gap-2 text-xs text-[#A3A7AD]">
+            <div className="mt-4 flex flex-col gap-1.5 text-xs text-[#A3A7AD]">
               {services.map((s) => (
                 <Link
                   key={s.id}
                   href={`/services/${s.slug}`}
-                  className="py-0.5 transition hover:text-ns-accent"
+                  className="group flex items-center gap-2 py-0.5 transition hover:text-white"
                 >
-                  {s.title}
+                  <span className="h-1 w-1 bg-white/20 transition group-hover:bg-ns-accent" />
+                  <span>{s.title}</span>
                 </Link>
               ))}
             </div>
           </div>
 
-          <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8B919A]">
-              Industries
-            </span>
-            <h4 className="mt-1 text-base font-semibold text-white">
+          <div className="py-10 md:px-8">
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
+                02 · Industries
+              </span>
+              <span className="font-mono-tabular text-[10px] text-ns-accent-soft">
+                {industries.length}
+              </span>
+            </div>
+            <h4 className="mt-2 text-sm font-semibold text-white">
               Industries We Scale
             </h4>
-            <div className="mt-4 flex flex-col gap-2 text-xs text-[#A3A7AD]">
+            <div className="mt-4 flex flex-col gap-1.5 text-xs text-[#A3A7AD]">
               {industries.map((ind) => (
                 <Link
                   key={ind.id}
                   href={`/industries/${ind.slug}`}
-                  className="py-0.5 transition hover:text-ns-accent"
+                  className="group flex items-center gap-2 py-0.5 transition hover:text-white"
                 >
-                  {ind.name}
+                  <span className="h-1 w-1 bg-white/20 transition group-hover:bg-ns-accent" />
+                  <span>{ind.name}</span>
                 </Link>
               ))}
             </div>
           </div>
 
-          <div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#8B919A]">
-              Locations
-            </span>
-            <h4 className="mt-1 text-base font-semibold text-white">
-              Digital Agency Across India & Global Hubs
+          <div className="py-10 md:pl-8">
+            <div className="flex items-center justify-between">
+              <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
+                03 · Locations
+              </span>
+              <span className="font-mono-tabular text-[10px] text-ns-accent-soft">
+                {locations.length}
+              </span>
+            </div>
+            <h4 className="mt-2 text-sm font-semibold text-white">
+              Digital Agency Hubs
             </h4>
-            <div className="mt-4 flex flex-col gap-2 text-xs text-[#A3A7AD]">
+            <div className="mt-4 flex flex-col gap-1.5 text-xs text-[#A3A7AD]">
               {locations.map((loc) => (
                 <Link
                   key={loc.id}
                   href={`/locations/${loc.slug}`}
-                  className="py-0.5 transition hover:text-ns-accent"
+                  className="group flex items-center gap-2 py-0.5 transition hover:text-white"
                 >
-                  Digital Agency in {loc.city}
+                  <span className="h-1 w-1 bg-white/20 transition group-hover:bg-ns-accent" />
+                  <span>Digital Agency in {loc.city}</span>
                 </Link>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Giant Watermark + Light-Beam Back to Top */}
-        <div className="relative mt-4 flex flex-col items-center border-t border-white/8 pt-10">
+        {/* Tier 3: Outline Architectural Wordmark + Bottom Strip */}
+        <div className="pt-8">
           <svg
             aria-hidden="true"
             role="presentation"
-            viewBox="0 0 1200 180"
-            className="pointer-events-none h-auto w-full max-w-[1100px] select-none"
+            viewBox="0 0 1200 170"
+            className="pointer-events-none h-auto w-full select-none"
           >
             <text
               x="50%"
-              y="142"
+              y="138"
               textAnchor="middle"
-              fill="rgba(255,255,255,0.045)"
-              fontSize="162"
+              fill="rgba(255,255,255,0.025)"
+              stroke="rgba(var(--ns-accent-rgb), 0.16)"
+              strokeWidth="1.2"
+              fontSize="158"
               fontWeight="700"
               letterSpacing="-5"
             >
@@ -304,28 +334,19 @@ export function Footer({
             </text>
           </svg>
 
-          <div className="relative mt-4 flex w-full items-center justify-center py-4">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute h-12 w-[72%] max-w-[420px] rounded-full bg-ns-accent/28 blur-[24px]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute h-px w-full max-w-[540px] bg-gradient-to-r from-transparent via-[var(--ns-accent)] to-transparent opacity-90"
-            />
+          <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row">
+            <p className="text-xs text-[#9CA3AF]">
+              {config.footer.copyrightText}
+            </p>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="group relative inline-flex h-10 items-center gap-2 rounded-full border border-ns-accent/60 bg-[#F5F3EE] px-6 text-xs font-semibold text-[#080A09] shadow-[0_0_28px_rgba(var(--ns-accent-rgb),0.45),inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-ns-accent hover:text-ns-accent-ink hover:shadow-[0_0_38px_rgba(var(--ns-accent-rgb),0.7)]"
+              className="group inline-flex h-10 items-center gap-2 border border-white/15 bg-white/[0.03] px-4 text-xs font-semibold text-white transition hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink"
             >
               <span>Back to top</span>
-              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" />
+              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
             </button>
           </div>
-
-          <p className="mt-5 text-center text-[11px] text-[#8B919A]">
-            {config.footer.copyrightText}
-          </p>
         </div>
       </div>
     </footer>

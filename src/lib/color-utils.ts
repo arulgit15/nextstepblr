@@ -29,7 +29,7 @@ export function getContrastInk(hex: string | undefined | null): "#000000" | "#FF
     parseInt(norm.slice(5, 7), 16) / 255,
   ].map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
   const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-  return luminance > 0.36 ? "#000000" : "#FFFFFF";
+  return luminance > 0.1791 ? "#000000" : "#FFFFFF";
 }
 
 export interface BrandThemePreset {

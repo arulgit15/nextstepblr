@@ -1,16 +1,11 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { TeamMember, TeamPageData } from "@/types/cms";
-import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 export function TeamExperience({
@@ -20,250 +15,208 @@ export function TeamExperience({
   page: TeamPageData;
   members: TeamMember[];
 }) {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [eyeOffset, setEyeOffset] = useState({ x: 0, y: 0 });
-
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end end"],
-  });
-
-  const leftWordX = useTransform(scrollYProgress, [0, 0.58], ["0vw", "-26vw"]);
-  const rightWordX = useTransform(scrollYProgress, [0, 0.58], ["0vw", "26vw"]);
-  const wordOpacity = useTransform(scrollYProgress, [0.15, 0.65], [1, 0.16]);
-  const panelScale = useTransform(scrollYProgress, [0.06, 0.7], [0.18, 1]);
-  const panelOpacity = useTransform(scrollYProgress, [0.1, 0.44], [0, 1]);
-
-  const wordmark = page.heroWordmark || "TEAM";
-  const half = Math.ceil(wordmark.length / 2);
-  const leftText = wordmark.slice(0, half);
-  const rightText = wordmark.slice(half);
 
   const founders = members.filter((m) => m.isFounder);
   const specialists = members.filter((m) => !m.isFounder);
 
-  function handleEyeTrack(e: React.MouseEvent<HTMLElement>) {
-    if (prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 6;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 6;
-    setEyeOffset({ x: nx, y: ny });
-  }
-
   return (
-    <div className="bg-[var(--ns-bg)]" onMouseMove={handleEyeTrack}>
-      {/* 1. Kinetic Split-Word TEAM Hero + Center Tile Expansion */}
-      <section ref={heroRef} className="relative h-[185vh] bg-[var(--ns-bg)]">
-        <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden px-4 sm:px-8">
-          <div className="flex select-none items-center justify-center text-[22vw] font-semibold leading-none tracking-[-0.04em] text-white sm:text-[16vw]">
-            <motion.span
-              style={
-                prefersReduced
-                  ? undefined
-                  : { x: leftWordX, opacity: wordOpacity }
-              }
-              className="inline-block"
-            >
-              {leftText}
-            </motion.span>
-            <motion.span
-              style={
-                prefersReduced
-                  ? undefined
-                  : { x: rightWordX, opacity: wordOpacity }
-              }
-              className="inline-block"
-            >
-              {rightText}
-            </motion.span>
-          </div>
+    <div className="bg-[var(--ns-bg)]">
+      {/* 1. Asymmetric Studio Masthead (Replaces slow 185vh scroll expansion) */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+        <SignalGridBackdrop variant="grid" />
 
-          <motion.div
-            style={
-              prefersReduced
-                ? undefined
-                : { scale: panelScale, opacity: panelOpacity }
-            }
-            className="ns-glass-accent ns-glow-travel absolute z-20 flex w-[92%] max-w-[1060px] flex-col items-center justify-center rounded-[32px] px-8 py-14 text-center sm:py-20"
-          >
-            <h1 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+        <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+              People · {page.heroWordmark || "STUDIO TEAM"}
+            </span>
+            <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
               {page.heroTitle}
             </h1>
-            <p className="mt-4 max-w-[56ch] text-sm text-[#B5BAC2] sm:text-base">
-              {page.heroSubtitle}
-            </p>
-          </motion.div>
+          </div>
+
+          <div className="lg:col-span-4">
+            <div className="ns-panel-accent p-6">
+              <div className="font-mono-tabular text-2xl font-semibold text-white">
+                {String(members.length).padStart(2, "0")} Specialists
+              </div>
+              <p className="mt-2 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
+                {page.heroSubtitle}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 2. Founders Row */}
-      <section className="mx-auto max-w-[1100px] px-4 py-16 sm:px-8">
-        <Reveal className="text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            {page.foundersHeading}
-          </h2>
-          <p className="mt-2 text-xs text-[#A3A7AD] sm:text-sm">
-            {page.foundersSubtitle}
-          </p>
-        </Reveal>
+      {/* 2. Founders Editorial Split Frames */}
+      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
+        <div className="mx-auto max-w-[1280px]">
+          <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+                Leadership
+              </span>
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+                {page.foundersHeading}
+              </h2>
+            </div>
+            <p className="max-w-[44ch] text-xs text-[#A3A7AD] sm:text-sm">
+              {page.foundersSubtitle}
+            </p>
+          </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {founders.map((f, idx) => (
-            <Reveal key={f.id} delay={idx * 0.08}>
-              <div className="ns-glass group relative overflow-hidden rounded-[28px] p-6 transition hover:border-ns-accent/50 hover:shadow-[0_0_28px_-8px_rgba(var(--ns-accent-rgb), )]">
-                <div className="flex flex-col items-center gap-6 sm:flex-row">
-                  <div className="relative h-44 w-36 shrink-0 overflow-hidden rounded-[999px] border border-white/10 bg-[#101210]">
+          <div className="grid grid-cols-1 divide-y divide-white/12 border border-white/12 bg-[#08090C] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+            {founders.map((f) => (
+              <div
+                key={f.id}
+                className="group grid grid-cols-1 gap-6 p-6 sm:grid-cols-12 sm:items-center sm:p-8"
+              >
+                <div className="relative overflow-hidden border border-white/12 bg-black sm:col-span-5">
+                  <div className="aspect-[4/5] w-full overflow-hidden">
                     <img
                       src={f.photoUrl || "/images/team-1.svg"}
                       alt={f.name}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div>
-                    <span className="inline-flex rounded-full border border-ns-accent/40 bg-ns-accent/10 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ns-accent">
-                      {f.role}
-                    </span>
-                    <h3 className="mt-3 text-2xl font-semibold text-white">
-                      {f.name}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#A3A7AD] sm:text-sm">
-                      {f.bio}
-                    </p>
-                    {f.linkedinUrl && (
-                      <a
-                        href={f.linkedinUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-3 inline-flex items-center gap-1 text-[11px] font-medium text-ns-accent hover:underline"
-                      >
-                        <span>LinkedIn</span>
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
+                </div>
+
+                <div className="sm:col-span-7">
+                  <span className="inline-flex border border-ns-accent/45 bg-ns-accent/15 px-3 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
+                    {f.role}
+                  </span>
+                  <h3 className="mt-3 text-2xl font-semibold text-white">
+                    {f.name}
+                  </h3>
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
+                    {f.bio}
+                  </p>
+                  {f.linkedinUrl && (
+                    <a
+                      href={f.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold text-ns-accent-soft hover:text-white"
+                    >
+                      <span>LinkedIn</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </div>
-            </Reveal>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 3. Staggered Capsule-Shaped Team Portrait Grid with Tilted Spring Stickers */}
-      <section className="mx-auto max-w-[1320px] px-4 py-20 sm:px-8">
-        <Reveal className="text-center">
-          <span className="inline-flex rounded-full border border-white/10 bg-white/[0.04] px-4 py-1 text-[11px] font-medium text-[#D4D6DA]">
-            Our team
-          </span>
-          <h2 className="mt-3 text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            {page.teamHeading}
-          </h2>
-          <p className="mt-2 text-sm text-[#A3A7AD]">{page.teamSubtitle}</p>
+      {/* 3. Architectural Specialist Directory Grid (Sharp Rectangular Frames + Hover Badges) */}
+      <section className="mx-auto max-w-[1360px] px-4 py-20 sm:px-8 sm:py-24">
+        <Reveal className="mb-12 flex flex-col justify-between gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
+          <div>
+            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
+              Our Team
+            </span>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              {page.teamHeading}
+            </h2>
+          </div>
+          <p className="max-w-[44ch] text-xs text-[#A3A7AD] sm:text-sm">
+            {page.teamSubtitle}
+          </p>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {specialists.map((member, idx) => {
             const isHovered = hoveredId === member.id;
-            const staggerOffset = idx % 2 === 1 ? "lg:mt-10" : "";
-            const tiltAngle = idx % 2 === 0 ? -6 : 6;
-
             return (
-              <motion.div
+              <div
                 key={member.id}
-                initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  duration: 0.6,
-                  delay: (idx % 5) * 0.06,
-                  ease: NS_EASE,
-                }}
                 onMouseEnter={() => setHoveredId(member.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                className={`group relative flex flex-col items-center text-center ${staggerOffset}`}
+                className="group relative flex flex-col border border-white/10 bg-[#08090C] transition duration-300 hover:border-ns-accent/60"
               >
-                <div className="mb-3">
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-white">
-                    {member.name}
-                  </div>
-                  <div className="mt-0.5 text-[11px] text-[#8B919A]">
-                    {member.role}
-                  </div>
-                </div>
+                <div className="relative aspect-[4/4.6] w-full overflow-hidden border-b border-white/10 bg-black">
+                  <img
+                    src={member.photoUrl || "/images/team-3.svg"}
+                    alt={member.name}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
 
-                {/* Capsule Wrapper (allows tilted sticker outside clip mask) */}
-                <div className="relative w-full max-w-[215px]">
-                  <div className="ns-glass relative aspect-[3/4.2] w-full overflow-hidden rounded-[999px] transition duration-300 group-hover:-translate-y-1.5 group-hover:border-ns-accent/60">
-                    <img
-                      src={member.photoUrl || "/images/team-3.svg"}
-                      alt={member.name}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  </div>
+                  {/* Index corner stamp */}
+                  <span className="font-mono-tabular absolute top-3 left-3 border border-white/15 bg-black/80 px-2 py-0.5 text-[10px] text-[#D4D6DA]">
+                    0{idx + 1}
+                  </span>
 
-                  {/* Floating Tilted Speech-Bubble Sticker */}
+                  {/* Crisp High-Contrast Hover Sticker */}
                   {member.hoverSticker && (
-                    <motion.div
-                      initial={false}
-                      animate={
+                    <div
+                      className={`pointer-events-none absolute right-3 bottom-3 max-w-[180px] border border-black/15 bg-ns-accent px-3 py-1.5 text-[11px] font-bold leading-tight text-ns-accent-ink shadow-xl transition-all duration-200 ${
                         isHovered
-                          ? { opacity: 1, y: 0, scale: 1, rotate: tiltAngle }
-                          : { opacity: 0, y: 10, scale: 0.8, rotate: 0 }
-                      }
-                      transition={{ type: "spring", stiffness: 280, damping: 18 }}
-                      className="pointer-events-none absolute -right-2 top-8 z-20 max-w-[145px] rounded-2xl border border-black/10 bg-ns-accent px-3 py-2 text-[11px] font-bold leading-tight text-ns-accent-ink shadow-[0_10px_24px_rgba(0,0,0,0.65)]"
+                          ? "translate-y-0 opacity-100"
+                          : "translate-y-2 opacity-0"
+                      }`}
                     >
                       {member.hoverSticker}
-                    </motion.div>
+                    </div>
                   )}
                 </div>
-              </motion.div>
-            );
-          })}
 
-          {/* Hiring Card with Cursor-Tracking & Blinking Eyes */}
-          {page.hiringCard.enabled && (
-            <div className="flex flex-col items-center text-center lg:mt-10">
-              <div className="mb-3">
-                <div className="text-xs font-semibold uppercase tracking-[0.14em] text-ns-accent">
-                  {page.hiringCard.title}
-                </div>
-                <div className="mt-0.5 text-[11px] text-[#8B919A]">
-                  {page.hiringCard.subtitle}
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <h3 className="text-base font-semibold text-white">
+                      {member.name}
+                    </h3>
+                    <div className="mt-1 font-mono-tabular text-[11px] text-ns-accent-soft">
+                      {member.role}
+                    </div>
+                    {member.bio && (
+                      <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#A3A7AD]">
+                        {member.bio}
+                      </p>
+                    )}
+                  </div>
+
+                  {member.linkedinUrl && (
+                    <a
+                      href={member.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-4 inline-flex w-fit items-center gap-1 font-mono-tabular text-[11px] text-[#9CA3AF] transition hover:text-ns-accent-soft"
+                    >
+                      <span>Profile</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  )}
                 </div>
               </div>
-
-              <Link
-                href={page.hiringCard.ctaHref || "/contact"}
-                className="ns-glass-accent ns-glow-travel group flex aspect-[3/4.2] w-full max-w-[215px] flex-col items-center justify-center rounded-[999px] p-6 transition hover:-translate-y-1.5"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="animate-ns-blink flex h-8 w-6 items-center justify-center rounded-full bg-white">
-                    <span
-                      style={{
-                        transform: `translate(${eyeOffset.x}px, ${eyeOffset.y}px)`,
-                      }}
-                      className="h-2.5 w-2.5 rounded-full bg-[var(--ns-bg)] transition-transform duration-75"
-                    />
-                  </span>
-                  <span className="animate-ns-blink flex h-8 w-6 items-center justify-center rounded-full bg-white">
-                    <span
-                      style={{
-                        transform: `translate(${eyeOffset.x}px, ${eyeOffset.y}px)`,
-                      }}
-                      className="h-2.5 w-2.5 rounded-full bg-[var(--ns-bg)] transition-transform duration-75"
-                    />
-                  </span>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-1 rounded-full bg-ns-accent px-4 py-1.5 text-[11px] font-semibold text-black transition group-hover:bg-white">
-                  <span>{page.hiringCard.ctaLabel}</span>
-                  <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
-            </div>
-          )}
+            );
+          })}
         </div>
+
+        {/* Full-Width Dotted-Grid Hiring Banner */}
+        {page.hiringCard.enabled && (
+          <Link
+            href={page.hiringCard.ctaHref || "/contact"}
+            className="ns-dot-matrix ns-panel-accent group mt-10 flex flex-col items-start justify-between gap-6 p-7 transition sm:flex-row sm:items-center sm:p-10"
+          >
+            <div>
+              <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+                Open Positions
+              </span>
+              <h3 className="mt-2 text-2xl font-semibold text-white">
+                {page.hiringCard.title}
+              </h3>
+              <p className="mt-1 text-xs text-[#B5BAC2] sm:text-sm">
+                {page.hiringCard.subtitle}
+              </p>
+            </div>
+            <span className="inline-flex h-11 shrink-0 items-center gap-2 bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition group-hover:bg-white group-hover:text-black">
+              <span>{page.hiringCard.ctaLabel}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </span>
+          </Link>
+        )}
       </section>
 
       <CosmicCtaSection

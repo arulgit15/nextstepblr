@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { ServiceCategory, ServiceItem } from "@/types/cms";
-import { PlanetaryHorizon } from "@/components/cosmic/PlanetaryHorizon";
+import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
@@ -25,60 +25,91 @@ export function ServicesCatalog({
 
   return (
     <div className="bg-[var(--ns-bg)]">
-      {/* Hero */}
-      <section className="relative flex min-h-[78dvh] flex-col items-center justify-center overflow-hidden bg-[var(--ns-bg)] px-4 pt-28 pb-24 text-center sm:px-8">
-        <PlanetaryHorizon intensity="strong" />
-        <Reveal className="relative z-10 mx-auto max-w-[820px]">
-          <h1 className="text-5xl font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-7xl">
-            Every service <br />
-            <span className="font-editorial font-normal italic text-ns-accent">
-              from one team.
+      {/* Asymmetric Editorial Split Hero + Quick Category Index */}
+      <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+        <SignalGridBackdrop variant="diagonal" />
+
+        <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+              Service Directory
             </span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-[56ch] text-sm text-[#B5BAC2] sm:text-base">
-            Strategy, search, ads, social, design, engineering, production, and
-            CRM — run by one unified studio so every channel executes the same
-            plan.
-          </p>
-          <a
-            href="#service-groups"
-            className="ns-glass-accent ns-glow-travel mt-8 inline-flex h-11 items-center gap-2 rounded-full px-6 text-xs font-semibold text-white transition hover:bg-ns-accent hover:text-black"
-          >
-            <span>Know more</span>
-            <ArrowDown className="h-3.5 w-3.5" />
-          </a>
-        </Reveal>
+            <h1 className="mt-4 text-5xl font-semibold leading-[1.01] tracking-[-0.035em] text-white sm:text-7xl">
+              Every service{" "}
+              <span className="font-editorial font-normal italic text-ns-accent">
+                from one team.
+              </span>
+            </h1>
+            <p className="mt-5 max-w-[54ch] text-sm leading-relaxed text-[#B5BAC2] sm:text-base">
+              Strategy, search, ads, social, design, engineering, production, and
+              CRM — run by one unified studio so every channel executes the same
+              plan.
+            </p>
+            <a
+              href="#service-groups"
+              className="mt-8 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-black"
+            >
+              <span>Browse discipline index</span>
+              <ArrowDown className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="ns-panel divide-y divide-white/[0.08]">
+              {categories.slice(0, 6).map((c, idx) => {
+                const count = services.filter((s) => s.categoryId === c.id).length;
+                return (
+                  <a
+                    key={c.id}
+                    href={`#${c.slug}`}
+                    className="group flex items-center justify-between px-5 py-3.5 text-xs transition hover:bg-white/[0.04]"
+                  >
+                    <span className="flex items-center gap-3 font-medium text-white">
+                      <span className="font-mono-tabular text-[10px] text-ns-accent-soft">
+                        0{idx + 1}
+                      </span>
+                      <span>{c.name}</span>
+                    </span>
+                    <span className="font-mono-tabular text-[11px] text-[#9CA3AF] group-hover:text-ns-accent-soft">
+                      {count} services →
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </section>
 
-      {/* 4-Column Agency Stats Strip */}
-      <section className="border-y border-white/8 bg-[var(--ns-bg)] px-4 py-10 sm:px-8">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-6 sm:grid-cols-4">
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8B919A]">
+      {/* 4-Column Monospace Ledger Strip */}
+      <section className="border-b border-white/10 bg-[#040406] px-4 py-8 sm:px-8">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-2 gap-6 divide-white/10 sm:grid-cols-4 sm:divide-x">
+          <div className="sm:pr-6">
+            <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
               Services
             </div>
             <div className="font-mono-tabular mt-1 text-2xl font-semibold text-white sm:text-3xl">
               {services.length}
             </div>
           </div>
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8B919A]">
+          <div className="sm:px-6">
+            <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
               Service Groups
             </div>
             <div className="font-mono-tabular mt-1 text-2xl font-semibold text-white sm:text-3xl">
               {categories.length}
             </div>
           </div>
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8B919A]">
+          <div className="sm:px-6">
+            <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
               Industries Served
             </div>
-            <div className="font-mono-tabular mt-1 text-2xl font-semibold text-white sm:text-3xl">
+            <div className="font-mono-tabular mt-1 text-2xl font-semibold text-ns-accent-soft sm:text-3xl">
               {industriesCount}+
             </div>
           </div>
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8B919A]">
+          <div className="sm:pl-6">
+            <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
               Studio HQ
             </div>
             <div className="mt-1 text-lg font-semibold text-white sm:text-xl">
@@ -88,10 +119,10 @@ export function ServicesCatalog({
         </div>
       </section>
 
-      {/* Categorized Service Groups */}
+      {/* Sticky Left Sidebar + Bordered 2-Column Directory Matrix */}
       <section id="service-groups" className="bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1280px] space-y-20">
-          {categories.map((cat) => {
+        <div className="mx-auto max-w-[1360px] divide-y divide-white/10">
+          {categories.map((cat, catIdx) => {
             const catServices = services.filter((s) => s.categoryId === cat.id);
             if (catServices.length === 0) return null;
             const isExpanded = Boolean(expandedGroups[cat.id]);
@@ -100,29 +131,37 @@ export function ServicesCatalog({
               : catServices.slice(0, 6);
 
             return (
-              <div key={cat.id} id={cat.slug} className="scroll-mt-28">
-                <Reveal className="mb-8 text-center">
-                  <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+              <div
+                key={cat.id}
+                id={cat.slug}
+                className="grid scroll-mt-28 grid-cols-1 gap-10 py-16 first:pt-0 lg:grid-cols-12"
+              >
+                <Reveal className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
+                  <span className="font-mono-tabular text-xs font-semibold text-ns-accent-soft">
+                    0{catIdx + 1} · Discipline
+                  </span>
+                  <h2 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
                     {cat.name}
                   </h2>
-                  <p className="mx-auto mt-2 max-w-[56ch] text-xs text-[#A3A7AD] sm:text-sm">
+                  <p className="mt-3 max-w-[38ch] text-xs leading-relaxed text-[#A3A7AD] sm:text-sm">
                     {cat.shortDescription}
                   </p>
                 </Reveal>
 
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {visibleServices.map((svc, idx) => (
-                    <Reveal key={svc.id} delay={idx * 0.04}>
+                <div className="lg:col-span-8">
+                  <div className="grid grid-cols-1 divide-y divide-white/10 border border-white/12 bg-[#07080B] sm:grid-cols-2 sm:divide-x sm:divide-y">
+                    {visibleServices.map((svc, idx) => (
                       <Link
+                        key={svc.id}
                         href={`/services/${svc.slug}`}
-                        className="ns-glass group flex h-full flex-col justify-between rounded-[20px] p-6 transition hover:border-ns-accent/45 hover:bg-ns-accent/[0.04]"
+                        className="group flex flex-col justify-between p-6 transition hover:bg-white/[0.04]"
                       >
                         <div>
                           <div className="flex items-center justify-between">
-                            <span className="font-mono-tabular text-xs font-semibold text-[#8B919A] group-hover:text-ns-accent">
+                            <span className="font-mono-tabular text-xs font-semibold text-[#9CA3AF] group-hover:text-ns-accent-soft">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <ArrowRight className="h-4 w-4 text-[#8B919A] transition group-hover:translate-x-1 group-hover:text-ns-accent" />
+                            <ArrowRight className="h-4 w-4 text-[#8B919A] transition group-hover:translate-x-1 group-hover:text-ns-accent-soft" />
                           </div>
                           <h3 className="mt-4 text-lg font-semibold text-white">
                             {svc.title}
@@ -131,32 +170,32 @@ export function ServicesCatalog({
                             {svc.shortDescription}
                           </p>
                         </div>
-                        <div className="mt-5 flex items-center gap-2 text-[11px] font-medium text-ns-accent">
-                          <span>Explore deliverables & process</span>
+                        <div className="mt-5 font-mono-tabular text-[11px] font-medium text-ns-accent-soft">
+                          View scope &amp; deliverables →
                         </div>
                       </Link>
-                    </Reveal>
-                  ))}
-                </div>
-
-                {catServices.length > 6 && (
-                  <div className="mt-6 text-center">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedGroups((prev) => ({
-                          ...prev,
-                          [cat.id]: !isExpanded,
-                        }))
-                      }
-                      className="ns-glass inline-flex h-10 items-center gap-2 rounded-full px-5 text-xs font-medium text-white hover:border-ns-accent/50"
-                    >
-                      {isExpanded
-                        ? "Show fewer"
-                        : `Show all ${catServices.length} →`}
-                    </button>
+                    ))}
                   </div>
-                )}
+
+                  {catServices.length > 6 && (
+                    <div className="mt-5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedGroups((prev) => ({
+                            ...prev,
+                            [cat.id]: !isExpanded,
+                          }))
+                        }
+                        className="inline-flex h-10 items-center gap-2 border border-white/15 bg-white/[0.03] px-5 text-xs font-semibold text-white transition hover:border-ns-accent hover:text-ns-accent-soft"
+                      >
+                        {isExpanded
+                          ? "Show fewer"
+                          : `Show all ${catServices.length} services →`}
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
             );
           })}

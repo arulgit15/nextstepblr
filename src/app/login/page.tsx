@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-import { PlanetaryHorizon } from "@/components/cosmic/PlanetaryHorizon";
+import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[var(--ns-bg)] px-4">
-      <PlanetaryHorizon intensity="normal" />
+      <SignalGridBackdrop variant="grid" />
 
       <div className="relative z-10 w-full max-w-[420px]">
         <Link
