@@ -1,38 +1,75 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowDownRight, ArrowRight, Radio } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+import { KineticCounter } from "@/components/motion/KineticCounter";
 import { useLeadModal } from "@/components/layout/PublicShell";
+
+const AmbientShaderCanvas = dynamic(
+  () =>
+    import("@/components/motion/AmbientShaderCanvas").then(
+      (m) => m.AmbientShaderCanvas
+    ),
+  { ssr: false }
+);
 
 export function HeroSection({ data }: { data: HomepageData["hero"] }) {
   const { openLeadModal } = useLeadModal();
+  const [mountMotionVideo, setMountMotionVideo] = useState(false);
+
+  const posterSrc = data.backgroundImageUrl || "/images/hero-poster.webp";
+  const videoSrc = data.backgroundVideoUrl || "/videos/hero-signal-loop.mp4";
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
+    if (!isDesktop) return;
+    const id = window.setTimeout(() => setMountMotionVideo(true), 320);
+    return () => window.clearTimeout(id);
+  }, []);
 
   return (
     <section className="relative flex min-h-[90dvh] items-center overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 pt-28 pb-20 sm:px-8 lg:pt-32 lg:pb-24">
-      {data.backgroundVideoUrl ? (
+      {/* Immediate-paint hero poster for crisp fast LCP */}
+      <img
+        src={posterSrc}
+        alt=""
+        width={960}
+        height={540}
+        decoding="async"
+        fetchPriority="high"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.28]"
+      />
+
+      {/* Deferred seamless obsidian + crimson background loop on desktop */}
+      {mountMotionVideo && videoSrc && (
         <video
-          src={data.backgroundVideoUrl}
+          src={videoSrc}
+          poster={posterSrc}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+          preload="none"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 transition-opacity duration-700"
         />
-      ) : data.backgroundImageUrl ? (
-        <img
-          src={data.backgroundImageUrl}
-          alt=""
-          width={1920}
-          height={1080}
-          decoding="async"
-          fetchPriority="high"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-15"
-        />
-      ) : null}
+      )}
+
+      {/* Interactive WebGL fluid signal plasma shader */}
+      <AmbientShaderCanvas className="opacity-65 mix-blend-screen" intensity={0.88} />
+
+      {/* Vignette legibility veil over media */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_45%,rgba(5,5,7,0.35),rgba(5,5,7,0.88)_74%,#050507_100%)]"
+      />
 
       <SignalGridBackdrop variant="grid" />
 
@@ -77,16 +114,17 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
           </div>
         </div>
 
-        {/* Right: Architectural Signal Blueprint Frame */}
+        {/* Right: Interactive 3D Signal Telemetry Frame */}
         <div className="lg:col-span-5">
-          <div className="ns-panel-accent relative p-6 sm:p-7">
+          <TiltSpotlightCard accentGlow className="ns-panel-accent relative p-6 sm:p-7">
             <div className="pointer-events-none absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-ns-accent" />
             <div className="pointer-events-none absolute top-0 right-0 h-3.5 w-3.5 border-t-2 border-r-2 border-ns-accent" />
             <div className="pointer-events-none absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-ns-accent" />
             <div className="pointer-events-none absolute right-0 bottom-0 h-3.5 w-3.5 border-r-2 border-b-2 border-ns-accent" />
 
             <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-              <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-ns-accent-soft">
+              <span className="flex items-center gap-2 font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-ns-accent-soft">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-ns-accent" />
                 Signal Matrix · Full Stack
               </span>
               <span className="font-mono-tabular text-[10px] text-[#9CA3AF]">
@@ -94,8 +132,47 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
               </span>
             </div>
 
-            {/* Interactive Precision Bars (CSS-only, zero main-thread loop) */}
-            <div className="mt-5 space-y-3.5">
+            {/* Live Oscilloscope Telemetry SVG */}
+            <div className="mt-4 overflow-hidden border border-white/[0.08] bg-black/75 px-3 py-2.5">
+              <svg
+                viewBox="0 0 320 38"
+                aria-hidden="true"
+                className="h-9 w-full overflow-visible"
+              >
+                <defs>
+                  <linearGradient id="ns-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="rgba(var(--ns-accent-rgb), 0.15)" />
+                    <stop offset="55%" stopColor="rgb(var(--ns-accent-rgb))" />
+                    <stop offset="100%" stopColor="rgba(255,255,255,0.85)" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="19" x2="320" y2="19" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                <path
+                  d="M0 19 Q 20 6, 40 19 T 80 19 T 120 19 Q 138 4, 156 19 T 196 19 Q 214 34, 234 19 T 274 19 T 320 19"
+                  fill="none"
+                  stroke="rgba(var(--ns-accent-rgb), 0.25)"
+                  strokeWidth="1.5"
+                />
+                <path
+                  d="M0 19 Q 20 6, 40 19 T 80 19 T 120 19 Q 138 4, 156 19 T 196 19 Q 214 34, 234 19 T 274 19 T 320 19"
+                  fill="none"
+                  stroke="url(#ns-wave-grad)"
+                  strokeWidth="2"
+                  strokeDasharray="110 210"
+                  strokeLinecap="round"
+                >
+                  <animate
+                    attributeName="stroke-dashoffset"
+                    values="320;0"
+                    dur="3.4s"
+                    repeatCount="indefinite"
+                  />
+                </path>
+              </svg>
+            </div>
+
+            {/* Interactive Precision Bars with Kinetic Count-up */}
+            <div className="mt-4 space-y-3.5">
               {[
                 { idx: "01", label: "Brand & Visual Identity", pct: "94%" },
                 { idx: "02", label: "High-Speed Web Engineering", pct: "99%" },
@@ -113,10 +190,10 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
                       </span>
                     </span>
                     <span className="font-mono-tabular text-[11px] text-[#9CA3AF]">
-                      {track.pct}
+                      <KineticCounter value={track.pct} />
                     </span>
                   </div>
-                  <div className="mt-1.5 h-1 w-full bg-white/[0.08]">
+                  <div className="mt-1.5 h-1 w-full overflow-hidden bg-white/[0.08]">
                     <div
                       className="h-full bg-ns-accent transition-all duration-500 group-hover:brightness-125"
                       style={{ width: track.pct }}
@@ -145,14 +222,14 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
               </div>
               <div className="p-3">
                 <div className="font-mono-tabular text-base font-semibold text-white">
-                  48h
+                  <KineticCounter value="48h" />
                 </div>
                 <div className="mt-0.5 text-[10px] uppercase tracking-wider text-[#9CA3AF]">
                   Audit sprint
                 </div>
               </div>
             </div>
-          </div>
+          </TiltSpotlightCard>
         </div>
       </div>
     </section>

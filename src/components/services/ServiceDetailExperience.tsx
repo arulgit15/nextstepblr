@@ -2,12 +2,22 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Plus } from "lucide-react";
 import type { IndustryItem, ServiceItem } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
+
+const AmbientShaderCanvas = dynamic(
+  () =>
+    import("@/components/motion/AmbientShaderCanvas").then(
+      (m) => m.AmbientShaderCanvas
+    ),
+  { ssr: false }
+);
 
 export function ServiceDetailExperience({
   service,
@@ -23,6 +33,7 @@ export function ServiceDetailExperience({
     <div className="bg-[var(--ns-bg)]">
       {/* Asymmetric Product-Spec Hero */}
       <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+        <AmbientShaderCanvas className="opacity-35 mix-blend-screen" intensity={0.65} />
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-12 lg:grid-cols-12">
@@ -55,15 +66,15 @@ export function ServiceDetailExperience({
 
           <div className="lg:col-span-5">
             {service.imageUrl ? (
-              <div className="ns-panel overflow-hidden p-2">
+              <TiltSpotlightCard accentGlow className="ns-panel group relative overflow-hidden p-2">
                 <img
                   src={service.imageUrl}
                   alt={service.title}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                 />
-              </div>
+              </TiltSpotlightCard>
             ) : (
-              <div className="ns-panel-accent p-7">
+              <TiltSpotlightCard accentGlow className="ns-panel-accent p-7">
                 <div className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-ns-accent-soft">
                   Scope Overview
                 </div>
@@ -88,7 +99,7 @@ export function ServiceDetailExperience({
                 <p className="mt-4 text-xs leading-relaxed text-[#D4D6DA]">
                   {service.shortDescription}
                 </p>
-              </div>
+              </TiltSpotlightCard>
             )}
           </div>
         </div>
@@ -245,7 +256,7 @@ export function ServiceDetailExperience({
 
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {service.monthlyMetrics.map((m) => (
-              <div
+              <TiltSpotlightCard
                 key={m.number}
                 className="border border-white/12 bg-[#07080B] p-5"
               >
@@ -279,7 +290,7 @@ export function ServiceDetailExperience({
                     />
                   ))}
                 </div>
-              </div>
+              </TiltSpotlightCard>
             ))}
           </div>
         </div>

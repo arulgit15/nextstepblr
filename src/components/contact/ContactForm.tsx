@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -19,7 +20,16 @@ import {
 import type { ContactPageData, ServiceItem, SiteConfigData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { DEFAULT_CONTACT_PAGE } from "@/lib/default-seed";
+
+const AmbientShaderCanvas = dynamic(
+  () =>
+    import("@/components/motion/AmbientShaderCanvas").then(
+      (m) => m.AmbientShaderCanvas
+    ),
+  { ssr: false }
+);
 
 const STEP_ICONS = [MessageSquare, Search, FileCheck2];
 
@@ -91,6 +101,7 @@ export function ContactExperience({
         id="contact"
         className="relative overflow-hidden border-b border-white/10 px-4 pt-32 pb-20 sm:px-8 sm:pt-36 sm:pb-24"
       >
+        <AmbientShaderCanvas className="opacity-35 mix-blend-screen" intensity={0.65} />
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto grid max-w-[1320px] grid-cols-1 gap-12 lg:grid-cols-12">
@@ -145,7 +156,7 @@ export function ContactExperience({
 
           {/* Right: Structured Studio Brief Form */}
           <div className="lg:col-span-7">
-            <div className="ns-panel-accent relative p-6 sm:p-10">
+            <TiltSpotlightCard accentGlow className="ns-panel-accent relative p-6 sm:p-10">
               <div className="pointer-events-none absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-ns-accent" />
               <div className="pointer-events-none absolute top-0 right-0 h-3.5 w-3.5 border-t-2 border-r-2 border-ns-accent" />
               <div className="pointer-events-none absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-ns-accent" />
@@ -352,7 +363,7 @@ export function ContactExperience({
                   </div>
                 </form>
               )}
-            </div>
+            </TiltSpotlightCard>
           </div>
         </div>
       </section>

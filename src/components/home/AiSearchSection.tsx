@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Command, Terminal } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { useLeadModal } from "@/components/layout/PublicShell";
 
 export function AiSearchSection({
@@ -89,7 +90,11 @@ export function AiSearchSection({
         </Reveal>
 
         {/* Studio Command Palette HUD */}
-        <div className="ns-panel relative overflow-hidden">
+        <TiltSpotlightCard accentGlow className="ns-panel relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none h-[2px] w-full bg-gradient-to-r from-transparent via-ns-accent to-transparent opacity-80"
+          />
           {/* Prompt Selector Bar */}
           <div className="flex flex-wrap items-center gap-2 border-b border-white/10 bg-black/70 px-4 py-3 sm:px-6">
             <span className="mr-2 hidden items-center gap-1.5 font-mono-tabular text-[11px] text-[#9CA3AF] sm:inline-flex">
@@ -124,14 +129,23 @@ export function AiSearchSection({
               <span className="border border-white/12 bg-white/[0.04] px-3 py-1 font-mono-tabular text-[11px] uppercase tracking-wider text-ns-accent-soft">
                 {activeEntry?.categoryTag}
               </span>
-              <span className="font-mono-tabular text-[11px] text-[#9CA3AF]">
-                {agencyName} · {isWriting ? "Synthesizing..." : "Ready"}
+              <span className="inline-flex items-center gap-2 font-mono-tabular text-[11px] text-[#9CA3AF]">
+                {isWriting && (
+                  <span className="flex items-end gap-0.5 h-2.5" aria-hidden="true">
+                    <span className="w-[2px] h-2 bg-ns-accent animate-pulse" />
+                    <span className="w-[2px] h-2.5 bg-white animate-pulse" />
+                    <span className="w-[2px] h-1.5 bg-ns-accent animate-pulse" />
+                  </span>
+                )}
+                <span>
+                  {agencyName} · {isWriting ? "Synthesizing..." : "Ready"}
+                </span>
               </span>
             </div>
 
             <h3 className="mt-6 min-h-[56px] text-2xl font-semibold leading-snug text-white sm:text-4xl">
               {typedQuestion}
-              <span className="ml-1 inline-block h-6 w-0.5 bg-ns-accent align-middle" />
+              <span className="ml-1 inline-block h-6 w-0.5 animate-pulse bg-ns-accent align-middle" />
             </h3>
 
             <p className="mt-4 max-w-[74ch] min-h-[60px] text-sm leading-relaxed text-[#D4D6DA] sm:text-base">
@@ -170,7 +184,7 @@ export function AiSearchSection({
               </button>
             </div>
           </div>
-        </div>
+        </TiltSpotlightCard>
       </div>
     </section>
   );

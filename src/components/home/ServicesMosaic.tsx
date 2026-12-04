@@ -5,6 +5,17 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+
+function getPreviewImage(category: string): string {
+  const lc = category.toLowerCase();
+  if (lc.includes("brand") || lc.includes("design")) return "/images/work-brand.webp";
+  if (lc.includes("ui") || lc.includes("tech") || lc.includes("ai") || lc.includes("crm"))
+    return "/images/work-fintech.webp";
+  if (lc.includes("ugc") || lc.includes("social") || lc.includes("content"))
+    return "/images/work-d2c.webp";
+  return "/images/work-saas.webp";
+}
 
 export function ServicesMosaic({
   data,
@@ -40,22 +51,36 @@ export function ServicesMosaic({
 
         <div className="lg:col-span-5">
           {focusedTile && (
-            <Link
-              href="/services"
-              className="ns-panel group flex items-center justify-between gap-4 p-5 transition hover:border-ns-accent/60"
-            >
-              <div>
-                <div className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] text-ns-accent-soft">
-                  Spotlight · {focusedTile.category}
+            <TiltSpotlightCard accentGlow>
+              <Link
+                href="/services"
+                className="ns-panel group flex items-center justify-between gap-4 p-4 transition hover:border-ns-accent/60"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="relative h-14 w-20 shrink-0 overflow-hidden border border-white/12 bg-black">
+                    <img
+                      src={getPreviewImage(focusedTile.category)}
+                      alt=""
+                      width={160}
+                      height={100}
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] text-ns-accent-soft">
+                      Spotlight · {focusedTile.category}
+                    </div>
+                    <div className="mt-1 truncate text-lg font-semibold text-white">
+                      {focusedTile.title}
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-1 text-lg font-semibold text-white">
-                  {focusedTile.title}
-                </div>
-              </div>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-white/[0.04] text-white transition group-hover:border-ns-accent group-hover:bg-ns-accent group-hover:text-ns-accent-ink">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </Link>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-white/[0.04] text-white transition group-hover:border-ns-accent group-hover:bg-ns-accent group-hover:text-ns-accent-ink">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+            </TiltSpotlightCard>
           )}
         </div>
       </div>
@@ -75,7 +100,11 @@ export function ServicesMosaic({
                   <span className="font-mono-tabular text-[10px] uppercase tracking-[0.16em] text-[#9CA3AF]">
                     {tile.category}
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-white/25 transition group-hover:text-ns-accent-soft" />
+                  <span className="flex items-end gap-0.5 h-3" aria-hidden="true">
+                    <span className="w-[2px] h-1.5 bg-white/25 transition-all duration-300 group-hover:h-3 group-hover:bg-ns-accent" />
+                    <span className="w-[2px] h-2.5 bg-white/25 transition-all duration-300 delay-75 group-hover:h-2 group-hover:bg-ns-accent" />
+                    <span className="w-[2px] h-1 bg-white/25 transition-all duration-300 delay-150 group-hover:h-3 group-hover:bg-ns-accent" />
+                  </span>
                 </div>
                 <span className="mt-5 text-lg font-semibold leading-snug text-white">
                   {tile.title}
@@ -98,7 +127,11 @@ export function ServicesMosaic({
                   <span className="font-mono-tabular text-[10px] uppercase tracking-[0.16em] text-ns-accent-soft">
                     {tile.category}
                   </span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-white/25 transition group-hover:text-ns-accent-soft" />
+                  <span className="flex items-end gap-0.5 h-3" aria-hidden="true">
+                    <span className="w-[2px] h-1.5 bg-white/25 transition-all duration-300 group-hover:h-3 group-hover:bg-ns-accent" />
+                    <span className="w-[2px] h-2.5 bg-white/25 transition-all duration-300 delay-75 group-hover:h-2 group-hover:bg-ns-accent" />
+                    <span className="w-[2px] h-1 bg-white/25 transition-all duration-300 delay-150 group-hover:h-3 group-hover:bg-ns-accent" />
+                  </span>
                 </div>
                 <span className="mt-5 text-lg font-semibold leading-snug text-white">
                   {tile.title}

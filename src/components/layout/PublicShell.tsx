@@ -18,6 +18,17 @@ const LeadModal = dynamic(
   () => import("@/components/layout/LeadModal").then((m) => m.LeadModal),
   { ssr: false }
 );
+const SignalCursor = dynamic(
+  () => import("@/components/motion/SignalCursor").then((m) => m.SignalCursor),
+  { ssr: false }
+);
+const FilmGrainOverlay = dynamic(
+  () =>
+    import("@/components/motion/FilmGrainOverlay").then(
+      (m) => m.FilmGrainOverlay
+    ),
+  { ssr: false }
+);
 
 interface ModalCtx {
   openLeadModal: (source?: string) => void;
@@ -221,6 +232,8 @@ export function PublicShell({
           setModalOpen(true);
         }}
       />
+      <SignalCursor />
+      <FilmGrainOverlay />
       <main className="min-h-screen">{children}</main>
       <Footer
         config={config}

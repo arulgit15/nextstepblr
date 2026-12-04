@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 
 export function ArchitectureFlow({
   data,
@@ -94,15 +95,62 @@ export function ArchitectureFlow({
           })}
         </div>
 
+        {/* Animated Telemetry Circuit Bridge SVG */}
+        <div className="hidden lg:block" aria-hidden="true">
+          <svg viewBox="0 0 1200 28" className="h-7 w-full">
+            <line
+              x1={100 + selectedNode * 200}
+              y1="0"
+              x2={100 + selectedNode * 200}
+              y2="14"
+              stroke="rgb(var(--ns-accent-rgb))"
+              strokeWidth="2"
+            />
+            <line
+              x1={100 + selectedNode * 200}
+              y1="14"
+              x2="600"
+              y2="14"
+              stroke="rgba(var(--ns-accent-rgb), 0.5)"
+              strokeWidth="1.5"
+              strokeDasharray="6 6"
+            >
+              <animate
+                attributeName="stroke-dashoffset"
+                values="24;0"
+                dur="1.4s"
+                repeatCount="indefinite"
+              />
+            </line>
+            <line
+              x1="600"
+              y1="14"
+              x2="600"
+              y2="28"
+              stroke="rgb(var(--ns-accent-rgb))"
+              strokeWidth="2"
+            />
+            <circle
+              cx={100 + selectedNode * 200}
+              cy="14"
+              r="3.5"
+              fill="rgb(var(--ns-accent-rgb))"
+            />
+            <circle cx="600" cy="14" r="3.5" fill="#FFFFFF" />
+          </svg>
+        </div>
+
         {/* Split Blueprint Console */}
-        <div className="mt-5 grid grid-cols-1 divide-y divide-white/10 border border-white/12 bg-[#07080A] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+        <TiltSpotlightCard className="border border-white/12 bg-[#07080A]">
+        <div className="grid grid-cols-1 divide-y divide-white/10 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
           {/* Left: Market Discovery Preview */}
           <div className="p-6 sm:p-8 lg:col-span-6">
             <div className="flex items-center justify-between">
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
                 {data.customerSeeTitle}
               </span>
-              <span className="border border-ns-accent/40 bg-ns-accent/15 px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-ns-accent-soft">
+              <span className="inline-flex items-center gap-1.5 border border-ns-accent/40 bg-ns-accent/15 px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-ns-accent-soft">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ns-accent" />
                 LIVE SIGNAL · {nodes[selectedNode]}
               </span>
             </div>
@@ -182,6 +230,7 @@ export function ArchitectureFlow({
             </ul>
           </div>
         </div>
+        </TiltSpotlightCard>
       </div>
     </section>
   );

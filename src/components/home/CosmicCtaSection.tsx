@@ -2,10 +2,20 @@
 
 import React from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { MagneticButton, Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { useLeadModal } from "@/components/layout/PublicShell";
+
+const AmbientShaderCanvas = dynamic(
+  () =>
+    import("@/components/motion/AmbientShaderCanvas").then(
+      (m) => m.AmbientShaderCanvas
+    ),
+  { ssr: false }
+);
 
 export function CosmicCtaSection({
   headline,
@@ -22,13 +32,54 @@ export function CosmicCtaSection({
 
   return (
     <section className="relative overflow-hidden bg-[var(--ns-bg)] px-4 py-24 sm:px-8 sm:py-28">
+      <img
+        src="/images/studio-craft.webp"
+        alt=""
+        width={1280}
+        height={800}
+        decoding="async"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18]"
+      />
+      <AmbientShaderCanvas className="opacity-45 mix-blend-screen" intensity={0.7} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,5,7,0.35),rgba(5,5,7,0.9)_80%)]"
+      />
       <SignalGridBackdrop variant="diagonal" />
 
-      <Reveal className="ns-panel-accent relative z-10 mx-auto max-w-[1160px] p-8 sm:p-14 lg:p-16">
-        <div className="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-ns-accent" />
-        <div className="pointer-events-none absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-ns-accent" />
-        <div className="pointer-events-none absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-ns-accent" />
-        <div className="pointer-events-none absolute right-0 bottom-0 h-4 w-4 border-r-2 border-b-2 border-ns-accent" />
+      <Reveal className="relative z-10 mx-auto max-w-[1160px]">
+        <TiltSpotlightCard accentGlow className="ns-panel-accent relative p-8 sm:p-14 lg:p-16">
+          <div className="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-ns-accent" />
+          <div className="pointer-events-none absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-ns-accent" />
+          <div className="pointer-events-none absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-ns-accent" />
+          <div className="pointer-events-none absolute right-0 bottom-0 h-4 w-4 border-r-2 border-b-2 border-ns-accent" />
+
+          {/* Slowly rotating precision orbital reticle SVG */}
+          <svg
+            viewBox="0 0 120 120"
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-6 -right-6 hidden h-28 w-28 opacity-20 lg:block"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="46"
+              fill="none"
+              stroke="rgb(var(--ns-accent-rgb))"
+              strokeWidth="1"
+              strokeDasharray="6 6"
+            >
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 60 60"
+                to="360 60 60"
+                dur="24s"
+                repeatCount="indefinite"
+              />
+            </circle>
+            <circle cx="60" cy="60" r="22" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="1" />
+          </svg>
 
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
@@ -59,6 +110,7 @@ export function CosmicCtaSection({
             </Link>
           </div>
         </div>
+        </TiltSpotlightCard>
       </Reveal>
     </section>
   );

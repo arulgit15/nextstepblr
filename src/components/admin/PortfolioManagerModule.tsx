@@ -22,7 +22,7 @@ function emptyProject(categoryId: string): Omit<PortfolioProject, "id"> & { id?:
     summary: "",
     deliverables: ["Design", "Development"],
     metricsHighlight: "",
-    images: ["/images/work-saas.svg"],
+    images: ["/images/work-saas.webp"],
     videoUrl: null,
     testimonialQuote: "",
     testimonialAuthor: "",
@@ -440,7 +440,7 @@ export function PortfolioManagerModule({
               >
                 <div className="flex items-center gap-3">
                   <img
-                    src={p.images[0] || "/images/work-saas.svg"}
+                    src={p.images[0] || "/images/work-saas.webp"}
                     alt=""
                     className="h-10 w-14 rounded-lg border border-zinc-800 object-cover"
                   />

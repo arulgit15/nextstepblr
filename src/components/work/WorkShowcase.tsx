@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown,
@@ -14,7 +15,16 @@ import {
 import type { PortfolioCategory, PortfolioProject } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
+
+const AmbientShaderCanvas = dynamic(
+  () =>
+    import("@/components/motion/AmbientShaderCanvas").then(
+      (m) => m.AmbientShaderCanvas
+    ),
+  { ssr: false }
+);
 
 export function WorkShowcase({
   categories,
@@ -31,6 +41,15 @@ export function WorkShowcase({
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [slideIndex, setSlideIndex] = useState(0);
+  const [mountReel, setMountReel] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(min-width: 768px)").matches) return;
+    const t = window.setTimeout(() => setMountReel(true), 350);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const filtered = useMemo(() => {
     if (selectedCat === "all") return projects;
@@ -58,6 +77,32 @@ export function WorkShowcase({
     <div className="bg-[var(--ns-bg)]">
       {/* Editorial Showcase Hero + Client Ticker */}
       <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-16 sm:px-8 lg:pt-36">
+        <img
+          src="/images/process-bg.webp"
+          alt=""
+          width={1280}
+          height={800}
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.15]"
+        />
+        {mountReel && (
+          <video
+            src="/videos/work-reel-loop.mp4"
+            poster="/images/process-bg.webp"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-30"
+          />
+        )}
+        <AmbientShaderCanvas className="opacity-35 mix-blend-screen" intensity={0.65} />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_35%,rgba(5,5,7,0.3),rgba(5,5,7,0.92)_76%)]"
+        />
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
@@ -158,8 +203,8 @@ export function WorkShowcase({
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -direction * 24 }}
                   transition={{ duration: 0.34, ease: NS_EASE }}
-                  className="ns-panel grid grid-cols-1 lg:grid-cols-12"
                 >
+                  <TiltSpotlightCard accentGlow className="ns-panel grid grid-cols-1 lg:grid-cols-12">
                   {/* Left: Media Frame */}
                   <div className="border-b border-white/10 bg-black p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
                     <div className="mb-3 flex items-center justify-between font-mono-tabular text-[11px] text-[#9CA3AF]">
@@ -174,7 +219,13 @@ export function WorkShowcase({
                       {activeProject.videoUrl ? (
                         <video
                           src={activeProject.videoUrl}
+                          poster={activeProject.images[0] || "/images/work-fintech.webp"}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
                           controls
+                          preload="metadata"
                           className="aspect-[16/10] w-full object-cover"
                         />
                       ) : (
@@ -182,10 +233,10 @@ export function WorkShowcase({
                           src={
                             activeProject.images[slideIndex] ||
                             activeProject.images[0] ||
-                            "/images/work-saas.svg"
+                            "/images/work-saas.webp"
                           }
                           alt={activeProject.title}
-                          className="aspect-[16/10] w-full object-cover"
+                          className="aspect-[16/10] w-full object-cover transition duration-700 hover:scale-[1.02]"
                         />
                       )}
                     </div>
@@ -309,6 +360,7 @@ export function WorkShowcase({
                       </div>
                     </div>
                   </div>
+                  </TiltSpotlightCard>
                 </motion.div>
               </AnimatePresence>
 

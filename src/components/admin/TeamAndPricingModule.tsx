@@ -360,7 +360,7 @@ export function TeamAndPricingModule({
                     role: "",
                     bio: "",
                     hoverSticker: "",
-                    photoUrl: "/images/team-1.svg",
+                    photoUrl: "/images/team-1.webp",
                     isFounder: false,
                     linkedinUrl: "",
                     status: "published",
@@ -381,7 +381,7 @@ export function TeamAndPricingModule({
                 >
                   <div className="flex items-center gap-3">
                     <img
-                      src={m.photoUrl || "/images/team-1.svg"}
+                      src={m.photoUrl || "/images/team-1.webp"}
                       alt=""
                       className="h-10 w-10 rounded-full border border-zinc-800 object-cover"
                     />

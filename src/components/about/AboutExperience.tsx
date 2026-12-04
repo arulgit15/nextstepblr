@@ -6,6 +6,8 @@ import { CheckCircle2, Layers, XCircle } from "lucide-react";
 import type { AboutPageData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { ClipReveal, NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+import { KineticCounter } from "@/components/motion/KineticCounter";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 export function AboutExperience({ data }: { data: AboutPageData }) {
@@ -17,6 +19,18 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
     <div className="bg-[var(--ns-bg)]">
       {/* 1. Asymmetric Editorial Masthead + Horizontal Ledger Stats */}
       <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+        <img
+          src="/images/studio-craft.webp"
+          alt=""
+          width={1280}
+          height={800}
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.18]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_30%,rgba(5,5,7,0.3),rgba(5,5,7,0.92)_78%)]"
+        />
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
@@ -43,7 +57,7 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
                   0{idx + 1} · Metric
                 </div>
                 <div className="font-mono-tabular mt-2 text-3xl font-semibold text-white sm:text-4xl">
-                  {st.value}
+                  <KineticCounter value={st.value} />
                 </div>
                 <div className="mt-1.5 text-xs text-ns-accent-soft">
                   {st.label}
@@ -348,7 +362,8 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
                 delay={idx * 0.06}
                 className={idx === 0 ? "lg:col-span-2" : ""}
               >
-                <div
+                <TiltSpotlightCard
+                  accentGlow={idx === 0}
                   className={`flex h-full flex-col justify-between border p-7 transition hover:border-ns-accent/55 ${
                     idx === 0
                       ? "ns-panel-accent"
@@ -366,7 +381,7 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
                   <p className="mt-4 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
                     {card.description}
                   </p>
-                </div>
+                </TiltSpotlightCard>
               </Reveal>
             ))}
           </div>

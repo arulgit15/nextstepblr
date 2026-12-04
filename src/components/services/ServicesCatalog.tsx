@@ -6,6 +6,8 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import type { ServiceCategory, ServiceItem } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+import { KineticCounter } from "@/components/motion/KineticCounter";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 export function ServicesCatalog({
@@ -27,6 +29,18 @@ export function ServicesCatalog({
     <div className="bg-[var(--ns-bg)]">
       {/* Asymmetric Editorial Split Hero + Quick Category Index */}
       <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+        <img
+          src="/images/process-bg.webp"
+          alt=""
+          width={1280}
+          height={800}
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.16]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(5,5,7,0.35),rgba(5,5,7,0.92)_76%)]"
+        />
         <SignalGridBackdrop variant="diagonal" />
 
         <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-12 lg:grid-cols-12">
@@ -55,7 +69,7 @@ export function ServicesCatalog({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="ns-panel divide-y divide-white/[0.08]">
+            <TiltSpotlightCard accentGlow className="ns-panel divide-y divide-white/[0.08]">
               {categories.slice(0, 6).map((c, idx) => {
                 const count = services.filter((s) => s.categoryId === c.id).length;
                 return (
@@ -76,7 +90,7 @@ export function ServicesCatalog({
                   </a>
                 );
               })}
-            </div>
+            </TiltSpotlightCard>
           </div>
         </div>
       </section>
@@ -89,7 +103,7 @@ export function ServicesCatalog({
               Services
             </div>
             <div className="font-mono-tabular mt-1 text-2xl font-semibold text-white sm:text-3xl">
-              {services.length}
+              <KineticCounter value={`${services.length}`} />
             </div>
           </div>
           <div className="sm:px-6">
@@ -97,7 +111,7 @@ export function ServicesCatalog({
               Service Groups
             </div>
             <div className="font-mono-tabular mt-1 text-2xl font-semibold text-white sm:text-3xl">
-              {categories.length}
+              <KineticCounter value={`${categories.length}`} />
             </div>
           </div>
           <div className="sm:px-6">
@@ -105,7 +119,7 @@ export function ServicesCatalog({
               Industries Served
             </div>
             <div className="font-mono-tabular mt-1 text-2xl font-semibold text-ns-accent-soft sm:text-3xl">
-              {industriesCount}+
+              <KineticCounter value={`${industriesCount}+`} />
             </div>
           </div>
           <div className="sm:pl-6">
@@ -157,11 +171,24 @@ export function ServicesCatalog({
                         className="group flex flex-col justify-between p-6 transition hover:bg-white/[0.04]"
                       >
                         <div>
-                          <div className="flex items-center justify-between">
+                          <div className="flex items-center justify-between gap-3">
                             <span className="font-mono-tabular text-xs font-semibold text-[#9CA3AF] group-hover:text-ns-accent-soft">
                               {String(idx + 1).padStart(2, "0")}
                             </span>
-                            <ArrowRight className="h-4 w-4 text-[#8B919A] transition group-hover:translate-x-1 group-hover:text-ns-accent-soft" />
+                            {svc.imageUrl ? (
+                              <div className="h-8 w-14 overflow-hidden border border-white/10 bg-black">
+                                <img
+                                  src={svc.imageUrl}
+                                  alt=""
+                                  width={112}
+                                  height={64}
+                                  decoding="async"
+                                  className="h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-110 group-hover:opacity-100"
+                                />
+                              </div>
+                            ) : (
+                              <ArrowRight className="h-4 w-4 text-[#8B919A] transition group-hover:translate-x-1 group-hover:text-ns-accent-soft" />
+                            )}
                           </div>
                           <h3 className="mt-4 text-lg font-semibold text-white">
                             {svc.title}

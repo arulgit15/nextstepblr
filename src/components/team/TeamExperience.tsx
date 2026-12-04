@@ -6,6 +6,8 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import type { TeamMember, TeamPageData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+import { KineticCounter } from "@/components/motion/KineticCounter";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 export function TeamExperience({
@@ -24,6 +26,18 @@ export function TeamExperience({
     <div className="bg-[var(--ns-bg)]">
       {/* 1. Asymmetric Studio Masthead (Replaces slow 185vh scroll expansion) */}
       <section className="relative overflow-hidden border-b border-white/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+        <img
+          src="/images/studio-craft.webp"
+          alt=""
+          width={1280}
+          height={800}
+          fetchPriority="high"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.16]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_30%,rgba(5,5,7,0.35),rgba(5,5,7,0.92)_76%)]"
+        />
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-10 lg:grid-cols-12">
@@ -37,14 +51,14 @@ export function TeamExperience({
           </div>
 
           <div className="lg:col-span-4">
-            <div className="ns-panel-accent p-6">
+            <TiltSpotlightCard accentGlow className="ns-panel-accent p-6">
               <div className="font-mono-tabular text-2xl font-semibold text-white">
-                {String(members.length).padStart(2, "0")} Specialists
+                <KineticCounter value={String(members.length).padStart(2, "0")} /> Specialists
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
                 {page.heroSubtitle}
               </p>
-            </div>
+            </TiltSpotlightCard>
           </div>
         </div>
       </section>
@@ -68,16 +82,21 @@ export function TeamExperience({
 
           <div className="grid grid-cols-1 divide-y divide-white/12 border border-white/12 bg-[#08090C] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             {founders.map((f) => (
-              <div
+              <TiltSpotlightCard
                 key={f.id}
+                accentGlow
                 className="group grid grid-cols-1 gap-6 p-6 sm:grid-cols-12 sm:items-center sm:p-8"
               >
                 <div className="relative overflow-hidden border border-white/12 bg-black sm:col-span-5">
-                  <div className="aspect-[4/5] w-full overflow-hidden">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden">
                     <img
-                      src={f.photoUrl || "/images/team-1.svg"}
+                      src={f.photoUrl || "/images/team-1.webp"}
                       alt={f.name}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover grayscale-[28%] contrast-[1.06] transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
                     />
                   </div>
                 </div>
@@ -104,7 +123,7 @@ export function TeamExperience({
                     </a>
                   )}
                 </div>
-              </div>
+              </TiltSpotlightCard>
             ))}
           </div>
         </div>
@@ -130,17 +149,24 @@ export function TeamExperience({
           {specialists.map((member, idx) => {
             const isHovered = hoveredId === member.id;
             return (
-              <div
+              <TiltSpotlightCard
                 key={member.id}
-                onMouseEnter={() => setHoveredId(member.id)}
-                onMouseLeave={() => setHoveredId(null)}
                 className="group relative flex flex-col border border-white/10 bg-[#08090C] transition duration-300 hover:border-ns-accent/60"
               >
+                <div
+                  onMouseEnter={() => setHoveredId(member.id)}
+                  onMouseLeave={() => setHoveredId(null)}
+                  className="flex flex-1 flex-col"
+                >
                 <div className="relative aspect-[4/4.6] w-full overflow-hidden border-b border-white/10 bg-black">
                   <img
-                    src={member.photoUrl || "/images/team-3.svg"}
+                    src={member.photoUrl || "/images/team-3.webp"}
                     alt={member.name}
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover grayscale-[35%] contrast-[1.05] transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
                   />
 
                   {/* Index corner stamp */}
@@ -189,7 +215,8 @@ export function TeamExperience({
                     </a>
                   )}
                 </div>
-              </div>
+                </div>
+              </TiltSpotlightCard>
             );
           })}
         </div>

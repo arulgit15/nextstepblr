@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import type { HomepageData, PricingPlan } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 
 const TABS: { key: PricingPlan["billingType"]; label: string }[] = [
   { key: "hourly", label: "Hourly retainers" },
@@ -82,14 +83,15 @@ export function PricingSection({
               }`}
             >
               {filtered.map((plan) => (
-                <div
+                <TiltSpotlightCard
                   key={plan.id}
+                  accentGlow={plan.isHighlighted}
                   className={`relative flex flex-col justify-between p-7 sm:p-8 ${
-                    plan.isHighlighted ? "bg-[#0F1014]" : ""
+                    plan.isHighlighted ? "bg-[#0F1014]" : "bg-[#08090C]"
                   }`}
                 >
                   {plan.isHighlighted && (
-                    <div className="absolute inset-x-0 top-0 h-[3px] bg-ns-accent" />
+                    <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-ns-accent via-white/80 to-ns-accent" />
                   )}
 
                   <div>
@@ -158,7 +160,7 @@ export function PricingSection({
                     <span>{plan.ctaLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </Link>
-                </div>
+                </TiltSpotlightCard>
               ))}
             </div>
           )}

@@ -5,16 +5,17 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Minus, Plus } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { KineticCounter } from "@/components/motion/KineticCounter";
 
 export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
   const [activeIdx, setActiveIdx] = useState<number>(0);
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="relative border-b border-white/[0.08] bg-[var(--ns-bg)] py-20 sm:py-28">
+    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] py-20 sm:py-28">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
+        <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
               {data.eyebrow}
             </span>
@@ -22,9 +23,25 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
               {data.headline}
             </h2>
           </div>
-          <span className="font-mono-tabular text-xs text-[#9CA3AF]">
-            01 — 0{data.pillars.length} Studio Principles
-          </span>
+
+          <div className="flex items-center justify-between gap-4 border border-white/10 bg-[#0A0B0E] p-3.5 lg:col-span-5">
+            <div className="h-14 w-24 shrink-0 overflow-hidden border border-white/10 bg-black">
+              <img
+                src="/images/studio-craft.webp"
+                alt=""
+                width={200}
+                height={125}
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-110"
+              />
+            </div>
+            <div className="min-w-0 flex-1 font-mono-tabular text-[11px] text-[#9CA3AF]">
+              <div className="text-white font-semibold">
+                01 — 0<KineticCounter value={`${data.pillars.length}`} /> Studio Principles
+              </div>
+              <div className="mt-0.5 truncate">Engineered dark-room standards</div>
+            </div>
+          </div>
         </Reveal>
 
         {/* Interactive Expanding Manifesto Rows (Distinct from 4-col grids) */}
