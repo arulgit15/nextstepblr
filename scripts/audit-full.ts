@@ -423,7 +423,48 @@ async function run() {
     });
   }
 
-  console.log("OK: Full CMS CRUD -> Public HTML sync verified across Brand, Pages, Services, Portfolio, Team, Pricing, Media, SEO");
+  // 10. Blog Post Create Draft -> Public Hidden -> Publish -> Sitemap/RSS/Schema -> Delete
+  const blogDraftRes = await fetch(`${BASE}/api/admin/blog`, {
+    method: "POST",
+    headers: authHeaders,
+    body: JSON.stringify({
+      data: {
+        slug: "audit-seo-guide",
+        title: "Audit Technical SEO Checklist",
+        excerpt: "Audit summary for search engine optimisation.",
+        contentMarkdown: "## Technical Audit Heading\n\nClean **fast** pages improve rankings.\n\n[Explore SEO](/services/seo)",
+        category: "SEO & Search",
+        tags: ["SEO", "Next.js"],
+        authorName: "NextStep Studio",
+        authorRole: "Engineering",
+        focusKeyword: "Technical SEO",
+        seoTitle: "Audit Technical SEO Guide",
+        seoDescription: "A detailed technical SEO checklist for fast modern websites.",
+        faqs: [{ question: "Does speed help SEO?", answer: "Yes, fast websites reduce bounce rates." }],
+        status: "draft",
+        isFeatured: true,
+      },
+    }),
+  });
+  assert.equal(blogDraftRes.status, 201);
+  const blogPost = (await blogDraftRes.json()).post;
+  assert.equal((await fetch(`${BASE}/blog/audit-seo-guide`)).status, 404, "Draft blog post must not leak publicly");
+
+  await fetch(`${BASE}/api/admin/blog`, {
+    method: "PUT",
+    headers: authHeaders,
+    body: JSON.stringify({ data: { ...blogPost, status: "published" } }),
+  });
+  const blogIndexHtml = await (await fetch(`${BASE}/blog`)).text();
+  assert.ok(blogIndexHtml.includes("Audit Technical SEO Checklist"));
+  const blogPostHtml = await (await fetch(`${BASE}/blog/audit-seo-guide`)).text();
+  assert.ok(blogPostHtml.includes("Technical Audit Heading"));
+  assert.ok(blogPostHtml.includes("BlogPosting") && blogPostHtml.includes("FAQPage"));
+  assert.ok((await (await fetch(`${BASE}/sitemap.xml`)).text()).includes("/blog/audit-seo-guide"));
+  assert.ok((await (await fetch(`${BASE}/blog/rss.xml`)).text()).includes("Audit Technical SEO Checklist"));
+  await fetch(`${BASE}/api/admin/blog?id=${blogPost.id}`, { method: "DELETE", headers: { Cookie: cookie } });
+
+  console.log("OK: Full CMS CRUD -> Public HTML sync verified across Brand, Pages, Services, Portfolio, Blog, Team, Pricing, Media, SEO");
 
   console.log("=== PHASE E: RBAC SECURITY & PASSWORD ROTATION CHECK ===");
   // Create temporary viewer user & confirm write forbidden

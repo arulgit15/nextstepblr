@@ -163,6 +163,51 @@ body {
   );
 }
 
+/* Woven Carbon Anodized Surface Texture */
+.ns-tex-carbon {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.025) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Concentric Blueprint Contour Rings */
+.ns-tex-rings {
+  background-image: repeating-radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.045) 0px,
+    rgba(255, 255, 255, 0.045) 1px,
+    transparent 1px,
+    transparent 44px
+  );
+}
+
+/* Fine Horizontal Studio Scanlines */
+.ns-tex-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.032) 0px,
+    rgba(255, 255, 255, 0.032) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+/* Subtle Accent Laser Horizon Seam */
+.ns-horizon-glow {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--ns-accent-rgb), 0.12) 20%,
+    rgba(var(--ns-accent-rgb), 0.58) 50%,
+    rgba(var(--ns-accent-rgb), 0.12) 80%,
+    transparent 100%
+  );
+}
+
 .ns-panel {
   background: linear-gradient(
     180deg,
@@ -250,6 +295,58 @@ body {
   }
 }
 
+/* Bottom-to-Top GPU-Compositor Neural Light Packet Animation */
+@keyframes ns-neural-packet {
+  0% {
+    transform: translate3d(0, 80%, 0);
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -3900%, 0);
+    opacity: 0;
+  }
+}
+
+.ns-neural-packet {
+  will-change: transform, opacity;
+  animation: ns-neural-packet 7.2s linear infinite;
+}
+
+.ns-neural-packet-slow {
+  will-change: transform, opacity;
+  animation: ns-neural-packet 10.2s linear infinite;
+}
+
+.ns-neural-packet-fast {
+  will-change: transform, opacity;
+  animation: ns-neural-packet 5.8s linear infinite;
+}
+
+@keyframes ns-wordmark-run {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -220;
+  }
+}
+
+.ns-wordmark-outline-run {
+  stroke-dasharray: 56 164;
+  animation: ns-wordmark-run 5.4s linear infinite;
+}
+
+.ns-wordmark-outline-halo {
+  stroke-dasharray: 64 156;
+  animation: ns-wordmark-run 5.4s linear infinite;
+}
+
 .animate-ns-orbit {
   animation: ns-orbit 26s linear infinite;
 }
@@ -267,6 +364,11 @@ body {
   .ns-glow-travel::before,
   .ns-ticker-left,
   .ns-ticker-right,
+  .ns-neural-packet,
+  .ns-neural-packet-slow,
+  .ns-neural-packet-fast,
+  .ns-wordmark-outline-run,
+  .ns-wordmark-outline-halo,
   .animate-ns-orbit,
   .animate-ns-glow,
   .animate-ns-blink {

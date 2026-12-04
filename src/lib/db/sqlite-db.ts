@@ -296,6 +296,32 @@ function initializeSchema(db: DatabaseSyncType) {
       created_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS blog_posts (
+      id TEXT PRIMARY KEY,
+      slug TEXT NOT NULL UNIQUE,
+      title TEXT NOT NULL,
+      excerpt TEXT NOT NULL DEFAULT '',
+      content_markdown TEXT NOT NULL DEFAULT '',
+      cover_image_url TEXT,
+      cover_image_alt TEXT NOT NULL DEFAULT '',
+      category TEXT NOT NULL DEFAULT 'Guides',
+      tags TEXT NOT NULL DEFAULT '[]',
+      author_name TEXT NOT NULL DEFAULT 'NextStep Team',
+      author_role TEXT NOT NULL DEFAULT 'Digital Studio',
+      reading_time_minutes INTEGER NOT NULL DEFAULT 3,
+      focus_keyword TEXT NOT NULL DEFAULT '',
+      seo_title TEXT NOT NULL DEFAULT '',
+      seo_description TEXT NOT NULL DEFAULT '',
+      canonical_url TEXT NOT NULL DEFAULT '',
+      og_image TEXT,
+      faqs TEXT NOT NULL DEFAULT '[]',
+      is_featured INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'draft',
+      published_at TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_services_lookup ON services(slug, status, category_id);
     CREATE INDEX IF NOT EXISTS idx_portfolio_lookup ON portfolio_projects(slug, status, category_id);
     CREATE INDEX IF NOT EXISTS idx_team_lookup ON team_members(status, is_founder, sort_order);
@@ -303,6 +329,7 @@ function initializeSchema(db: DatabaseSyncType) {
     CREATE INDEX IF NOT EXISTS idx_leads_status_date ON leads(status, created_at);
     CREATE INDEX IF NOT EXISTS idx_industries_lookup ON industries(slug, status);
     CREATE INDEX IF NOT EXISTS idx_locations_lookup ON locations(slug, status);
+    CREATE INDEX IF NOT EXISTS idx_blog_posts_lookup ON blog_posts(slug, status, published_at);
   `);
 }
 

@@ -31,7 +31,7 @@ export function CosmicCtaSection({
   const { openLeadModal } = useLeadModal();
 
   return (
-    <section className="relative overflow-hidden bg-[var(--ns-bg)] px-4 py-24 sm:px-8 sm:py-28">
+    <section className="relative overflow-hidden bg-[var(--ns-bg)]/80 px-4 py-24 sm:px-8 sm:py-28">
       <img
         src="/images/studio-craft.webp"
         alt=""
@@ -112,6 +112,34 @@ export function CosmicCtaSection({
         </div>
         </TiltSpotlightCard>
       </Reveal>
+
+      {/* Bottom Synaptic Neural Root Convergence Emitter */}
+      <svg
+        viewBox="0 0 1200 110"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] mx-auto h-24 w-full max-w-[1200px] opacity-85"
+      >
+        <defs>
+          <linearGradient id="ns-root-pulse" x1="0%" y1="100%" x2="50%" y2="0%">
+            <stop offset="0%" stopColor="rgba(var(--ns-accent-rgb), 0.1)" />
+            <stop offset="65%" stopColor="rgb(var(--ns-accent-rgb))" />
+            <stop offset="100%" stopColor="#FFFFFF" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1">
+          <path d="M 120 110 C 320 96, 460 40, 600 0" />
+          <path d="M 360 110 C 460 80, 540 36, 600 0" />
+          <path d="M 600 110 L 600 0" />
+          <path d="M 840 110 C 740 80, 660 36, 600 0" />
+          <path d="M 1080 110 C 880 96, 740 40, 600 0" />
+        </g>
+        <g fill="none" stroke="url(#ns-root-pulse)" strokeWidth="1.6" strokeLinecap="round" opacity="0.72">
+          <path d="M 120 110 C 320 96, 460 40, 600 0" />
+          <path d="M 600 110 L 600 0" />
+          <path d="M 1080 110 C 880 96, 740 40, 600 0" />
+        </g>
+        <circle cx="600" cy="4" r="3" fill="#FFFFFF" />
+      </svg>
     </section>
   );
 }

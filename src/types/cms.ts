@@ -501,6 +501,34 @@ export interface DashboardOverview {
   totalProjects: number;
   teamMembersCount: number;
   mediaCount: number;
+  publishedBlogPosts?: number;
+  totalBlogPosts?: number;
   hasUnpublishedSiteConfig: boolean;
   hasUnpublishedPages: string[];
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  contentMarkdown: string;
+  coverImageUrl: string | null;
+  coverImageAlt: string;
+  category: string;
+  tags: string[];
+  authorName: string;
+  authorRole: string;
+  readingTimeMinutes: number;
+  focusKeyword: string;
+  seoTitle: string;
+  seoDescription: string;
+  canonicalUrl: string;
+  ogImage: string | null;
+  faqs: FaqItem[];
+  isFeatured: boolean;
+  status: PublishStatus;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
 }

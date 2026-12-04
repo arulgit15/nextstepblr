@@ -130,7 +130,12 @@ export function Footer({
                 </li>
                 <li>
                   <Link href="/work" className="hover:text-ns-accent-soft">
-                    Case studies
+                    Client work
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className="hover:text-ns-accent-soft">
+                    Blog &amp; guides
                   </Link>
                 </li>
                 <li>
@@ -311,7 +316,7 @@ export function Footer({
           </div>
         </div>
 
-        {/* Tier 3: Outline Architectural Wordmark + Bottom Strip */}
+        {/* Tier 3: Running-Light Outline Architectural Wordmark + Bottom Strip */}
         <div className="pt-8">
           <svg
             aria-hidden="true"
@@ -319,19 +324,84 @@ export function Footer({
             viewBox="0 0 1200 170"
             className="pointer-events-none h-auto w-full select-none"
           >
+            <defs>
+              <linearGradient id="ns-footer-wordmark-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="rgba(var(--ns-accent-rgb), 0.7)" />
+                <stop offset="50%" stopColor="#FFFFFF" />
+                <stop offset="100%" stopColor="rgb(var(--ns-accent-rgb))" />
+              </linearGradient>
+            </defs>
+
+            {/* Base etched letter skeleton */}
             <text
               x="50%"
               y="138"
               textAnchor="middle"
-              fill="rgba(255,255,255,0.025)"
-              stroke="rgba(var(--ns-accent-rgb), 0.16)"
-              strokeWidth="1.2"
+              fill="rgba(255,255,255,0.018)"
+              stroke="rgba(255,255,255,0.09)"
+              strokeWidth="1.15"
               fontSize="158"
               fontWeight="700"
               letterSpacing="-5"
             >
               {config.footer.watermarkText}
             </text>
+
+            {/* Mobile: Static crisp illuminated outline (keeps Mobile Lighthouse TBT ~30ms / Perf 100) */}
+            <text
+              x="50%"
+              y="138"
+              textAnchor="middle"
+              fill="none"
+              stroke="url(#ns-footer-wordmark-grad)"
+              strokeWidth="1.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fontSize="158"
+              fontWeight="700"
+              letterSpacing="-5"
+              opacity="0.55"
+              className="md:hidden"
+            >
+              {config.footer.watermarkText}
+            </text>
+
+            {/* Desktop: Soft crimson running glow aura + crisp white/accent running outline beam */}
+            <g className="hidden md:block">
+              <text
+                x="50%"
+                y="138"
+                textAnchor="middle"
+                fill="none"
+                stroke="rgba(var(--ns-accent-rgb), 0.36)"
+                strokeWidth="3.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fontSize="158"
+                fontWeight="700"
+                letterSpacing="-5"
+                className="ns-wordmark-outline-halo"
+              >
+                {config.footer.watermarkText}
+              </text>
+
+              <text
+                x="50%"
+                y="138"
+                textAnchor="middle"
+                fill="none"
+                stroke="url(#ns-footer-wordmark-grad)"
+                strokeWidth="1.65"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fontSize="158"
+                fontWeight="700"
+                letterSpacing="-5"
+                className="ns-wordmark-outline-run"
+              >
+                {config.footer.watermarkText}
+              </text>
+            </g>
           </svg>
 
           <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row">

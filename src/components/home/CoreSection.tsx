@@ -6,6 +6,7 @@ import { Compass, LineChart, Minus, Plus, ShieldCheck, Zap } from "lucide-react"
 import type { HomepageData } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { KineticCounter } from "@/components/motion/KineticCounter";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 
 const PILLAR_ICONS = [Compass, Zap, LineChart, ShieldCheck];
 
@@ -14,8 +15,9 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] py-20 sm:py-28">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)]/78 py-20 sm:py-28">
+      <SectionAtmosphere texture="diagonal" glow="bottom-left" horizonTop intensity="subtle" />
+      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8">
         <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">

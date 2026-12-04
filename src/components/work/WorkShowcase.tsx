@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { PortfolioCategory, PortfolioProject } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
@@ -156,9 +157,10 @@ export function WorkShowcase({
       {/* Split-Stage Interactive Case Study Stage */}
       <section
         id="case-studies"
-        className="border-b border-white/[0.08] bg-[#040406] px-4 py-16 sm:px-8 sm:py-24"
+        className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] px-4 py-16 sm:px-8 sm:py-24"
       >
-        <div className="mx-auto max-w-[1360px]">
+        <SectionAtmosphere texture="carbon" glow="top-right" horizonTop intensity="medium" />
+        <div className="relative z-10 mx-auto max-w-[1360px]">
           <Reveal className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
             <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
               Live launches built by our studio.

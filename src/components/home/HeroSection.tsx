@@ -43,7 +43,7 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
   }, []);
 
   return (
-    <section className="relative flex min-h-[90dvh] items-center overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 pt-28 pb-20 sm:px-8 lg:pt-32 lg:pb-24">
+    <section className="relative flex min-h-[90dvh] items-center overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)]/80 px-4 pt-28 pb-20 sm:px-8 lg:pt-32 lg:pb-24">
       {/* Immediate-paint hero poster for crisp fast LCP */}
       <img
         src={posterSrc}
@@ -76,8 +76,55 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
       {/* Vignette legibility veil over media */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_45%,rgba(5,5,7,0.35),rgba(5,5,7,0.88)_74%,#050507_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_45%,rgba(5,5,7,0.35),rgba(5,5,7,0.82)_74%,rgba(5,5,7,0.86)_100%)]"
       />
+
+      {/* Top Neural Conduit Signal Intake Seam (receives upward pulses at Hero base) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-24 overflow-hidden"
+      >
+        <div
+          className="absolute inset-x-0 bottom-0 h-16 opacity-60"
+          style={{
+            background:
+              "radial-gradient(ellipse 46% 100% at 50% 100%, rgba(var(--ns-accent-rgb), 0.2), transparent 76%)",
+          }}
+        />
+        <svg
+          viewBox="0 0 1440 96"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+        >
+          <defs>
+            <linearGradient id="ns-hero-intake" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stopColor="rgba(var(--ns-accent-rgb), 0.65)" />
+              <stop offset="55%" stopColor="rgba(var(--ns-accent-rgb), 0.2)" />
+              <stop offset="100%" stopColor="rgba(var(--ns-accent-rgb), 0)" />
+            </linearGradient>
+          </defs>
+          <g
+            fill="none"
+            stroke="url(#ns-hero-intake)"
+            strokeWidth="1.2"
+            vectorEffect="non-scaling-stroke"
+          >
+            <path d="M 420 96 C 420 56, 390 28, 360 0" />
+            <path d="M 520 96 C 520 58, 495 30, 470 0" />
+            <path d="M 720 96 L 720 0" />
+            <path d="M 920 96 C 920 58, 945 30, 970 0" />
+            <path d="M 1020 96 C 1020 56, 1050 28, 1080 0" />
+          </g>
+          <g fill="rgb(var(--ns-accent-rgb))" opacity="0.65">
+            <circle cx="420" cy="93" r="2.2" />
+            <circle cx="520" cy="93" r="1.8" />
+            <circle cx="720" cy="92" r="2.8" />
+            <circle cx="920" cy="93" r="1.8" />
+            <circle cx="1020" cy="93" r="2.2" />
+          </g>
+          <circle cx="720" cy="92" r="1.2" fill="#FFFFFF" opacity="0.85" />
+        </svg>
+      </div>
 
       <SignalGridBackdrop variant="grid" />
 

@@ -1,10 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CheckCircle2, XCircle } from "lucide-react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Code2,
+  Megaphone,
+  Palette,
+  Share2,
+  Video,
+  XCircle,
+} from "lucide-react";
 import type { AboutPageData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { ClipReveal, NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { KineticCounter } from "@/components/motion/KineticCounter";
@@ -12,9 +23,9 @@ import { OrbitalIconCluster } from "@/components/motion/OrbitalIconCluster";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 export function AboutExperience({ data }: { data: AboutPageData }) {
-  const prefersReduced = useReducedMotion();
-  const [compareMode, setCompareMode] = useState<"five" | "one">("five");
+  const [compareMode, setCompareMode] = useState<"five" | "one">("one");
   const [activeCommitment, setActiveCommitment] = useState(0);
+  const vendorIcons = [Palette, Code2, Share2, Megaphone, Video];
 
   return (
     <div className="bg-[var(--ns-bg)]">
@@ -70,8 +81,9 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
       </section>
 
       {/* 2. Stacked Editorial Chapter Index */}
-      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8 sm:py-28">
+        <SectionAtmosphere texture="carbon" glow="top-right" horizonTop intensity="medium" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal className="mb-14 max-w-[660px]">
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
               Our Architecture
@@ -113,9 +125,10 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
         </div>
       </section>
 
-      {/* 3. Interactive Comparative Split Matrix (5 Vendors vs 1 Team) */}
-      <section className="border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-[1260px]">
+      {/* 3. Interactive Comparative Split Matrix */}
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8 sm:py-28">
+        <SectionAtmosphere texture="dots" glow="center" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1260px]">
           <Reveal className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
             <div>
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
@@ -166,69 +179,163 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
             </div>
           </Reveal>
 
-          <AnimatePresence mode="wait">
-            {compareMode === "five" ? (
-              <motion.div
-                key="five"
-                initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: NS_EASE }}
-                className="mt-8"
-              >
-                <div className="grid grid-cols-1 divide-y divide-white/10 border border-white/12 bg-[#08090C] md:grid-cols-3 md:divide-x md:divide-y">
-                  {data.comparison.fragmentedAgencies.map((item) => (
-                    <div key={item.name} className="p-6">
-                      <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                        <XCircle className="h-4 w-4 shrink-0 text-red-400" />
-                        <span>{item.name}</span>
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[#A3A7AD]">
-                        {item.problem}
-                      </p>
-                    </div>
-                  ))}
-                  <div className="flex items-center justify-center bg-red-500/[0.08] p-6 text-center md:col-span-1">
-                    <span className="text-sm font-semibold text-red-200">
-                      {data.comparison.fragmentedCenterNote}
+          {/* Dual-Column Side-by-Side Architecture Comparison (Highlighted by toggle) */}
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+            {/* Left Card: Fragmented Separate Vendors */}
+            <div
+              onMouseEnter={() => setCompareMode("five")}
+              className={`relative flex flex-col justify-between border p-6 transition-all duration-300 sm:p-7 lg:col-span-6 ${
+                compareMode === "five"
+                  ? "border-red-500/45 bg-[#0A080A] shadow-[0_0_32px_-12px_rgba(239,68,68,0.28)]"
+                  : "border-white/10 bg-[#07080A] opacity-85 hover:opacity-100"
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-7 w-7 items-center justify-center border border-red-500/40 bg-red-500/15 text-red-400">
+                      <XCircle className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="text-sm font-semibold text-white">
+                      {data.comparison.leftTab}
                     </span>
                   </div>
+                  <span className="font-mono-tabular text-[10px] uppercase tracking-[0.16em] text-red-300">
+                    Disconnected Handoffs
+                  </span>
                 </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="one"
-                initial={prefersReduced ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: NS_EASE }}
-                className="mt-8 grid grid-cols-1 divide-y divide-white/10 border border-ns-accent/45 bg-[#090B0E] md:grid-cols-3 md:divide-x md:divide-y-0"
+
+                <div className="mt-5 space-y-2.5">
+                  {data.comparison.fragmentedAgencies.map((item, idx) => {
+                    const VIcon = vendorIcons[idx % vendorIcons.length];
+                    return (
+                      <div
+                        key={item.name}
+                        className="flex items-start justify-between gap-3 border border-white/[0.08] bg-black/55 px-4 py-3"
+                      >
+                        <div className="flex items-start gap-3">
+                          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-white/10 bg-white/[0.03] text-[#9CA3AF]">
+                            <VIcon className="h-3.5 w-3.5" />
+                          </span>
+                          <div>
+                            <div className="text-xs font-semibold text-white">
+                              {item.name}
+                            </div>
+                            <p className="mt-0.5 text-[11px] leading-relaxed text-[#A3A7AD]">
+                              {item.problem}
+                            </p>
+                          </div>
+                        </div>
+                        <span className="mt-1 shrink-0 font-mono-tabular text-[10px] text-red-400/80">
+                          Silo 0{idx + 1}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Bottleneck Outcome Footer */}
+              <div className="mt-5 flex items-center justify-between gap-3 border border-red-500/35 bg-red-500/[0.09] px-4 py-3">
+                <span className="text-xs font-semibold text-red-200">
+                  {data.comparison.fragmentedCenterNote}
+                </span>
+                <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-red-300">
+                  Gap in ownership
+                </span>
+              </div>
+            </div>
+
+            {/* Right Card: Unified NextStep Studio */}
+            <TiltSpotlightCard
+              accentGlow
+              className={`relative flex flex-col justify-between border p-6 transition-all duration-300 sm:p-7 lg:col-span-6 ${
+                compareMode === "one"
+                  ? "ns-panel-accent"
+                  : "border-white/15 bg-[#090B0E]"
+              }`}
+            >
+              <div
+                onMouseEnter={() => setCompareMode("one")}
+                className="flex h-full flex-col justify-between"
               >
-                {data.comparison.unifiedPoints.map((pt, i) => (
-                  <div key={pt.title} className="p-7">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tabular text-[11px] text-ns-accent-soft">
-                        0{i + 1}
+                <div>
+                  <div className="flex items-center justify-between border-b border-white/12 pb-4">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-7 w-7 items-center justify-center bg-ns-accent text-ns-accent-ink">
+                        <CheckCircle2 className="h-4 w-4" />
                       </span>
-                      <CheckCircle2 className="h-4 w-4 text-ns-accent-soft" />
+                      <span className="text-sm font-semibold text-white">
+                        {data.comparison.rightTab}
+                      </span>
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold text-white">
-                      {pt.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#D4D6DA]">
-                      {pt.detail}
-                    </p>
+                    <span className="border border-ns-accent/45 bg-ns-accent/15 px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.14em] text-ns-accent-soft">
+                      Recommended
+                    </span>
                   </div>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
+
+                  {/* Connected Discipline Bar */}
+                  <div className="mt-5 flex flex-wrap items-center gap-1.5 border border-white/10 bg-black/60 p-2.5">
+                    {["Brand", "Websites", "Google SEO", "Paid Ads", "CRM"].map(
+                      (tag) => (
+                        <span
+                          key={tag}
+                          className="border border-ns-accent/35 bg-ns-accent/10 px-2.5 py-1 font-mono-tabular text-[10px] font-medium text-white"
+                        >
+                          {tag}
+                        </span>
+                      )
+                    )}
+                    <span className="ml-auto font-mono-tabular text-[10px] text-ns-accent-soft">
+                      Synced Daily
+                    </span>
+                  </div>
+
+                  <div className="mt-5 space-y-3">
+                    {data.comparison.unifiedPoints.map((pt, i) => (
+                      <div
+                        key={pt.title}
+                        className="border border-white/12 bg-black/50 p-4 transition hover:border-ns-accent/55"
+                      >
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-sm font-semibold text-white sm:text-base">
+                            {pt.title}
+                          </h3>
+                          <span className="font-mono-tabular text-[10px] font-semibold text-ns-accent-soft">
+                            0{i + 1}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#D4D6DA]">
+                          {pt.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Unified Outcome Action Footer */}
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-4">
+                  <span className="font-mono-tabular text-[11px] text-[#D4D6DA]">
+                    1 brief · 1 accountable team
+                  </span>
+                  <Link
+                    href="/contact"
+                    className="inline-flex h-9 items-center gap-1.5 bg-ns-accent px-4 text-[11px] font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:bg-white hover:text-black"
+                  >
+                    <span>Work with one team</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </TiltSpotlightCard>
+          </div>
         </div>
       </section>
 
       {/* 4. Stepped Architectural Milestone Track */}
-      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-[1320px]">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8 sm:py-24">
+        <SectionAtmosphere texture="rings" glow="bottom-left" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1320px]">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-4">
             {data.milestones.map((m, idx) => (
               <Reveal
@@ -260,8 +367,9 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
       </section>
 
       {/* 5. Synced Commitments Pill Switchboard */}
-      <section className="border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-12 lg:grid-cols-12">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8 sm:py-28">
+        <SectionAtmosphere texture="grid" glow="top-right" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto grid max-w-[1280px] grid-cols-1 items-start gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
               {data.commitments.eyebrow}
@@ -307,8 +415,9 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
       </section>
 
       {/* 6. Asymmetric Swiss Bento Grid */}
-      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8 sm:py-28">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8 sm:py-28">
+        <SectionAtmosphere texture="carbon" glow="center" horizonTop intensity="medium" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
               {data.impactBento.headline}
@@ -352,8 +461,9 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
       </section>
 
       {/* 7. High-Contrast Editorial Quote Spread */}
-      <section className="bg-[var(--ns-bg)] px-4 py-24 sm:px-8">
-        <Reveal className="mx-auto max-w-[960px] border-l-2 border-ns-accent pl-6 sm:pl-10">
+      <section className="relative overflow-hidden bg-[var(--ns-bg)] px-4 py-24 sm:px-8">
+        <SectionAtmosphere texture="rings" glow="bottom-left" horizonTop intensity="subtle" />
+        <Reveal className="relative z-10 mx-auto max-w-[960px] border-l-2 border-ns-accent pl-6 sm:pl-10">
           <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
             {data.founderStatement.eyebrow}
           </span>

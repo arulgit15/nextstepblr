@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Plus } from "lucide-react";
 import type { IndustryItem, ServiceItem } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
@@ -106,8 +107,9 @@ export function ServiceDetailExperience({
       </section>
 
       {/* Strategic Breakdown: Interactive Spec Switcher + Manifesto Columns */}
-      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
+        <SectionAtmosphere texture="carbon" glow="top-right" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
@@ -170,8 +172,9 @@ export function ServiceDetailExperience({
       </section>
 
       {/* Deliverables Tabular Ledger Rows */}
-      <section className="border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1220px]">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
+        <SectionAtmosphere texture="grid" glow="bottom-left" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1220px]">
           <Reveal className="mb-10">
             <span className="font-mono-tabular text-[11px] uppercase tracking-[0.2em] text-ns-accent-soft">
               What you get
@@ -203,8 +206,9 @@ export function ServiceDetailExperience({
       </section>
 
       {/* Four-Step Execution Sprint Track */}
-      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
+        <SectionAtmosphere texture="diagonal" glow="center" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal>
             <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#9CA3AF]">
               How we run it
@@ -238,8 +242,9 @@ export function ServiceDetailExperience({
       </section>
 
       {/* Monthly Telemetry Dashboard */}
-      <section className="border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
+        <SectionAtmosphere texture="scanlines" glow="center" horizonTop intensity="medium" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#9CA3AF]">
@@ -297,8 +302,9 @@ export function ServiceDetailExperience({
       </section>
 
       {/* Industries & Compact FAQ Accordion Split */}
-      <section className="bg-[#040406] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="relative overflow-hidden bg-[#040406] px-4 py-20 sm:px-8">
+        <SectionAtmosphere texture="dots" glow="bottom-left" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <div className="mb-16">
             <span className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#9CA3AF]">
               Industries Served

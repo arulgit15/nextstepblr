@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2, Command, Terminal } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { useLeadModal } from "@/components/layout/PublicShell";
 
 export function AiSearchSection({
@@ -64,8 +65,9 @@ export function AiSearchSection({
   }, [activeIdx, activeEntry]);
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] py-20 sm:py-28">
-      <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
+    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406]/80 py-20 sm:py-28">
+      <SectionAtmosphere texture="scanlines" glow="center" horizonTop intensity="medium" />
+      <div className="relative z-10 mx-auto max-w-[1260px] px-4 sm:px-8">
         <Reveal className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <span className="inline-flex items-center gap-2 border border-white/12 bg-white/[0.03] px-3 py-1 font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-ns-accent-soft">

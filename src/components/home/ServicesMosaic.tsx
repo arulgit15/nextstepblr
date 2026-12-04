@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 
 function getPreviewImage(category: string): string {
   const lc = category.toLowerCase();
@@ -30,10 +31,11 @@ export function ServicesMosaic({
   return (
     <section
       id="services-mosaic"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)] py-20 sm:py-28"
+      className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)]/78 py-20 sm:py-28"
     >
+      <SectionAtmosphere texture="dots" glow="dual" horizonTop intensity="medium" />
       {/* Top Editorial Split Header + Live Hover Spotlight */}
-      <div className="mx-auto mb-12 grid max-w-[1360px] grid-cols-1 items-end gap-8 px-4 sm:px-8 lg:grid-cols-12">
+      <div className="relative z-10 mx-auto mb-12 grid max-w-[1360px] grid-cols-1 items-end gap-8 px-4 sm:px-8 lg:grid-cols-12">
         <Reveal className="lg:col-span-7">
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 bg-ns-accent" />

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { TeamMember, TeamPageData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { KineticCounter } from "@/components/motion/KineticCounter";
@@ -81,8 +82,9 @@ export function TeamExperience({
 
       {/* 2. Leadership Split Frames */}
       {founders.length > 0 && (
-      <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
+        <SectionAtmosphere texture="rings" glow="top-right" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
@@ -161,7 +163,9 @@ export function TeamExperience({
       )}
 
       {/* 3. Architectural Specialist Directory Grid (Only shown when specialist rows exist) */}
-      <section className="mx-auto max-w-[1360px] px-4 py-20 sm:px-8 sm:py-24">
+      <section className="relative overflow-hidden px-4 py-20 sm:px-8 sm:py-24">
+        <SectionAtmosphere texture="dots" glow="bottom-left" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1360px]">
         {specialists.length > 0 && (
         <>
         <Reveal className="mb-12 flex flex-col justify-between gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
@@ -289,6 +293,7 @@ export function TeamExperience({
             </span>
           </Link>
         )}
+        </div>
       </section>
 
       <CosmicCtaSection

@@ -38,9 +38,9 @@ export function ArchitectureFlow({
   return (
     <section
       ref={sectionRef}
-      className="ns-dot-matrix relative border-b border-white/[0.08] bg-[var(--ns-bg)] py-20 sm:py-28"
+      className="ns-dot-matrix relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)]/78 py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
         {/* Section Heading */}
         <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>

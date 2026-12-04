@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import type { ServiceCategory, ServiceItem } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { KineticCounter } from "@/components/motion/KineticCounter";
@@ -96,8 +97,9 @@ export function ServicesCatalog({
       </section>
 
       {/* 4-Column Monospace Ledger Strip */}
-      <section className="border-b border-white/10 bg-[#040406] px-4 py-8 sm:px-8">
-        <div className="mx-auto grid max-w-[1360px] grid-cols-2 gap-6 divide-white/10 sm:grid-cols-4 sm:divide-x">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#040406] px-4 py-8 sm:px-8">
+        <SectionAtmosphere texture="scanlines" glow="center" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-2 gap-6 divide-white/10 sm:grid-cols-4 sm:divide-x">
           <div className="sm:pr-6">
             <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
               Services
@@ -134,8 +136,9 @@ export function ServicesCatalog({
       </section>
 
       {/* Sticky Left Sidebar + Bordered 2-Column Directory Matrix */}
-      <section id="service-groups" className="bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1360px] divide-y divide-white/10">
+      <section id="service-groups" className="relative overflow-hidden bg-[var(--ns-bg)] px-4 py-20 sm:px-8">
+        <SectionAtmosphere texture="dots" glow="top-right" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1360px] divide-y divide-white/10">
           {categories.map((cat, catIdx) => {
             const catServices = services.filter((s) => s.categoryId === cat.id);
             if (catServices.length === 0) return null;

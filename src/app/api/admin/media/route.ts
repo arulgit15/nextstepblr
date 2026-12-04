@@ -8,6 +8,7 @@ import {
   getHomePage,
   getMediaAssetById,
   getSiteConfig,
+  listBlogPosts,
   listMediaAssets,
   listPortfolioProjects,
   listServices,
@@ -39,15 +40,17 @@ interface MediaReferenceContext {
   services: Array<{ title: string; imageUrl?: string | null }>;
   projects: Array<{ title: string; images: string[]; videoUrl?: string | null }>;
   members: Array<{ name: string; photoUrl?: string | null }>;
+  blogPosts: Array<{ title: string; coverImageUrl?: string | null; ogImage?: string | null }>;
 }
 
 async function buildMediaReferenceContext(): Promise<MediaReferenceContext> {
-  const [siteRes, homeRes, services, projects, members] = await Promise.all([
+  const [siteRes, homeRes, services, projects, members, blogPosts] = await Promise.all([
     getSiteConfig({ draft: true }),
     getHomePage(true),
     listServices(true),
     listPortfolioProjects(true),
     listTeamMembers(true),
+    listBlogPosts(true),
   ]);
   return {
     logoUrl: siteRes.data.brand.logoUrl,
@@ -57,6 +60,7 @@ async function buildMediaReferenceContext(): Promise<MediaReferenceContext> {
     services,
     projects,
     members,
+    blogPosts,
   };
 }
 
@@ -75,6 +79,9 @@ function findMediaReferences(url: string, ctx: MediaReferenceContext): string[] 
   }
   for (const m of ctx.members) {
     if (m.photoUrl === url) refs.push(`Team: ${m.name}`);
+  }
+  for (const b of ctx.blogPosts) {
+    if (b.coverImageUrl === url || b.ogImage === url) refs.push(`Blog: ${b.title}`);
   }
   return refs;
 }

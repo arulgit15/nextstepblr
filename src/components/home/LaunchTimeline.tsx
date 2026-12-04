@@ -32,7 +32,7 @@ export function LaunchTimeline({
   const ActiveIcon = STAGE_ICONS[activeIdx % STAGE_ICONS.length];
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] py-20 sm:py-28">
+    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406]/80 py-20 sm:py-28">
       {/* Brushed Anodized Precision Backdrop Texture */}
       <img
         src="/images/process-bg.webp"

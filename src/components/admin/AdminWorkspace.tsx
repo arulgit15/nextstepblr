@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  BookOpen,
   Briefcase,
   CreditCard,
   ExternalLink,
@@ -29,6 +30,7 @@ import { BrandAndSettingsModule } from "@/components/admin/BrandAndSettingsModul
 import { PagesManagerModule } from "@/components/admin/PagesManagerModule";
 import { ServicesManagerModule } from "@/components/admin/ServicesManagerModule";
 import { PortfolioManagerModule } from "@/components/admin/PortfolioManagerModule";
+import { BlogManagerModule } from "@/components/admin/BlogManagerModule";
 import { TeamAndPricingModule } from "@/components/admin/TeamAndPricingModule";
 import { CrmAndNewsletterModule } from "@/components/admin/CrmAndNewsletterModule";
 import { MediaAndSeoModule } from "@/components/admin/MediaAndSeoModule";
@@ -41,6 +43,7 @@ const NAV_ITEMS = [
   { id: "contact", label: "C2. Contact & FAQ Page", icon: Mail },
   { id: "services", label: "D. Services Manager", icon: Layers },
   { id: "portfolio", label: "E. Portfolio Manager", icon: Briefcase },
+  { id: "blog", label: "E2. Blog Manager", icon: BookOpen },
   { id: "team", label: "F. Team Manager", icon: Users },
   { id: "pricing", label: "G. Pricing Manager", icon: CreditCard },
   { id: "leads", label: "H. Leads CRM", icon: Inbox },
@@ -207,6 +210,7 @@ export function AdminWorkspace({ user }: { user: AdminUser }) {
           {activeTab === "portfolio" && (
             <PortfolioManagerModule notify={notify} />
           )}
+          {activeTab === "blog" && <BlogManagerModule notify={notify} />}
           {activeTab === "team" && (
             <TeamAndPricingModule mode="team" notify={notify} />
           )}

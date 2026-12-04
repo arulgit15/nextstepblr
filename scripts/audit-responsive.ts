@@ -23,6 +23,7 @@ const ROUTES = [
   "/services",
   "/services/seo",
   "/work",
+  "/blog",
   "/team",
   "/contact",
   "/industries/b2b-saas-and-tech",

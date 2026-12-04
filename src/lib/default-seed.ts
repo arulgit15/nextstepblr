@@ -1,5 +1,6 @@
 import type {
   AboutPageData,
+  BlogPost,
   ContactPageData,
   HomepageData,
   IndustryItem,
@@ -36,10 +37,13 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   },
   navigation: {
     items: [
+      { label: "Home", href: "/" },
       { label: "About", href: "/about" },
       { label: "Services", href: "/services" },
       { label: "Work", href: "/work" },
+      { label: "Blog", href: "/blog" },
       { label: "Team", href: "/team" },
+      { label: "Contact", href: "/contact" },
     ],
     loginLabel: "Login",
     ctaLabel: "Let's talk",
@@ -1784,4 +1788,17 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
     structuredData: "",
     updatedAt: "2026-12-04T02:30:00.000Z",
   },
+  {
+    path: "/blog",
+    title: "Blog & Practical Digital Guides | NextStep Digital Agency",
+    description:
+      "Plain-English guides on website engineering, branding, technical & local SEO, paid advertising, and digital growth for Indian and global businesses.",
+    ogImage: "/images/og-nextstep.png",
+    canonicalUrl: "/blog",
+    robots: "index, follow",
+    structuredData: "",
+    updatedAt: "2026-12-04T03:15:00.000Z",
+  },
 ];
+
+export const DEFAULT_BLOG_POSTS: BlogPost[] = [];

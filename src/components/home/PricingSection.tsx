@@ -7,6 +7,7 @@ import { ArrowRight, Check } from "lucide-react";
 import type { HomepageData, PricingPlan } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 
 const TABS: { key: PricingPlan["billingType"]; label: string }[] = [
   { key: "hourly", label: "Hourly retainers" },
@@ -25,8 +26,9 @@ export function PricingSection({
   const filtered = plans.filter((p) => p.billingType === billing && p.isVisible);
 
   return (
-    <section className="relative border-b border-white/[0.08] bg-[#040406] py-20 sm:py-28">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406]/80 py-20 sm:py-28">
+      <SectionAtmosphere texture="carbon" glow="center" horizonTop intensity="medium" />
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
         {/* Asymmetric Header: Title Left + Architectural Billing Toggle Right */}
         <Reveal className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-[600px]">

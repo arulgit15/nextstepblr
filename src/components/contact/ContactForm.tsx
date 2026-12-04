@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { ContactPageData, ServiceItem, SiteConfigData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { DEFAULT_CONTACT_PAGE } from "@/lib/default-seed";
@@ -369,8 +370,9 @@ export function ContactExperience({
       </section>
 
       {/* SECTION 2: What Happens Next — Bordered 3-Step Track */}
-      <section className="border-b border-white/10 bg-[#040406] px-4 py-20 sm:px-8">
-        <div className="mx-auto max-w-[1280px]">
+      <section className="relative overflow-hidden border-b border-white/10 bg-[#040406] px-4 py-20 sm:px-8">
+        <SectionAtmosphere texture="diagonal" glow="bottom-left" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
@@ -414,9 +416,10 @@ export function ContactExperience({
       {/* SECTION 3 (#faq): Split 4/8 FAQ Accordion */}
       <section
         id="faq"
-        className="scroll-mt-24 bg-[var(--ns-bg)] px-4 py-20 sm:px-8 sm:py-28"
+        className="relative overflow-hidden scroll-mt-24 bg-[var(--ns-bg)] px-4 py-20 sm:px-8 sm:py-28"
       >
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-12 lg:grid-cols-12">
+        <SectionAtmosphere texture="carbon" glow="top-right" horizonTop intensity="subtle" />
+        <div className="relative z-10 mx-auto grid max-w-[1280px] grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
               {contactData.faqSection.badge}

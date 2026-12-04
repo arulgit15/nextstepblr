@@ -18,6 +18,11 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s${config.seoDefaults.siteTitleSuffix}`,
     },
     description: config.seoDefaults.defaultDescription,
+    alternates: {
+      types: {
+        "application/rss+xml": `${baseUrl}/blog/rss.xml`,
+      },
+    },
     manifest: "/manifest.webmanifest",
     icons: {
       icon: [

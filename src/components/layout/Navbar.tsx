@@ -112,15 +112,12 @@ export function Navbar({
                 >
                   <Link
                     href={item.href}
-                    className={`group relative inline-flex h-10 items-center gap-2 px-4 text-xs font-medium tracking-tight transition-colors ${
+                    className={`group relative inline-flex h-10 items-center gap-1.5 px-2.5 text-xs font-medium tracking-tight transition-colors lg:gap-2 lg:px-4 ${
                       isActive || (isServices && megaOpen)
                         ? "bg-white/[0.06] text-white"
                         : "text-[#B5BAC2] hover:bg-white/[0.03] hover:text-white"
                     }`}
                   >
-                    <span className="font-mono-tabular text-[10px] text-ns-accent-soft">
-                      0{idx + 1}
-                    </span>
                     <span>{item.label}</span>
                     {isServices && (
                       <ChevronDown
@@ -262,12 +259,7 @@ export function Navbar({
                   onClick={() => setMobileOpen(false)}
                   className="flex h-12 items-center justify-between px-3.5 text-sm font-medium text-white hover:bg-white/[0.04]"
                 >
-                  <span className="flex items-center gap-3">
-                    <span className="font-mono-tabular text-[11px] text-ns-accent-soft">
-                      0{idx + 1}
-                    </span>
-                    <span>{item.label}</span>
-                  </span>
+                  <span>{item.label}</span>
                   <ArrowRight className="h-4 w-4 text-[#8B919A]" />
                 </Link>
               ))}

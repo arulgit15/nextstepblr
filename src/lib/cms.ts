@@ -6,6 +6,7 @@ import { getReadySupabase } from "@/lib/db/supabase-backend";
 import { DEFAULT_CONTACT_PAGE, DEFAULT_SITE_CONFIG } from "@/lib/default-seed";
 import type {
   AboutPageData,
+  BlogPost,
   CmsBackup,
   ContactPageData,
   DashboardOverview,
@@ -2056,15 +2057,17 @@ export async function deleteNewsletterSubscriber(id: string) {
 // Dashboard Overview + Backups
 // ============================================================================
 export async function getDashboardOverview(): Promise<DashboardOverview> {
-  const [leads, subsRaw, services, projects, team, media, site] = await Promise.all([
-    listLeads(),
-    listNewsletterSubscribers(),
-    listServices(true),
-    listPortfolioProjects(true),
-    listTeamMembers(true),
-    listMediaAssets(),
-    getSiteConfig({ draft: true }),
-  ]);
+  const [leads, subsRaw, services, projects, team, media, site, blogPosts] =
+    await Promise.all([
+      listLeads(),
+      listNewsletterSubscribers(),
+      listServices(true),
+      listPortfolioProjects(true),
+      listTeamMembers(true),
+      listMediaAssets(),
+      getSiteConfig({ draft: true }),
+      listBlogPosts(true),
+    ]);
   const subs = subsRaw.filter((s) => s.status === "active");
 
   let draftSlugs: string[] = [];
@@ -2096,9 +2099,245 @@ export async function getDashboardOverview(): Promise<DashboardOverview> {
     totalProjects: projects.length,
     teamMembersCount: team.length,
     mediaCount: media.length,
+    publishedBlogPosts: blogPosts.filter((b) => b.status === "published").length,
+    totalBlogPosts: blogPosts.length,
     hasUnpublishedSiteConfig: site.hasUnpublishedChanges,
     hasUnpublishedPages: draftSlugs,
   };
+}
+
+// ============================================================================
+// Blog Posts
+// ============================================================================
+function estimateReadingTime(markdown: string): number {
+  const words = markdown.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+function mapBlogPostRow(r: Record<string, unknown>): BlogPost {
+  return {
+    id: String(r.id),
+    slug: String(r.slug),
+    title: String(r.title),
+    excerpt: String(r.excerpt || ""),
+    contentMarkdown: String(r.content_markdown || ""),
+    coverImageUrl: r.cover_image_url ? String(r.cover_image_url) : null,
+    coverImageAlt: String(r.cover_image_alt || ""),
+    category: String(r.category || "Guides"),
+    tags: safeParse<string[]>(r.tags, []),
+    authorName: String(r.author_name || "NextStep Team"),
+    authorRole: String(r.author_role || "Digital Studio"),
+    readingTimeMinutes: Number(r.reading_time_minutes || 3),
+    focusKeyword: String(r.focus_keyword || ""),
+    seoTitle: String(r.seo_title || ""),
+    seoDescription: String(r.seo_description || ""),
+    canonicalUrl: String(r.canonical_url || ""),
+    ogImage: r.og_image ? String(r.og_image) : null,
+    faqs: safeParse(r.faqs, []),
+    isFeatured: Boolean(r.is_featured),
+    status: (r.status as PublishStatus) || "draft",
+    publishedAt: r.published_at ? String(r.published_at) : null,
+    createdAt: String(r.created_at || new Date().toISOString()),
+    updatedAt: String(r.updated_at || new Date().toISOString()),
+  };
+}
+
+export async function listBlogPosts(includeDrafts = false): Promise<BlogPost[]> {
+  const sb = await getReadySupabase();
+  if (sb) {
+    let q = sb
+      .from("blog_posts")
+      .select("*")
+      .order("published_at", { ascending: false, nullsFirst: false })
+      .order("created_at", { ascending: false });
+    if (!includeDrafts) q = q.eq("status", "published");
+    const { data, error } = await q;
+    if (error) {
+      // Gracefully return empty until migration 003 runs in Supabase
+      return [];
+    }
+    return (data || []).map(mapBlogPostRow);
+  }
+
+  const db = getDb();
+  const where = includeDrafts ? "" : `WHERE status = 'published'`;
+  const rows = db
+    .prepare(
+      `SELECT * FROM blog_posts ${where} ORDER BY COALESCE(published_at, created_at) DESC`
+    )
+    .all() as Record<string, unknown>[];
+  return rows.map(mapBlogPostRow);
+}
+
+export async function getBlogPostBySlug(
+  slug: string,
+  includeDraft = false
+): Promise<BlogPost | null> {
+  const sb = await getReadySupabase();
+  if (sb) {
+    let q = sb.from("blog_posts").select("*").eq("slug", slug);
+    if (!includeDraft) q = q.eq("status", "published");
+    const { data, error } = await q.maybeSingle();
+    if (error || !data) return null;
+    return mapBlogPostRow(data);
+  }
+
+  const db = getDb();
+  const where = includeDraft
+    ? `WHERE slug = ?`
+    : `WHERE slug = ? AND status = 'published'`;
+  const row = db.prepare(`SELECT * FROM blog_posts ${where}`).get(slug) as
+    | Record<string, unknown>
+    | undefined;
+  return row ? mapBlogPostRow(row) : null;
+}
+
+export async function upsertBlogPost(
+  input: Omit<BlogPost, "id" | "createdAt" | "updatedAt" | "readingTimeMinutes"> & {
+    id?: string;
+    readingTimeMinutes?: number;
+    createdAt?: string;
+    updatedAt?: string;
+  }
+): Promise<BlogPost> {
+  const now = new Date().toISOString();
+  const id = input.id || `post-${crypto.randomUUID().slice(0, 8)}`;
+  const readingTimeMinutes =
+    input.readingTimeMinutes || estimateReadingTime(input.contentMarkdown || "");
+  const publishedAt =
+    input.status === "published" ? input.publishedAt || now : input.publishedAt || null;
+
+  const cleanSlug =
+    input.slug
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9-]+/g, "-")
+      .replace(/^-+|-+$/g, "") || id;
+
+  const sb = await getReadySupabase();
+  if (sb) {
+    const { data, error } = await sb
+      .from("blog_posts")
+      .upsert(
+        {
+          id,
+          slug: cleanSlug,
+          title: input.title,
+          excerpt: input.excerpt,
+          content_markdown: input.contentMarkdown,
+          cover_image_url: input.coverImageUrl || null,
+          cover_image_alt: input.coverImageAlt || "",
+          category: input.category || "Guides",
+          tags: input.tags || [],
+          author_name: input.authorName || "NextStep Team",
+          author_role: input.authorRole || "Digital Studio",
+          reading_time_minutes: readingTimeMinutes,
+          focus_keyword: input.focusKeyword || "",
+          seo_title: input.seoTitle || "",
+          seo_description: input.seoDescription || "",
+          canonical_url: input.canonicalUrl || "",
+          og_image: input.ogImage || null,
+          faqs: input.faqs || [],
+          is_featured: Boolean(input.isFeatured),
+          status: input.status,
+          published_at: publishedAt,
+          updated_at: now,
+        },
+        { onConflict: "id" }
+      )
+      .select("*")
+      .single();
+    if (error) throw new Error(error.message);
+    return mapBlogPostRow(data);
+  }
+
+  const db = getDb();
+  const existing = db.prepare(`SELECT id, created_at FROM blog_posts WHERE id = ?`).get(id) as
+    | { id: string; created_at: string }
+    | undefined;
+  const createdAt = existing?.created_at || input.createdAt || now;
+  const args = [
+    cleanSlug,
+    input.title,
+    input.excerpt,
+    input.contentMarkdown,
+    input.coverImageUrl || null,
+    input.coverImageAlt || "",
+    input.category || "Guides",
+    JSON.stringify(input.tags || []),
+    input.authorName || "NextStep Team",
+    input.authorRole || "Digital Studio",
+    readingTimeMinutes,
+    input.focusKeyword || "",
+    input.seoTitle || "",
+    input.seoDescription || "",
+    input.canonicalUrl || "",
+    input.ogImage || null,
+    JSON.stringify(input.faqs || []),
+    input.isFeatured ? 1 : 0,
+    input.status,
+    publishedAt,
+    now,
+  ];
+
+  if (existing) {
+    db.prepare(
+      `UPDATE blog_posts SET
+        slug = ?, title = ?, excerpt = ?, content_markdown = ?,
+        cover_image_url = ?, cover_image_alt = ?, category = ?, tags = ?,
+        author_name = ?, author_role = ?, reading_time_minutes = ?,
+        focus_keyword = ?, seo_title = ?, seo_description = ?, canonical_url = ?,
+        og_image = ?, faqs = ?, is_featured = ?, status = ?, published_at = ?, updated_at = ?
+       WHERE id = ?`
+    ).run(...args, id);
+  } else {
+    db.prepare(
+      `INSERT INTO blog_posts (
+        id, slug, title, excerpt, content_markdown,
+        cover_image_url, cover_image_alt, category, tags,
+        author_name, author_role, reading_time_minutes,
+        focus_keyword, seo_title, seo_description, canonical_url,
+        og_image, faqs, is_featured, status, published_at, updated_at, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).run(id, ...args, createdAt);
+  }
+
+  return {
+    id,
+    slug: cleanSlug,
+    title: input.title,
+    excerpt: input.excerpt,
+    contentMarkdown: input.contentMarkdown,
+    coverImageUrl: input.coverImageUrl || null,
+    coverImageAlt: input.coverImageAlt || "",
+    category: input.category || "Guides",
+    tags: input.tags || [],
+    authorName: input.authorName || "NextStep Team",
+    authorRole: input.authorRole || "Digital Studio",
+    readingTimeMinutes,
+    focusKeyword: input.focusKeyword || "",
+    seoTitle: input.seoTitle || "",
+    seoDescription: input.seoDescription || "",
+    canonicalUrl: input.canonicalUrl || "",
+    ogImage: input.ogImage || null,
+    faqs: input.faqs || [],
+    isFeatured: Boolean(input.isFeatured),
+    status: input.status,
+    publishedAt,
+    createdAt,
+    updatedAt: now,
+  };
+}
+
+export async function deleteBlogPost(id: string) {
+  const sb = await getReadySupabase();
+  if (sb) {
+    const { error } = await sb.from("blog_posts").delete().eq("id", id);
+    if (error) throw new Error(error.message);
+    return;
+  }
+  const db = getDb();
+  db.prepare(`DELETE FROM blog_posts WHERE id = ?`).run(id);
 }
 
 export async function createBackupSnapshot(
