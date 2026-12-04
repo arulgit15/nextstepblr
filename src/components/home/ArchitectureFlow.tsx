@@ -4,10 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import {
   Check,
+  Globe,
   MessageCircle,
   Phone,
   Search,
-  Star,
+  ShieldCheck,
 } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
@@ -150,8 +151,8 @@ export function ArchitectureFlow({
                 {data.customerSeeTitle}
               </span>
               <span className="inline-flex items-center gap-1.5 border border-ns-accent/40 bg-ns-accent/15 px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-ns-accent-soft">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ns-accent" />
-                LIVE SIGNAL · {nodes[selectedNode]}
+                <Globe className="h-3 w-3" />
+                {nodes[selectedNode]}
               </span>
             </div>
 
@@ -166,7 +167,7 @@ export function ArchitectureFlow({
                   {data.customerSeeBrand}
                 </span>
                 <div className="flex items-center gap-1.5 text-xs text-ns-accent-soft">
-                  <Star className="h-3.5 w-3.5 fill-ns-accent text-ns-accent" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-ns-accent-soft" />
                   <span className="font-mono-tabular font-semibold">
                     {data.customerSeeRating}
                   </span>

@@ -10,6 +10,15 @@ import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { KineticCounter } from "@/components/motion/KineticCounter";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
+function getInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || "")
+    .join("");
+}
+
 export function TeamExperience({
   page,
   members,
@@ -53,7 +62,14 @@ export function TeamExperience({
           <div className="lg:col-span-4">
             <TiltSpotlightCard accentGlow className="ns-panel-accent p-6">
               <div className="font-mono-tabular text-2xl font-semibold text-white">
-                <KineticCounter value={String(members.length).padStart(2, "0")} /> Specialists
+                {members.length > 0 ? (
+                  <>
+                    <KineticCounter value={String(members.length).padStart(2, "0")} />{" "}
+                    Team Members
+                  </>
+                ) : (
+                  "NextStep Studio"
+                )}
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
                 {page.heroSubtitle}
@@ -63,7 +79,8 @@ export function TeamExperience({
         </div>
       </section>
 
-      {/* 2. Founders Editorial Split Frames */}
+      {/* 2. Leadership Split Frames */}
+      {founders.length > 0 && (
       <section className="border-b border-white/[0.08] bg-[#040406] px-4 py-20 sm:px-8">
         <div className="mx-auto max-w-[1280px]">
           <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -88,16 +105,29 @@ export function TeamExperience({
                 className="group grid grid-cols-1 gap-6 p-6 sm:grid-cols-12 sm:items-center sm:p-8"
               >
                 <div className="relative overflow-hidden border border-white/12 bg-black sm:col-span-5">
-                  <div className="relative aspect-[4/5] w-full overflow-hidden">
-                    <img
-                      src={f.photoUrl || "/images/team-1.webp"}
-                      alt={f.name}
-                      className="h-full w-full object-cover grayscale-[28%] contrast-[1.06] transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
-                    />
+                  <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden">
+                    {f.photoUrl ? (
+                      <>
+                        <img
+                          src={f.photoUrl}
+                          alt={f.name}
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
+                        />
+                      </>
+                    ) : (
+                      <div className="ns-dot-matrix flex h-full w-full flex-col items-center justify-center bg-[#090A0D] p-6 text-center">
+                        <span className="flex h-20 w-20 items-center justify-center border border-ns-accent/50 bg-ns-accent/10 font-editorial text-3xl italic text-white">
+                          {getInitials(f.name)}
+                        </span>
+                        <span className="mt-3 font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-ns-accent-soft">
+                          {f.role}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -128,9 +158,12 @@ export function TeamExperience({
           </div>
         </div>
       </section>
+      )}
 
-      {/* 3. Architectural Specialist Directory Grid (Sharp Rectangular Frames + Hover Badges) */}
+      {/* 3. Architectural Specialist Directory Grid (Only shown when specialist rows exist) */}
       <section className="mx-auto max-w-[1360px] px-4 py-20 sm:px-8 sm:py-24">
+        {specialists.length > 0 && (
+        <>
         <Reveal className="mb-12 flex flex-col justify-between gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end">
           <div>
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
@@ -158,16 +191,26 @@ export function TeamExperience({
                   onMouseLeave={() => setHoveredId(null)}
                   className="flex flex-1 flex-col"
                 >
-                <div className="relative aspect-[4/4.6] w-full overflow-hidden border-b border-white/10 bg-black">
-                  <img
-                    src={member.photoUrl || "/images/team-3.webp"}
-                    alt={member.name}
-                    className="h-full w-full object-cover grayscale-[35%] contrast-[1.05] transition duration-500 group-hover:scale-105 group-hover:grayscale-0"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
-                  />
+                <div className="relative flex aspect-[4/4.6] w-full items-center justify-center overflow-hidden border-b border-white/10 bg-black">
+                  {member.photoUrl ? (
+                    <>
+                      <img
+                        src={member.photoUrl}
+                        alt={member.name}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
+                      />
+                    </>
+                  ) : (
+                    <div className="ns-dot-matrix flex h-full w-full flex-col items-center justify-center bg-[#090A0D] p-5 text-center">
+                      <span className="flex h-16 w-16 items-center justify-center border border-ns-accent/45 bg-ns-accent/10 font-editorial text-2xl italic text-white">
+                        {getInitials(member.name)}
+                      </span>
+                    </div>
+                  )}
 
                   {/* Index corner stamp */}
                   <span className="font-mono-tabular absolute top-3 left-3 border border-white/15 bg-black/80 px-2 py-0.5 text-[10px] text-[#D4D6DA]">
@@ -220,6 +263,8 @@ export function TeamExperience({
             );
           })}
         </div>
+        </>
+        )}
 
         {/* Full-Width Dotted-Grid Hiring Banner */}
         {page.hiringCard.enabled && (

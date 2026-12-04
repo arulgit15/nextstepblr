@@ -3,11 +3,19 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { ArrowDownRight, ArrowRight, Radio } from "lucide-react";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  Bot,
+  Code2,
+  Megaphone,
+  Palette,
+  Radio,
+  SearchCheck,
+} from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
-import { KineticCounter } from "@/components/motion/KineticCounter";
 import { useLeadModal } from "@/components/layout/PublicShell";
 
 const AmbientShaderCanvas = dynamic(
@@ -125,19 +133,19 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
             <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
               <span className="flex items-center gap-2 font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-ns-accent-soft">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-ns-accent" />
-                Signal Matrix · Full Stack
+                One Connected Studio
               </span>
               <span className="font-mono-tabular text-[10px] text-[#9CA3AF]">
-                BLR / IN
+                India · Global
               </span>
             </div>
 
             {/* Live Oscilloscope Telemetry SVG */}
-            <div className="mt-4 overflow-hidden border border-white/[0.08] bg-black/75 px-3 py-2.5">
+            <div className="mt-4 overflow-hidden border border-white/[0.08] bg-black/75 px-3 py-2">
               <svg
-                viewBox="0 0 320 38"
+                viewBox="0 0 320 34"
                 aria-hidden="true"
-                className="h-9 w-full overflow-visible"
+                className="h-8 w-full overflow-visible"
               >
                 <defs>
                   <linearGradient id="ns-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -146,15 +154,15 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
                     <stop offset="100%" stopColor="rgba(255,255,255,0.85)" />
                   </linearGradient>
                 </defs>
-                <line x1="0" y1="19" x2="320" y2="19" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                <line x1="0" y1="17" x2="320" y2="17" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
                 <path
-                  d="M0 19 Q 20 6, 40 19 T 80 19 T 120 19 Q 138 4, 156 19 T 196 19 Q 214 34, 234 19 T 274 19 T 320 19"
+                  d="M0 17 Q 20 5, 40 17 T 80 17 T 120 17 Q 138 3, 156 17 T 196 17 Q 214 31, 234 17 T 274 17 T 320 17"
                   fill="none"
                   stroke="rgba(var(--ns-accent-rgb), 0.25)"
                   strokeWidth="1.5"
                 />
                 <path
-                  d="M0 19 Q 20 6, 40 19 T 80 19 T 120 19 Q 138 4, 156 19 T 196 19 Q 214 34, 234 19 T 274 19 T 320 19"
+                  d="M0 17 Q 20 5, 40 17 T 80 17 T 120 17 Q 138 3, 156 17 T 196 17 Q 214 31, 234 17 T 274 17 T 320 17"
                   fill="none"
                   stroke="url(#ns-wave-grad)"
                   strokeWidth="2"
@@ -171,63 +179,72 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
               </svg>
             </div>
 
-            {/* Interactive Precision Bars with Kinetic Count-up */}
-            <div className="mt-4 space-y-3.5">
+            {/* Real Core Capabilities Icons (No fake percentages) */}
+            <div className="mt-4 space-y-2.5">
               {[
-                { idx: "01", label: "Brand & Visual Identity", pct: "94%" },
-                { idx: "02", label: "High-Speed Web Engineering", pct: "99%" },
-                { idx: "03", label: "Technical SEO & AI Search", pct: "92%" },
-                { idx: "04", label: "Paid Acquisition & CRM", pct: "96%" },
-              ].map((track) => (
-                <div key={track.idx} className="group">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="flex items-center gap-2.5 text-[#D4D6DA]">
-                      <span className="font-mono-tabular text-[10px] text-ns-accent-soft">
-                        {track.idx}
-                      </span>
-                      <span className="font-medium text-white">
-                        {track.label}
-                      </span>
+                {
+                  idx: "01",
+                  title: "Brand Identity & UI/UX",
+                  note: "Logos, guidelines & interfaces",
+                  Icon: Palette,
+                  href: "/services/brand-identity",
+                },
+                {
+                  idx: "02",
+                  title: "Websites & Web Platforms",
+                  note: "Fast mobile & e-commerce builds",
+                  Icon: Code2,
+                  href: "/services/website-development",
+                },
+                {
+                  idx: "03",
+                  title: "Google SEO & Local Maps",
+                  note: "On-page, technical & city search",
+                  Icon: SearchCheck,
+                  href: "/services/seo",
+                },
+                {
+                  idx: "04",
+                  title: "Paid Ads, Content & CRM",
+                  note: "Google Ads, Meta Ads & lead tracking",
+                  Icon: Megaphone,
+                  href: "/services/google-ads",
+                },
+              ].map(({ idx, title, note, Icon, href }) => (
+                <Link
+                  key={idx}
+                  href={href}
+                  className="group flex items-center justify-between gap-3 border border-white/[0.08] bg-black/55 px-3.5 py-2.5 transition hover:border-ns-accent/60 hover:bg-black/85"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-ns-accent/35 bg-ns-accent/15 text-ns-accent-soft transition group-hover:bg-ns-accent group-hover:text-ns-accent-ink">
+                      <Icon className="h-4 w-4" />
                     </span>
-                    <span className="font-mono-tabular text-[11px] text-[#9CA3AF]">
-                      <KineticCounter value={track.pct} />
-                    </span>
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-semibold text-white">
+                        {title}
+                      </div>
+                      <div className="truncate text-[11px] text-[#9CA3AF]">
+                        {note}
+                      </div>
+                    </div>
                   </div>
-                  <div className="mt-1.5 h-1 w-full overflow-hidden bg-white/[0.08]">
-                    <div
-                      className="h-full bg-ns-accent transition-all duration-500 group-hover:brightness-125"
-                      style={{ width: track.pct }}
-                    />
-                  </div>
-                </div>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#8B919A] transition group-hover:translate-x-0.5 group-hover:text-ns-accent-soft" />
+                </Link>
               ))}
             </div>
 
-            <div className="mt-6 grid grid-cols-3 divide-x divide-white/10 border border-white/10 bg-black/60 text-center">
-              <div className="p-3">
-                <div className="font-mono-tabular text-base font-semibold text-white">
-                  1 Team
-                </div>
-                <div className="mt-0.5 text-[10px] uppercase tracking-wider text-[#9CA3AF]">
-                  Zero handoffs
-                </div>
-              </div>
-              <div className="p-3">
-                <div className="font-mono-tabular text-base font-semibold text-ns-accent-soft">
-                  100/100
-                </div>
-                <div className="mt-0.5 text-[10px] uppercase tracking-wider text-[#9CA3AF]">
-                  Core Vitals
-                </div>
-              </div>
-              <div className="p-3">
-                <div className="font-mono-tabular text-base font-semibold text-white">
-                  <KineticCounter value="48h" />
-                </div>
-                <div className="mt-0.5 text-[10px] uppercase tracking-wider text-[#9CA3AF]">
-                  Audit sprint
-                </div>
-              </div>
+            <div className="mt-4 flex items-center justify-between border border-white/10 bg-black/65 px-4 py-3 text-xs">
+              <span className="flex items-center gap-2 text-[#D4D6DA]">
+                <Bot className="h-4 w-4 text-ns-accent-soft" />
+                <span>Websites, SEO, Ads & CRM in one studio</span>
+              </span>
+              <Link
+                href="/work"
+                className="font-mono-tabular text-[11px] font-semibold text-ns-accent-soft hover:text-white"
+              >
+                Client work →
+              </Link>
             </div>
           </TiltSpotlightCard>
         </div>

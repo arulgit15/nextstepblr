@@ -2,10 +2,12 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Minus, Plus } from "lucide-react";
+import { Compass, LineChart, Minus, Plus, ShieldCheck, Zap } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { KineticCounter } from "@/components/motion/KineticCounter";
+
+const PILLAR_ICONS = [Compass, Zap, LineChart, ShieldCheck];
 
 export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
   const [activeIdx, setActiveIdx] = useState<number>(0);
@@ -37,9 +39,9 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
             </div>
             <div className="min-w-0 flex-1 font-mono-tabular text-[11px] text-[#9CA3AF]">
               <div className="text-white font-semibold">
-                01 — 0<KineticCounter value={`${data.pillars.length}`} /> Studio Principles
+                01 — 0<KineticCounter value={`${data.pillars.length}`} /> Core Standards
               </div>
-              <div className="mt-0.5 truncate">Engineered dark-room standards</div>
+              <div className="mt-0.5 truncate">Practical principles we follow daily</div>
             </div>
           </div>
         </Reveal>
@@ -79,9 +81,12 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
                   </div>
 
                   <div className="flex items-center gap-5">
-                    <span className="hidden font-editorial text-2xl italic text-white/30 sm:inline">
-                      {pillar.letter}
-                    </span>
+                    {(() => {
+                      const RowIcon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+                      return (
+                        <RowIcon className="hidden h-4 w-4 text-ns-accent-soft sm:inline" />
+                      );
+                    })()}
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center border transition ${
                         open

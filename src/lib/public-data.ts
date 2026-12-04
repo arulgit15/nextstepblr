@@ -7,10 +7,11 @@ import {
   listServices,
 } from "@/lib/cms";
 import { getCurrentAdmin } from "@/lib/auth";
+import { buildBaseStructuredData } from "@/lib/seo";
 
 export async function getPublicShellData(
   searchParams?: { preview?: string },
-  routePath?: string
+  routePath = "/"
 ) {
   const wantsPreview = searchParams?.preview === "1";
   const admin = wantsPreview ? await getCurrentAdmin() : null;
@@ -25,13 +26,20 @@ export async function getPublicShellData(
     routePath ? getSeoForPath(routePath) : Promise.resolve(null),
   ]);
 
+  const rawCustomJsonLd = seo?.structuredData?.trim() || "";
+  const isLegacyPlaceholderSchema = rawCustomJsonLd.includes("https://nextstep.agency");
+  const structuredData =
+    rawCustomJsonLd && !isLegacyPlaceholderSchema
+      ? rawCustomJsonLd
+      : buildBaseStructuredData(routePath, site.data);
+
   return {
     config: site.data,
     categories,
     services,
     industries,
     locations,
-    structuredData: seo?.structuredData || "",
+    structuredData,
     isPreview,
   };
 }

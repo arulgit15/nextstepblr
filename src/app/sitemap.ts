@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { listIndustries, listLocations, listServices } from "@/lib/cms";
+import { getSiteBaseUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const baseUrl = getSiteBaseUrl();
   const now = new Date();
   const [services, industries, locations] = await Promise.all([
     listServices(false),

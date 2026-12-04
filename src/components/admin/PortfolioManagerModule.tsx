@@ -22,7 +22,7 @@ function emptyProject(categoryId: string): Omit<PortfolioProject, "id"> & { id?:
     summary: "",
     deliverables: ["Design", "Development"],
     metricsHighlight: "",
-    images: ["/images/work-saas.webp"],
+    images: [],
     videoUrl: null,
     testimonialQuote: "",
     testimonialAuthor: "",
@@ -439,11 +439,17 @@ export function PortfolioManagerModule({
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-xs"
               >
                 <div className="flex items-center gap-3">
-                  <img
-                    src={p.images[0] || "/images/work-saas.webp"}
-                    alt=""
-                    className="h-10 w-14 rounded-lg border border-zinc-800 object-cover"
-                  />
+                  {p.images[0] ? (
+                    <img
+                      src={p.images[0]}
+                      alt=""
+                      className="h-10 w-14 rounded-lg border border-zinc-800 object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-10 w-14 items-center justify-center rounded-lg border border-zinc-800 bg-black text-[10px] font-mono text-zinc-500">
+                      WEB
+                    </div>
+                  )}
                   <div>
                     <div className="flex items-center gap-2 font-semibold text-white">
                       <span>{p.title}</span>

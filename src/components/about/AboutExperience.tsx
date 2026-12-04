@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CheckCircle2, Layers, XCircle } from "lucide-react";
+import { CheckCircle2, XCircle } from "lucide-react";
 import type { AboutPageData } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { ClipReveal, NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { KineticCounter } from "@/components/motion/KineticCounter";
+import { OrbitalIconCluster } from "@/components/motion/OrbitalIconCluster";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 export function AboutExperience({ data }: { data: AboutPageData }) {
@@ -297,48 +298,10 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-6">
-            <div className="ns-panel p-6 sm:p-8">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="flex items-center gap-2 font-mono-tabular text-xs text-[#9CA3AF]">
-                  <Layers className="h-4 w-4 text-ns-accent-soft" />
-                  <span>Unified Growth Desk</span>
-                </span>
-                <span className="font-mono-tabular text-[10px] text-ns-accent-soft">
-                  SYNC ACTIVE
-                </span>
-              </div>
-              <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {data.commitments.channels.map((ch, idx) => {
-                  const active =
-                    activeCommitment %
-                      Math.max(1, data.commitments.channels.length) ===
-                    idx;
-                  return (
-                    <div
-                      key={ch}
-                      className={`flex items-center justify-between border px-4 py-3.5 transition ${
-                        active
-                          ? "ns-panel-accent"
-                          : "border-white/10 bg-black/70"
-                      }`}
-                    >
-                      <span className="text-xs font-medium text-white">
-                        {ch}
-                      </span>
-                      <span
-                        className={`px-2 py-0.5 font-mono-tabular text-[10px] font-semibold ${
-                          active
-                            ? "bg-ns-accent text-ns-accent-ink"
-                            : "bg-white/[0.06] text-[#9CA3AF]"
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <OrbitalIconCluster
+              centerTop="NEXTSTEP MODEL"
+              centerTitle="Design · Tech · Search · Ads"
+            />
           </Reveal>
         </div>
       </section>

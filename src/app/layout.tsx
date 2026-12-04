@@ -5,14 +5,14 @@ import { getSiteConfig } from "@/lib/cms";
 import { getContrastInk, hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
 import { resolveEditorialFontVar, resolvePrimaryFontVar } from "@/lib/font-catalog";
 import { getActiveFontClasses } from "@/lib/fonts";
+import { getSiteBaseUrl } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { data: config } = await getSiteConfig();
+  const baseUrl = getSiteBaseUrl();
   const ogImg = config.seoDefaults.defaultOgImage || "/images/og-nextstep.png";
   return {
-    metadataBase: new URL(
-      process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-    ),
+    metadataBase: new URL(baseUrl),
     title: {
       default: `${config.brand.agencyName} — ${config.brand.tagline}`,
       template: `%s${config.seoDefaults.siteTitleSuffix}`,

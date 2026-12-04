@@ -360,7 +360,7 @@ export function TeamAndPricingModule({
                     role: "",
                     bio: "",
                     hoverSticker: "",
-                    photoUrl: "/images/team-1.webp",
+                    photoUrl: "",
                     isFounder: false,
                     linkedinUrl: "",
                     status: "published",
@@ -380,11 +380,17 @@ export function TeamAndPricingModule({
                   className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-xs"
                 >
                   <div className="flex items-center gap-3">
-                    <img
-                      src={m.photoUrl || "/images/team-1.webp"}
-                      alt=""
-                      className="h-10 w-10 rounded-full border border-zinc-800 object-cover"
-                    />
+                    {m.photoUrl ? (
+                      <img
+                        src={m.photoUrl}
+                        alt=""
+                        className="h-10 w-10 rounded-full border border-zinc-800 object-cover"
+                      />
+                    ) : (
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-700 bg-black text-[11px] font-semibold text-ns-accent">
+                        {m.name.slice(0, 2).toUpperCase()}
+                      </span>
+                    )}
                     <div>
                       <div className="flex items-center gap-2 font-semibold text-white">
                         <span>{m.name}</span>

@@ -109,25 +109,25 @@ export function WorkShowcase({
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
-                Selected Work · {String(projects.length).padStart(2, "0")} Case Studies
+                Recent Client Work
               </span>
               <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-7xl">
-                Work that helps brands{" "}
+                Live websites and platforms{" "}
                 <span className="font-editorial font-normal italic text-ns-accent">
-                  get found, chosen and remembered
+                  built for real businesses
                 </span>
               </h1>
             </div>
             <div className="lg:col-span-4">
               <p className="text-sm leading-relaxed text-[#B5BAC2] sm:text-base">
-                Websites, brand identities, UI/UX cockpits, and performance
-                engines engineered to bring our clients measurable pipeline.
+                Explore live client launches across e-commerce, real estate, and
+                civic technology engineered by NextStep.
               </p>
               <a
                 href="#case-studies"
                 className="mt-6 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-black"
               >
-                <span>See case studies</span>
+                <span>Browse client launches</span>
                 <ArrowDown className="h-3.5 w-3.5" />
               </a>
             </div>
@@ -161,7 +161,7 @@ export function WorkShowcase({
         <div className="mx-auto max-w-[1360px]">
           <Reveal className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-end">
             <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-              See the work. Hear it from the client.
+              Live launches built by our studio.
             </h2>
 
             {/* Segmented Filter Underline Bar */}
@@ -216,27 +216,44 @@ export function WorkShowcase({
                     </div>
 
                     <div className="overflow-hidden border border-white/10 bg-[#0A0C0E]">
+                      {/* Clean Browser Chrome Bar for Live Client Websites */}
+                      <div className="flex items-center justify-between border-b border-white/10 bg-[#090A0D] px-3 py-2">
+                        <div className="flex items-center gap-1.5" aria-hidden="true">
+                          <span className="h-2 w-2 rounded-full bg-white/20" />
+                          <span className="h-2 w-2 rounded-full bg-white/20" />
+                          <span className="h-2 w-2 rounded-full bg-ns-accent" />
+                        </div>
+                        <span className="truncate font-mono-tabular text-[10px] text-[#B5BAC2]">
+                          {activeProject.liveUrl
+                            ? activeProject.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
+                            : activeProject.slug}
+                        </span>
+                        <span className="font-mono-tabular text-[9px] uppercase tracking-wider text-ns-accent-soft">
+                          LIVE
+                        </span>
+                      </div>
+
                       {activeProject.videoUrl ? (
                         <video
                           src={activeProject.videoUrl}
-                          poster={activeProject.images[0] || "/images/work-fintech.webp"}
+                          poster={activeProject.images[0] || "/images/client-velaash.webp"}
                           autoPlay
                           muted
                           loop
                           playsInline
                           controls
                           preload="metadata"
-                          className="aspect-[16/10] w-full object-cover"
+                          className="aspect-[16/10] w-full object-cover object-top"
                         />
                       ) : (
                         <img
                           src={
                             activeProject.images[slideIndex] ||
                             activeProject.images[0] ||
-                            "/images/work-saas.webp"
+                            "/images/client-velaash.webp"
                           }
-                          alt={activeProject.title}
-                          className="aspect-[16/10] w-full object-cover transition duration-700 hover:scale-[1.02]"
+                          alt={`${activeProject.title} website preview`}
+                          className="aspect-[16/10] w-full object-cover object-top transition duration-700 hover:scale-[1.02]"
                         />
                       )}
                     </div>
@@ -341,7 +358,7 @@ export function WorkShowcase({
                           <a
                             href={activeProject.liveUrl}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="inline-flex h-10 items-center gap-1.5 border border-white/15 px-3.5 text-xs font-medium text-white hover:border-ns-accent"
                           >
                             <span>Live site</span>

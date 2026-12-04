@@ -1,32 +1,38 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  LayoutTemplate,
+  MessageSquareDot,
+  SearchCheck,
+  Target,
+} from "lucide-react";
 import type { HomepageData } from "@/types/cms";
-import { ClipReveal, NS_EASE } from "@/components/motion/MotionPrimitives";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
-import { KineticCounter } from "@/components/motion/KineticCounter";
+import { OrbitalIconCluster } from "@/components/motion/OrbitalIconCluster";
+
+const STAGE_ICONS = [
+  LayoutTemplate,
+  SearchCheck,
+  Target,
+  MessageSquareDot,
+];
 
 export function LaunchTimeline({
   data,
 }: {
   data: HomepageData["launchTimeline"];
 }) {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start 75%", "end 70%"],
-  });
-  const spineScaleY = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
-  const tracerTop = useTransform(scrollYProgress, [0, 1], ["4%", "94%"]);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const stages = data.milestones.slice(0, 6);
+  const activeStage = stages[activeIdx] || stages[0];
+  const ActiveIcon = STAGE_ICONS[activeIdx % STAGE_ICONS.length];
 
   return (
-    <section
-      ref={sectionRef}
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] py-20 sm:py-28"
-    >
+    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406] py-20 sm:py-28">
       {/* Brushed Anodized Precision Backdrop Texture */}
       <img
         src="/images/process-bg.webp"
@@ -38,91 +44,118 @@ export function LaunchTimeline({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(4,4,6,0.4),rgba(4,4,6,0.92)_75%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(4,4,6,0.45),rgba(4,4,6,0.94)_76%)]"
       />
-      <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:gap-16">
-        {/* Left Sticky Editorial Index */}
-        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
-          <span className="inline-flex items-center gap-2 border border-white/12 bg-white/[0.03] px-3.5 py-1 font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-ns-accent-soft">
-            {data.badge}
-          </span>
-          <h2 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-            {data.headline}
-          </h2>
-          <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-[#A3A7AD] sm:text-base">
-            {data.description}
-          </p>
 
-          {/* Animated Vertical Laser Spine Gauge */}
-          <div className="mt-8 hidden items-center gap-4 lg:flex">
-            <div className="relative h-36 w-[2px] bg-white/10">
-              <motion.div
-                style={
-                  prefersReduced
-                    ? { scaleY: 1, transformOrigin: "top center" }
-                    : { scaleY: spineScaleY, transformOrigin: "top center" }
-                }
-                className="absolute inset-0 bg-ns-accent"
-              />
-              {!prefersReduced && (
-                <motion.span
-                  style={{ top: tracerTop }}
-                  className="pointer-events-none absolute -left-[4px] h-2.5 w-2.5 rounded-full bg-ns-accent shadow-[0_0_12px_rgb(var(--ns-accent-rgb))]"
-                />
-              )}
-            </div>
-            <div className="space-y-1 font-mono-tabular text-[11px] text-[#9CA3AF]">
-              <div className="text-white font-semibold">
-                <KineticCounter value={`${data.milestones.length}`} /> Execution Phases
-              </div>
-              <div>Weekly compound shipping cycle</div>
-            </div>
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-8">
+        <Reveal className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+          <div className="max-w-[700px]">
+            <span className="inline-flex items-center gap-2 border border-white/12 bg-white/[0.03] px-3.5 py-1 font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-ns-accent-soft">
+              {data.badge}
+            </span>
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+              {data.headline}
+            </h2>
+            <p className="mt-3.5 max-w-[58ch] text-sm leading-relaxed text-[#B5BAC2] sm:text-base">
+              {data.description}
+            </p>
           </div>
-        </div>
 
-        {/* Right Alternating Cadence Milestones */}
-        <div className="space-y-4 lg:col-span-7">
-          {data.milestones.map((m, idx) => {
-            const indented = idx % 2 === 1;
-            return (
-              <ClipReveal key={m.id} delay={Math.min(idx * 0.05, 0.2)}>
+          <Link
+            href="/contact"
+            className="inline-flex h-11 w-fit shrink-0 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-black"
+          >
+            <span>Plan your system</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </Reveal>
+
+        {/* Redesigned Interactive 2-Column Connected System Stage (Desktop + Mobile) */}
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+          {/* Left: Interactive 4-Step Connected Cards with Semantic Icons */}
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7">
+            {stages.map((stage, idx) => {
+              const Icon = STAGE_ICONS[idx % STAGE_ICONS.length];
+              const isSelected = activeIdx === idx;
+              return (
                 <TiltSpotlightCard
-                  accentGlow={m.highlight}
-                  className={`relative border p-6 transition-colors ${
-                    m.highlight
+                  key={stage.id}
+                  accentGlow={isSelected || stage.highlight}
+                  className={`flex flex-col justify-between border p-6 transition-colors ${
+                    isSelected
                       ? "ns-panel-accent"
-                      : "border-white/10 bg-[#0A0B0E]/95 hover:border-white/25"
-                  } ${indented ? "md:ml-10" : "md:mr-10"}`}
+                      : "border-white/10 bg-[#0A0B0E]/90 hover:border-white/25"
+                  }`}
                 >
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-3.5">
-                      <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center font-mono-tabular text-xs font-semibold ${
-                          m.highlight
-                            ? "bg-ns-accent text-ns-accent-ink"
-                            : "border border-white/12 bg-black text-ns-accent-soft"
-                        }`}
-                      >
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <h3 className="text-lg font-semibold text-white sm:text-xl">
-                        {m.title}
+                  <button
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    className="flex h-full w-full flex-col justify-between text-left"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`flex h-10 w-10 items-center justify-center border transition ${
+                            isSelected
+                              ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
+                              : "border-white/12 bg-black text-ns-accent-soft"
+                          }`}
+                        >
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="font-mono-tabular text-[11px] font-semibold text-[#9CA3AF]">
+                          Step 0{idx + 1}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 text-lg font-semibold leading-snug text-white">
+                        {stage.title}
                       </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-[#B5BAC2]">
+                        {stage.caption}
+                      </p>
                     </div>
 
-                    {m.highlight && (
-                      <span className="inline-flex w-fit items-center gap-1.5 bg-ns-accent/15 px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.14em] text-ns-accent-soft">
-                        Key milestone
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#B5BAC2] sm:pl-12 sm:text-sm">
-                    {m.caption}
-                  </p>
+                    <div className="mt-5 flex items-center gap-2 font-mono-tabular text-[11px] text-ns-accent-soft">
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          isSelected ? "bg-ns-accent" : "bg-white/25"
+                        }`}
+                      />
+                      <span>{stage.highlight ? "Outcome milestone" : "Connected step"}</span>
+                    </div>
+                  </button>
                 </TiltSpotlightCard>
-              </ClipReveal>
-            );
-          })}
+              );
+            })}
+          </div>
+
+          {/* Right: Live Active Stage Spotlight + Team-Inspired Glowing Icon Cluster */}
+          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+            {activeStage && (
+              <TiltSpotlightCard accentGlow className="ns-panel-accent p-6">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
+                  <span className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] text-ns-accent-soft">
+                    Active Stage · 0{activeIdx + 1}
+                  </span>
+                  <ActiveIcon className="h-4 w-4 text-ns-accent-soft" />
+                </div>
+                <h3 className="mt-4 text-xl font-semibold text-white sm:text-2xl">
+                  {activeStage.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#D4D6DA]">
+                  {activeStage.caption}
+                </p>
+              </TiltSpotlightCard>
+            )}
+
+            <OrbitalIconCluster
+              compact
+              centerTop="UNIFIED STACK"
+              centerTitle="All Channels Under One Desk"
+            />
+          </div>
         </div>
       </div>
     </section>
