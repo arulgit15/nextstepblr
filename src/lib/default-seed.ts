@@ -5,7 +5,6 @@ import type {
   HomepageData,
   IndustryItem,
   LegalPageData,
-  LocationItem,
   MediaAsset,
   PortfolioCategory,
   PortfolioProject,
@@ -23,15 +22,15 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
     agencyName: "NextStep",
     tagline: "Design, websites, SEO & ads — built by one team.",
     logoUrl: "/logo/nextstep-header.png",
-    accentColor: "#FE0000",
-    backgroundColor: "#000000",
+    accentColor: "#E00000",
+    backgroundColor: "#FFFFFF",
     fontPrimary: "Albert Sans",
     fontEditorial: "Instrument Serif",
   },
   contact: {
     email: "nextstepblr@gmail.com",
     phone: "+91 79 7572 5630",
-    address: "42, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038",
+    address: "Bengaluru, Karnataka 560018",
     workingHours: "Mon – Sat · 9:30 AM – 7:00 PM IST",
     replySlaText: "We reply within one business day.",
   },
@@ -42,7 +41,6 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
       { label: "Services", href: "/services" },
       { label: "Work", href: "/work" },
       { label: "Blog", href: "/blog" },
-      { label: "Team", href: "/team" },
       { label: "Contact", href: "/contact" },
     ],
     loginLabel: "Login",
@@ -96,15 +94,48 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
 
 export const DEFAULT_HOMEPAGE: HomepageData = {
   hero: {
-    badge: "Bengaluru Studio · Serving India & Global Clients",
-    headline: "Websites, branding, and marketing —",
-    headlineAccent: "built by one team.",
+    badge: "STEP INTO THE SPOTLIGHT.",
+    headline: "We're the marketing partner",
+    headlineAccent: "that gets you there.",
     subheadline:
-      "We design clear brand identities, engineer fast websites, improve Google visibility, manage ad campaigns, and build CRM workflows — so you work with one reliable team instead of chasing separate freelancers.",
-    ctaLabel: "See our services",
-    ctaHref: "#services-mosaic",
+      "Zero corporate fluff. Unhinged creativity. Real conversion data. We sit on your side of the table and make your brand impossible to ignore.",
+    ctaLabel: "See the Results",
+    ctaHref: "/work",
     backgroundVideoUrl: "/videos/hero-signal-loop.mp4",
     backgroundImageUrl: "/images/hero-poster.webp",
+  },
+  trustedBrandsLabel: "Trusted by ambitious brands",
+  trustedBrands: [
+    { id: "tb-meta", name: "Meta", logoUrl: "" },
+    { id: "tb-google", name: "Google Ads", logoUrl: "" },
+    { id: "tb-shopify", name: "Shopify", logoUrl: "" },
+    { id: "tb-hubspot", name: "HubSpot", logoUrl: "" },
+    { id: "tb-notion", name: "Notion", logoUrl: "" },
+    { id: "tb-figma", name: "Figma", logoUrl: "" },
+  ],
+  tickerItems: [
+    "NEXT STEP",
+    "NO FLUFF",
+    "NO FAKE METRICS",
+    "NO LONG CONTRACTS",
+    "JUST GROWTH",
+  ],
+  stuckSection: {
+    eyebrow: "THE REALITY CHECK",
+    headline: "Your brand isn't failing.",
+    headlineAccent: "It's stuck.",
+    problemBody:
+      'Fifty-page strategy decks. Monthly "touchpoints." Reports that say impressions are up while revenue stays flat.',
+    solutionBody:
+      "You don't need more talk. You need a clear next step, and then the one after that. We build, launch, and measure fast. If it doesn't convert, we cut it. If it does, we scale it.",
+    leftCardTitle: "Old Agency Noise",
+    leftCardItems: [
+      "Fifty-page strategy decks",
+      'Monthly "touchpoints"',
+      "Impressions up, revenue flat",
+    ],
+    rightCardTitle: "NextStep Execution Loop",
+    rightLoopSteps: ["Build Fast", "Launch Live", "Measure Conversion", "Cut or Scale"],
   },
   servicesMosaic: {
     title: "Services Built to Connect",
@@ -129,63 +160,42 @@ export const DEFAULT_HOMEPAGE: HomepageData = {
     ],
   },
   launchTimeline: {
-    badge: "Complete Digital Workflow",
-    headline: "How One Team Turns Visits Into Real Enquiries",
+    badge: "WHAT WE DO",
+    headline: "Four steps to a brand nobody can ignore.",
     description:
-      "Launching a website is just step one. We connect fast website engineering, Google SEO, targeted ads, and WhatsApp/CRM follow-ups so your online presence works reliably every day.",
+      "Every channel — paid acquisition, short-form creative, positioning, and conversion engineering — built under one roof to drive compounding revenue.",
+    ctaLabel: "Find Your Next Step Packages",
+    ctaHref: "/services",
     milestones: [
       {
         id: "m1",
-        title: "Clear Brand & Fast Mobile Website",
+        title: "Performance Marketing",
         caption:
-          "Pages built cleanly for mobile and desktop users so customers immediately understand your offer, pricing, and trust signals.",
+          "Meta, Google, Instagram, Facebook, YouTube. Ads built to turn scrolls into sales, with every rupee working as hard as you do.",
         position: "bottom",
       },
       {
         id: "m2",
-        title: "Google Search & Local SEO Setup",
+        title: "Content That Stops the Scroll",
         caption:
-          "Structured headings, fast loading, clean metadata, and location/service pages so buyers searching for your services find you organically.",
+          "Short-form video, UGC, and bold creative. Content people actually watch, share, and remember.",
         position: "top",
       },
       {
         id: "m3",
-        title: "Targeted Google & Meta Campaigns",
+        title: "Brand & Positioning",
         caption:
-          "Paid search and social ads directed to focused landing pages matched directly to what the buyer clicked for.",
+          "Identity, messaging, and a voice with personality. We make you sound like you, only sharper and louder.",
         position: "bottom",
       },
       {
         id: "m4",
-        title: "WhatsApp, Call & CRM Lead Tracking",
+        title: "Funnels & Conversion",
         caption:
-          "Every form enquiry, call click, and campaign lead lands cleanly in your dashboard with zero manual spreadsheet mess.",
+          "Landing pages, email flows, and CRO. We fix the leaks so the traffic you pay for turns into customers.",
         position: "top",
         highlight: true,
       },
-    ],
-  },
-  architectureFlow: {
-    centerTopLabel: "Connected Channels",
-    centerBottomLabel: "One Studio Desk",
-    leftNodes: [
-      "Web & E-Commerce",
-      "SEO & Google Maps",
-      "Google & Meta Ads",
-      "Brand & UI/UX",
-      "Content & Video",
-      "CRM & Automation",
-    ],
-    customerSeeTitle: "What your customer sees",
-    customerSeeQuery: "Clear offer, fast website, easy call or WhatsApp contact",
-    customerSeeBrand: "Your Business Storefront",
-    customerSeeRating: "Mobile Ready",
-    youGetTitle: "What your business gets",
-    youGetHeading: "One connected system",
-    youGetItems: [
-      "Every website enquiry saved cleanly",
-      "Google SEO & ads running in sync",
-      "Full ownership of code and domains",
     ],
   },
   pricingSection: {
@@ -196,99 +206,36 @@ export const DEFAULT_HOMEPAGE: HomepageData = {
       "Need a custom scope for multiple websites, software, or regional campaigns? Share your brief and we'll send a clear quote.",
   },
   coreSection: {
-    eyebrow: "How we work",
-    headline: "Four straightforward standards we follow",
+    eyebrow: "HOW WE WORK",
+    headline: "No theatrics. Clear plan, fast launch, measurable scale.",
     pillars: [
       {
         letter: "01",
         number: "01",
-        title: "Understand Before Designing",
+        title: "Real Talk",
         description:
-          "Before picking fonts or running ads, we understand your customers, margins, city/global buyers, and what actually drives enquiries.",
+          "A straight conversation about your goals, your numbers, and what's actually holding you back. No pitch theatrics.",
       },
       {
         letter: "02",
         number: "02",
-        title: "Speed & Clean Code First",
+        title: "The Plan",
         description:
-          "Every website is built cleanly for fast mobile loading — even on slower 4G connections — so visitors never bounce waiting for heavy animations.",
+          "A clear roadmap with clear targets. You'll know what we're doing, why, and what it should return.",
       },
       {
         letter: "03",
         number: "03",
-        title: "Honest Updates, Plain English",
+        title: "Launch",
         description:
-          "We share clear progress and straightforward numbers without hiding weak results behind complicated agency jargon.",
+          "We move fast. Creative, campaigns, and pages go live in days, not quarters.",
       },
       {
         letter: "04",
         number: "04",
-        title: "100% Ownership Stays With You",
+        title: "Scale",
         description:
-          "Your domain, hosting, ad accounts, design files, and website source code stay directly in your control.",
-      },
-    ],
-  },
-  aiSimulator: {
-    badge: "Built for Google & AI Search",
-    headline: "See how we plan different business goals",
-    subheadline: "Select a common business requirement below to preview how NextStep structures websites, SEO, and lead capture.",
-    ctaLabel: "Discuss your project",
-    ctaHref: "/contact",
-    questionsLabel: "Have questions?",
-    questionsHref: "/contact#faq",
-    entries: [
-      {
-        id: "ai-1",
-        tabLabel: "E-Commerce Stores",
-        categoryTag: "Web & Storefronts · Retail",
-        question: "How do we make an online store easier to browse and buy from?",
-        answer:
-          "We organize product categories clearly, keep mobile product pages fast, simplify UPI/card checkout navigation, and structure product metadata so Google indexes every collection cleanly.",
-        highlights: [
-          "Fast mobile category & product filters",
-          "Clean SEO titles & product structured schema",
-          "Clear WhatsApp / support integration",
-        ],
-      },
-      {
-        id: "ai-2",
-        tabLabel: "Real Estate & Projects",
-        categoryTag: "Property Portals · Local SEO",
-        question: "How can buyers trust our property layouts and book visits online?",
-        answer:
-          "Instead of slow PDF downloads, we build fast project pages showing location highlights, DTCP/approval badges clearly, plot/villa specs, and direct phone or WhatsApp enquiry buttons.",
-        highlights: [
-          "Approval badges & location highlights up front",
-          "Fast-loading property project pages",
-          "Direct call, WhatsApp & CRM lead routing",
-        ],
-      },
-      {
-        id: "ai-3",
-        tabLabel: "B2B & Service Firms",
-        categoryTag: "Web + Google Search",
-        question: "What makes a service company website bring better enquiries?",
-        answer:
-          "Dedicated pages for each core service and city/market, clear proof of past work, fast load times, and a straightforward enquiry form that connects straight to your team.",
-        highlights: [
-          "Dedicated service & regional landing pages",
-          "Structured schema for Google & AI search",
-          "Fast enquiry flow without friction",
-        ],
-      },
-      {
-        id: "ai-4",
-        tabLabel: "Custom Portals & Platforms",
-        categoryTag: "Full-Stack Engineering",
-        question: "Can NextStep build bilingual or multi-user web platforms?",
-        answer:
-          "Yes. Our engineering team builds custom dashboards, bilingual English/regional language portals, citizen platforms, and internal CRM tools tailored cleanly to your exact workflow.",
-        highlights: [
-          "Bilingual / multi-language frontend support",
-          "Clean role-based admin panels & databases",
-          "Reliable cloud hosting & performance tuning",
-        ],
+          "We test, learn, and double down on what wins. You get a live dashboard and weekly updates in plain English.",
       },
     ],
   },
@@ -464,7 +411,7 @@ export const DEFAULT_ABOUT_PAGE: AboutPageData = {
     quote:
       "We started NextStep so business owners don't have to manage five disconnected agencies just to get a strong brand, fast website, and reliable leads.",
     highlightPhrase: "Everything works better together.",
-    attribution: "NextStep Studio · Indiranagar, Bengaluru",
+    attribution: "NextStep Studio · Bengaluru, Karnataka 560018",
   },
   bottomCta: {
     headline: "Let's discuss what your business needs next",
@@ -591,7 +538,7 @@ export const DEFAULT_CONTACT_PAGE: ContactPageData = {
         number: "01",
         question: "Which cities and countries do you work with?",
         answer:
-          "Our studio is based in Indiranagar, Bengaluru. We work directly with businesses across Tamil Nadu, Karnataka, Maharashtra, Delhi NCR, and pan-India — as well as international clients in Dubai, Singapore, UK, US, and remote markets worldwide.",
+          "Our studio is based in Bengaluru, Karnataka 560018. We work directly with businesses across Tamil Nadu, Karnataka, Maharashtra, Delhi NCR, and pan-India — as well as international clients in Dubai, Singapore, UK, US, and remote markets worldwide.",
       },
       {
         number: "02",
@@ -1496,107 +1443,6 @@ export const DEFAULT_INDUSTRIES: IndustryItem[] = [
     seoDescription: "Local discovery, video reels, and direct booking systems for hospitality.",
     status: "published",
     sortOrder: 6,
-  },
-];
-
-export const DEFAULT_LOCATIONS: LocationItem[] = [
-  {
-    id: "loc-bengaluru",
-    slug: "bengaluru",
-    city: "Bengaluru",
-    regionGroup: "India",
-    headline: "Digital Growth Studio in Bengaluru",
-    description:
-      "Headquartered in Indiranagar, NextStep partners with Bengaluru startups, D2C brands, clinics, and real estate leaders to unify brand, engineering, and acquisition.",
-    highlights: ["Indiranagar Studio HQ", "On-site production crew", "Full-stack tech & growth pods"],
-    seoTitle: "Digital Marketing & Web Agency in Bengaluru | NextStep",
-    seoDescription: "NextStep Bengaluru — brand design, Next.js websites, SEO, and paid ads.",
-    status: "published",
-    sortOrder: 1,
-  },
-  {
-    id: "loc-mumbai",
-    slug: "mumbai",
-    city: "Mumbai",
-    regionGroup: "India",
-    headline: "Brand & Performance Partner for Mumbai",
-    description:
-      "Serving D2C founders, financial brands, and consumer enterprises across Mumbai with rapid creative production and revenue-linked campaigns.",
-    highlights: ["Creator & studio network", "Enterprise CRO & web", "Performance scaling"],
-    seoTitle: "Digital Agency in Mumbai | NextStep",
-    seoDescription: "Creative, web engineering, SEO, and performance marketing in Mumbai.",
-    status: "published",
-    sortOrder: 2,
-  },
-  {
-    id: "loc-delhi-ncr",
-    slug: "delhi-ncr",
-    city: "Delhi NCR",
-    regionGroup: "India",
-    headline: "Full-Stack Growth Partner in Delhi NCR",
-    description:
-      "Helping Gurugram SaaS teams, Noida enterprises, and Delhi retail brands turn scattered channels into one unified pipeline.",
-    highlights: ["B2B & SaaS demand gen", "Enterprise SEO", "Multi-channel attribution"],
-    seoTitle: "Digital Agency in Delhi NCR | NextStep",
-    seoDescription: "SEO, paid ads, and custom web platforms for Delhi NCR & Gurugram brands.",
-    status: "published",
-    sortOrder: 3,
-  },
-  {
-    id: "loc-hyderabad",
-    slug: "hyderabad",
-    city: "Hyderabad",
-    regionGroup: "India",
-    headline: "Digital Engineering & Marketing for Hyderabad",
-    description:
-      "Supporting Hyderabad healthcare networks, real estate developers, and tech companies with high-speed digital ecosystems.",
-    highlights: ["Healthcare & real estate growth", "Technical SEO", "WhatsApp CRM flows"],
-    seoTitle: "Digital Agency in Hyderabad | NextStep",
-    seoDescription: "Web development, SEO, and performance marketing in Hyderabad.",
-    status: "published",
-    sortOrder: 4,
-  },
-  {
-    id: "loc-dubai",
-    slug: "dubai",
-    city: "Dubai",
-    regionGroup: "UAE",
-    headline: "Cross-Border Digital Studio for Dubai & UAE",
-    description:
-      "Delivering luxury web experiences, bilingual campaign architecture, and lead generation for Dubai real estate, hospitality, and SaaS teams.",
-    highlights: ["Luxury web & UI/UX craft", "Real estate & hospitality funnels", "Dedicated remote pods"],
-    seoTitle: "Digital Agency in Dubai | NextStep",
-    seoDescription: "High-craft web engineering, branding, and performance marketing for Dubai.",
-    status: "published",
-    sortOrder: 5,
-  },
-  {
-    id: "loc-singapore",
-    slug: "singapore",
-    city: "Singapore",
-    regionGroup: "International",
-    headline: "APAC Digital Growth Partner — Singapore",
-    description:
-      "Partnering with Singapore B2B tech and fintech teams on technical SEO, design systems, and global demand generation.",
-    highlights: ["B2B SaaS & FinTech", "APAC search authority", "Design systems"],
-    seoTitle: "Digital Agency in Singapore | NextStep",
-    seoDescription: "Design systems, web engineering, and B2B growth for Singapore.",
-    status: "published",
-    sortOrder: 6,
-  },
-  {
-    id: "loc-london",
-    slug: "london",
-    city: "London",
-    regionGroup: "International",
-    headline: "Design & Engineering Pods for London",
-    description:
-      "Fast-turnaround Next.js engineering, brand refreshes, and search growth supporting UK startups and service leaders.",
-    highlights: ["UK timezone overlap", "Next.js & CMS engineering", "Conversion optimisation"],
-    seoTitle: "Digital Agency for London | NextStep",
-    seoDescription: "Brand, web engineering, and SEO growth systems for London brands.",
-    status: "published",
-    sortOrder: 7,
   },
 ];
 

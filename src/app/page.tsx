@@ -5,26 +5,24 @@ import { getHomePage, listPricingPlans } from "@/lib/cms";
 import { getPublicShellData } from "@/lib/public-data";
 import { buildPageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/PublicShell";
-import { NeuralConduitCanvas } from "@/components/cosmic/NeuralConduitCanvas";
 import { HeroSection } from "@/components/home/HeroSection";
+import { TrustedBrandsStrip } from "@/components/home/TrustedBrandsStrip";
+import { SpotlightTickerStrip } from "@/components/home/SpotlightTickerStrip";
 
-const ServicesMosaic = dynamicImport(() =>
-  import("@/components/home/ServicesMosaic").then((m) => m.ServicesMosaic)
+const BrandStuckSection = dynamicImport(() =>
+  import("@/components/home/BrandStuckSection").then((m) => m.BrandStuckSection)
 );
 const LaunchTimeline = dynamicImport(() =>
   import("@/components/home/LaunchTimeline").then((m) => m.LaunchTimeline)
 );
-const ArchitectureFlow = dynamicImport(() =>
-  import("@/components/home/ArchitectureFlow").then((m) => m.ArchitectureFlow)
-);
-const PricingSection = dynamicImport(() =>
-  import("@/components/home/PricingSection").then((m) => m.PricingSection)
-);
 const CoreSection = dynamicImport(() =>
   import("@/components/home/CoreSection").then((m) => m.CoreSection)
 );
-const AiSearchSection = dynamicImport(() =>
-  import("@/components/home/AiSearchSection").then((m) => m.AiSearchSection)
+const ServicesMosaic = dynamicImport(() =>
+  import("@/components/home/ServicesMosaic").then((m) => m.ServicesMosaic)
+);
+const PricingSection = dynamicImport(() =>
+  import("@/components/home/PricingSection").then((m) => m.PricingSection)
 );
 const CosmicCtaSection = dynamicImport(() =>
   import("@/components/home/CosmicCtaSection").then((m) => m.CosmicCtaSection)
@@ -53,27 +51,23 @@ export default async function HomePage({
 
   return (
     <PublicShell {...shell}>
-      <div className="relative overflow-x-clip bg-[var(--ns-bg)]">
-        <NeuralConduitCanvas />
-        <div className="relative z-10">
-          <HeroSection data={home.hero} />
-          <ServicesMosaic data={home.servicesMosaic} />
-          <LaunchTimeline data={home.launchTimeline} />
-          <ArchitectureFlow data={home.architectureFlow} />
-          <PricingSection copy={home.pricingSection} plans={plans} />
-          <CoreSection data={home.coreSection} />
-          <AiSearchSection
-            data={home.aiSimulator}
-            agencyName={shell.config.brand.agencyName}
-          />
-          <CosmicCtaSection
-            headline={home.bottomCta.headline}
-            subheadline={home.bottomCta.subheadline}
-            ctaLabel={home.bottomCta.ctaLabel}
-            ctaHref={home.bottomCta.ctaHref}
-          />
-        </div>
-      </div>
+      <HeroSection data={home.hero} />
+      <TrustedBrandsStrip
+        label={home.trustedBrandsLabel}
+        brands={home.trustedBrands}
+      />
+      <SpotlightTickerStrip items={home.tickerItems} />
+      <BrandStuckSection data={home.stuckSection} />
+      <LaunchTimeline data={home.launchTimeline} />
+      <CoreSection data={home.coreSection} />
+      <ServicesMosaic data={home.servicesMosaic} />
+      <PricingSection copy={home.pricingSection} plans={plans} />
+      <CosmicCtaSection
+        headline={home.bottomCta.headline}
+        subheadline={home.bottomCta.subheadline}
+        ctaLabel={home.bottomCta.ctaLabel}
+        ctaHref={home.bottomCta.ctaHref}
+      />
     </PublicShell>
   );
 }

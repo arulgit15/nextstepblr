@@ -9,7 +9,6 @@ import {
   DEFAULT_HOMEPAGE,
   DEFAULT_INDUSTRIES,
   DEFAULT_LEGAL_PAGES,
-  DEFAULT_LOCATIONS,
   DEFAULT_MEDIA_ASSETS,
   DEFAULT_PORTFOLIO_CATEGORIES,
   DEFAULT_PORTFOLIO_PROJECTS,
@@ -631,31 +630,6 @@ function seedIfEmpty(db: DatabaseSyncType) {
         ind.seoDescription,
         ind.status,
         ind.sortOrder
-      );
-    }
-  }
-
-  const locCount = db.prepare("SELECT COUNT(*) as c FROM locations").get() as {
-    c: number;
-  };
-  if (locCount.c === 0) {
-    const stmt = db.prepare(
-      `INSERT INTO locations (id, slug, city, region_group, headline, description, highlights, seo_title, seo_description, status, sort_order)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    );
-    for (const loc of DEFAULT_LOCATIONS) {
-      stmt.run(
-        loc.id,
-        loc.slug,
-        loc.city,
-        loc.regionGroup,
-        loc.headline,
-        loc.description,
-        JSON.stringify(loc.highlights),
-        loc.seoTitle,
-        loc.seoDescription,
-        loc.status,
-        loc.sortOrder
       );
     }
   }

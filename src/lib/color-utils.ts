@@ -1,4 +1,4 @@
-export function normalizeHex(hex: string | undefined | null, fallback = "#FE0000"): string {
+export function normalizeHex(hex: string | undefined | null, fallback = "#E00000"): string {
   if (!hex) return fallback;
   const clean = hex.trim();
   if (/^#[0-9a-fA-F]{6}$/.test(clean)) return clean.toUpperCase();
@@ -11,7 +11,7 @@ export function normalizeHex(hex: string | undefined | null, fallback = "#FE0000
   return fallback;
 }
 
-export function hexToRgbTuple(hex: string | undefined | null, fallback = "254, 0, 0"): string {
+export function hexToRgbTuple(hex: string | undefined | null, fallback = "224, 0, 0"): string {
   const norm = normalizeHex(hex, "");
   if (!norm) return fallback;
   const r = parseInt(norm.slice(1, 3), 16);
@@ -22,7 +22,7 @@ export function hexToRgbTuple(hex: string | undefined | null, fallback = "254, 0
 }
 
 export function getContrastInk(hex: string | undefined | null): "#000000" | "#FFFFFF" {
-  const norm = normalizeHex(hex, "#FE0000");
+  const norm = normalizeHex(hex, "#E00000");
   const channels = [
     parseInt(norm.slice(1, 3), 16) / 255,
     parseInt(norm.slice(3, 5), 16) / 255,
@@ -44,11 +44,20 @@ export interface BrandThemePreset {
 
 export const BRAND_THEME_PRESETS: BrandThemePreset[] = [
   {
-    id: "nextstep-crimson",
-    name: "NextStep Logo Red",
-    subtitle: "Signature NextStep crimson brand palette extracted from your logo",
-    accentColor: "#FE0000",
-    backgroundColor: "#000000",
+    id: "nextstep-editorial-white",
+    name: "NextStep White & Red",
+    subtitle: "Crisp gallery white canvas, carbon black ink & signature NextStep red",
+    accentColor: "#E00000",
+    backgroundColor: "#FFFFFF",
+    fontPrimary: "Albert Sans",
+    fontEditorial: "Instrument Serif",
+  },
+  {
+    id: "nextstep-crimson-warm",
+    name: "NextStep Warm Alabaster",
+    subtitle: "Warm editorial paper canvas paired with vivid studio red",
+    accentColor: "#D90000",
+    backgroundColor: "#FAFAFA",
     fontPrimary: "Albert Sans",
     fontEditorial: "Instrument Serif",
   },

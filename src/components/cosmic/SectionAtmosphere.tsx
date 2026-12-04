@@ -39,8 +39,8 @@ export function SectionAtmosphere({
   horizonTop?: boolean;
   intensity?: "subtle" | "medium";
 }) {
-  const texOpacity = intensity === "medium" ? "opacity-65" : "opacity-45";
-  const orbOpacity = intensity === "medium" ? 0.24 : 0.15;
+  const texOpacity = intensity === "medium" ? "opacity-75" : "opacity-55";
+  const orbOpacity = intensity === "medium" ? 0.14 : 0.08;
 
   return (
     <div

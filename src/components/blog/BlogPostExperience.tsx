@@ -67,33 +67,33 @@ export function BlogPostExperience({
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#9CA3AF] transition hover:text-white"
+              className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#525866] transition hover:text-[#090A0E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>All articles</span>
             </Link>
 
-            <span className="border border-ns-accent/45 bg-ns-accent/15 px-3 py-1 font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-ns-accent-soft">
+            <span className="border border-ns-accent/35 bg-ns-accent/10 px-3 py-1 font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-ns-accent-soft">
               {post.category}
             </span>
           </div>
 
           <header className="max-w-[78ch]">
-            <h1 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#090A0E] sm:text-5xl lg:text-6xl">
               {post.title}
             </h1>
 
             {post.excerpt && (
-              <p className="mt-5 text-base leading-relaxed text-[#B5BAC2] sm:text-lg">
+              <p className="mt-5 text-base leading-relaxed text-[#454A57] sm:text-lg">
                 {post.excerpt}
               </p>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/10 py-4 text-xs text-[#A3A7AD]">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-black/10 py-4 text-xs text-[#525866]">
               <div>
-                <span className="font-semibold text-white">{post.authorName}</span>
+                <span className="font-semibold text-[#090A0E]">{post.authorName}</span>
                 {post.authorRole && (
-                  <span className="text-[#8B919A]"> · {post.authorRole}</span>
+                  <span className="text-[#525866]"> · {post.authorRole}</span>
                 )}
               </div>
               {post.publishedAt && (
@@ -109,7 +109,7 @@ export function BlogPostExperience({
           </header>
 
           {post.coverImageUrl && (
-            <div className="mt-10 overflow-hidden border border-white/12 bg-black">
+            <div className="mt-10 overflow-hidden border border-black/15 bg-[#090A0E]">
               <img
                 src={post.coverImageUrl}
                 alt={post.coverImageAlt || post.title}
@@ -130,14 +130,14 @@ export function BlogPostExperience({
 
               {/* Tags */}
               {post.tags.length > 0 && (
-                <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-white/10 pt-6">
-                  <span className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#9CA3AF]">
+                <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-black/10 pt-6">
+                  <span className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#525866]">
                     Topics:
                   </span>
                   {post.tags.map((t) => (
                     <span
                       key={t}
-                      className="border border-white/12 bg-white/[0.03] px-3 py-1 text-xs text-[#D4D6DA]"
+                      className="border border-black/12 bg-[#F6F7F9] px-3 py-1 text-xs text-[#2E323B]"
                     >
                       #{t}
                     </span>
@@ -147,26 +147,26 @@ export function BlogPostExperience({
 
               {/* Article FAQ Accordion */}
               {post.faqs?.length > 0 && (
-                <section className="mt-14 border-t border-white/12 pt-10">
+                <section className="mt-14 border-t border-black/12 pt-10">
                   <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
                     Frequently Asked Questions
                   </span>
-                  <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
+                  <div className="mt-4 divide-y divide-black/10 border-y border-black/10">
                     {post.faqs.map((faq, idx) => {
                       const open = openFaq === idx;
                       return (
-                        <div key={faq.question + idx} className="bg-black/40">
+                        <div key={faq.question + idx} className={open ? "bg-[#F6F7F9]" : "bg-white"}>
                           <button
                             type="button"
                             aria-expanded={open}
                             onClick={() => setOpenFaq(open ? null : idx)}
-                            className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold text-white"
+                            className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold text-[#090A0E]"
                           >
                             <span>{faq.question}</span>
                             {open ? (
                               <Minus className="h-4 w-4 shrink-0 text-ns-accent-soft" />
                             ) : (
-                              <Plus className="h-4 w-4 shrink-0 text-[#9CA3AF]" />
+                              <Plus className="h-4 w-4 shrink-0 text-[#525866]" />
                             )}
                           </button>
                           <AnimatePresence initial={false}>
@@ -178,7 +178,7 @@ export function BlogPostExperience({
                                 transition={{ duration: 0.25, ease: NS_EASE }}
                                 className="overflow-hidden"
                               >
-                                <p className="px-4 pb-5 text-xs leading-relaxed text-[#B5BAC2] sm:text-sm">
+                                <p className="px-4 pb-5 text-xs leading-relaxed text-[#454A57] sm:text-sm">
                                   {faq.answer}
                                 </p>
                               </motion.div>
@@ -192,8 +192,8 @@ export function BlogPostExperience({
               )}
 
               {/* Off-Page Social Share Bar */}
-              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border border-white/12 bg-[#08090C] p-5">
-                <span className="flex items-center gap-2 text-xs font-semibold text-white">
+              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border border-black/12 bg-[#F6F7F9] p-5">
+                <span className="flex items-center gap-2 text-xs font-semibold text-[#090A0E]">
                   <Share2 className="h-4 w-4 text-ns-accent-soft" />
                   <span>Share this article</span>
                 </span>
@@ -202,7 +202,7 @@ export function BlogPostExperience({
                     href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-white/15 bg-black px-3 py-1.5 text-[#E4E7EC] hover:border-ns-accent hover:text-white"
+                    className="border border-black/15 bg-white px-3 py-1.5 text-[#090A0E] hover:border-ns-accent"
                   >
                     WhatsApp
                   </a>
@@ -210,7 +210,7 @@ export function BlogPostExperience({
                     href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-white/15 bg-black px-3 py-1.5 text-[#E4E7EC] hover:border-ns-accent hover:text-white"
+                    className="border border-black/15 bg-white px-3 py-1.5 text-[#090A0E] hover:border-ns-accent"
                   >
                     LinkedIn
                   </a>
@@ -218,14 +218,14 @@ export function BlogPostExperience({
                     href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-white/15 bg-black px-3 py-1.5 text-[#E4E7EC] hover:border-ns-accent hover:text-white"
+                    className="border border-black/15 bg-white px-3 py-1.5 text-[#090A0E] hover:border-ns-accent"
                   >
                     X / Twitter
                   </a>
                   <button
                     type="button"
                     onClick={copyLink}
-                    className="inline-flex items-center gap-1.5 border border-ns-accent/50 bg-ns-accent/15 px-3 py-1.5 font-semibold text-ns-accent-soft hover:bg-ns-accent hover:text-ns-accent-ink"
+                    className="inline-flex items-center gap-1.5 border border-ns-accent/45 bg-ns-accent/10 px-3 py-1.5 font-semibold text-ns-accent-soft hover:bg-ns-accent hover:text-ns-accent-ink"
                   >
                     {copied ? (
                       <>
@@ -246,7 +246,7 @@ export function BlogPostExperience({
             {/* Right Sticky Sidebar: TOC + Internal SEO Service Links */}
             <aside className="space-y-6 lg:col-span-4">
               {headings.length > 0 && (
-                <div className="border border-white/12 bg-[#07080B] p-6 lg:sticky lg:top-28">
+                <div className="border border-black/12 bg-[#F6F7F9] p-6 lg:sticky lg:top-28">
                   <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
                     In This Guide
                   </div>
@@ -255,8 +255,8 @@ export function BlogPostExperience({
                       <a
                         key={h.id}
                         href={`#${h.id}`}
-                        className={`block text-xs leading-snug text-[#B5BAC2] transition hover:text-white ${
-                          h.level === 3 ? "pl-3.5 text-[11px] text-[#8B919A]" : "font-medium"
+                        className={`block text-xs leading-snug text-[#2E323B] transition hover:text-ns-accent-soft ${
+                          h.level === 3 ? "pl-3.5 text-[11px] text-[#525866]" : "font-medium"
                         }`}
                       >
                         {h.text}
@@ -265,8 +265,8 @@ export function BlogPostExperience({
                   </nav>
 
                   {relatedServices.length > 0 && (
-                    <div className="mt-8 border-t border-white/10 pt-6">
-                      <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
+                    <div className="mt-8 border-t border-black/10 pt-6">
+                      <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#525866]">
                         Related Services
                       </div>
                       <div className="mt-3 space-y-2">
@@ -274,7 +274,7 @@ export function BlogPostExperience({
                           <Link
                             key={svc.id}
                             href={`/services/${svc.slug}`}
-                            className="flex items-center justify-between border border-white/[0.08] bg-black/70 px-3 py-2.5 text-xs text-[#E4E7EC] transition hover:border-ns-accent hover:text-white"
+                            className="flex items-center justify-between border border-black/10 bg-white px-3 py-2.5 text-xs font-medium text-[#090A0E] transition hover:border-ns-accent"
                           >
                             <span className="truncate">{svc.title}</span>
                             <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
@@ -287,8 +287,8 @@ export function BlogPostExperience({
               )}
 
               {headings.length === 0 && relatedServices.length > 0 && (
-                <div className="border border-white/12 bg-[#07080B] p-6">
-                  <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
+                <div className="border border-black/12 bg-[#F6F7F9] p-6">
+                  <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#525866]">
                     Explore Services
                   </div>
                   <div className="mt-3 space-y-2">
@@ -296,7 +296,7 @@ export function BlogPostExperience({
                       <Link
                         key={svc.id}
                         href={`/services/${svc.slug}`}
-                        className="flex items-center justify-between border border-white/[0.08] bg-black/70 px-3 py-2.5 text-xs text-[#E4E7EC] transition hover:border-ns-accent hover:text-white"
+                        className="flex items-center justify-between border border-black/10 bg-white px-3 py-2.5 text-xs font-medium text-[#090A0E] transition hover:border-ns-accent"
                       >
                         <span className="truncate">{svc.title}</span>
                         <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />

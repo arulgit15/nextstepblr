@@ -4,9 +4,9 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Clapperboard,
   LayoutTemplate,
-  MessageSquareDot,
-  SearchCheck,
+  Palette,
   Target,
 } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
@@ -15,10 +15,10 @@ import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { OrbitalIconCluster } from "@/components/motion/OrbitalIconCluster";
 
 const STAGE_ICONS = [
-  LayoutTemplate,
-  SearchCheck,
   Target,
-  MessageSquareDot,
+  Clapperboard,
+  Palette,
+  LayoutTemplate,
 ];
 
 export function LaunchTimeline({
@@ -32,47 +32,45 @@ export function LaunchTimeline({
   const ActiveIcon = STAGE_ICONS[activeIdx % STAGE_ICONS.length];
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#040406]/80 py-20 sm:py-28">
-      {/* Brushed Anodized Precision Backdrop Texture */}
-      <img
-        src="/images/process-bg.webp"
-        alt=""
-        width={1280}
-        height={800}
-        decoding="async"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.14]"
+    <section
+      id="what-we-do"
+      className="relative scroll-mt-20 overflow-hidden border-b border-black/[0.08] bg-[#F6F7F9] py-20 sm:py-28"
+    >
+      <div
+        aria-hidden="true"
+        className="ns-grid-hairline pointer-events-none absolute inset-0 opacity-60"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(4,4,6,0.45),rgba(4,4,6,0.94)_76%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(246,247,249,0.55),rgba(246,247,249,0.94)_76%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-8">
-        <Reveal className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col justify-between gap-6 border-b border-black/10 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-[700px]">
-            <span className="inline-flex items-center gap-2 border border-white/12 bg-white/[0.03] px-3.5 py-1 font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-ns-accent-soft">
-              {data.badge}
+            <span className="inline-flex items-center gap-2.5 border border-ns-accent/35 bg-[#090A0E] px-4 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_6px_18px_-8px_rgba(224,0,0,0.4)] sm:text-[13px]">
+              <span className="h-2 w-2 bg-ns-accent" />
+              <span>{data.badge}</span>
             </span>
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[#090A0E] sm:text-5xl">
               {data.headline}
             </h2>
-            <p className="mt-3.5 max-w-[58ch] text-sm leading-relaxed text-[#B5BAC2] sm:text-base">
+            <p className="mt-3.5 max-w-[58ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
               {data.description}
             </p>
           </div>
 
           <Link
-            href="/contact"
-            className="inline-flex h-11 w-fit shrink-0 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-black"
+            href={data.ctaHref || "/services"}
+            className="inline-flex h-11 w-fit shrink-0 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-[#090A0E] hover:bg-[#090A0E] hover:text-white"
           >
-            <span>Plan your system</span>
+            <span>{data.ctaLabel || "Find Your Next Step Packages"}</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </Reveal>
 
-        {/* Redesigned Interactive 2-Column Connected System Stage (Desktop + Mobile) */}
+        {/* Interactive 2-Column Connected System Stage (Desktop + Mobile) */}
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Left: Interactive 4-Step Connected Cards with Semantic Icons */}
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7">
             {stages.map((stage, idx) => {
               const Icon = STAGE_ICONS[idx % STAGE_ICONS.length];
@@ -84,7 +82,7 @@ export function LaunchTimeline({
                   className={`flex flex-col justify-between border p-6 transition-colors ${
                     isSelected
                       ? "ns-panel-accent"
-                      : "border-white/10 bg-[#0A0B0E]/90 hover:border-white/25"
+                      : "border-black/10 bg-white/95 hover:border-black/25 hover:bg-white"
                   }`}
                 >
                   <button
@@ -99,31 +97,31 @@ export function LaunchTimeline({
                           className={`flex h-10 w-10 items-center justify-center border transition ${
                             isSelected
                               ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
-                              : "border-white/12 bg-black text-ns-accent-soft"
+                              : "border-black/12 bg-[#F6F7F9] text-ns-accent-soft"
                           }`}
                         >
                           <Icon className="h-4 w-4" />
                         </span>
-                        <span className="font-mono-tabular text-[11px] font-semibold text-[#9CA3AF]">
-                          Step 0{idx + 1}
+                        <span className="font-mono-tabular text-[11px] font-semibold text-[#525866]">
+                          0{idx + 1}
                         </span>
                       </div>
 
-                      <h3 className="mt-4 text-lg font-semibold leading-snug text-white">
+                      <h3 className="mt-4 text-lg font-semibold leading-snug text-[#090A0E]">
                         {stage.title}
                       </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[#B5BAC2]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#454A57]">
                         {stage.caption}
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center gap-2 font-mono-tabular text-[11px] text-ns-accent-soft">
+                    <div className="mt-5 flex items-center gap-2 font-mono-tabular text-[11px] font-semibold text-ns-accent-soft">
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
-                          isSelected ? "bg-ns-accent" : "bg-white/25"
+                          isSelected ? "bg-ns-accent" : "bg-black/20"
                         }`}
                       />
-                      <span>{stage.highlight ? "Outcome milestone" : "Connected step"}</span>
+                      <span>{stage.highlight ? "Conversion engine" : "Growth pillar"}</span>
                     </div>
                   </button>
                 </TiltSpotlightCard>
@@ -131,20 +129,19 @@ export function LaunchTimeline({
             })}
           </div>
 
-          {/* Right: Live Active Stage Spotlight + Team-Inspired Glowing Icon Cluster */}
           <div className="flex flex-col justify-between gap-4 lg:col-span-5">
             {activeStage && (
               <TiltSpotlightCard accentGlow className="ns-panel-accent p-6">
-                <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-                  <span className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] text-ns-accent-soft">
-                    Active Stage · 0{activeIdx + 1}
+                <div className="flex items-center justify-between border-b border-black/10 pb-3.5">
+                  <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
+                    Active Pillar · 0{activeIdx + 1}
                   </span>
                   <ActiveIcon className="h-4 w-4 text-ns-accent-soft" />
                 </div>
-                <h3 className="mt-4 text-xl font-semibold text-white sm:text-2xl">
+                <h3 className="mt-4 text-xl font-semibold text-[#090A0E] sm:text-2xl">
                   {activeStage.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#D4D6DA]">
+                <p className="mt-2 text-sm leading-relaxed text-[#2E323B]">
                   {activeStage.caption}
                 </p>
               </TiltSpotlightCard>

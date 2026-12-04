@@ -2,28 +2,23 @@ import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import {
   deleteIndustry,
-  deleteLocation,
   deleteSeoEntry,
   listIndustries,
-  listLocations,
   listSeoEntries,
   upsertIndustry,
-  upsertLocation,
   upsertSeoEntry,
 } from "@/lib/cms";
 import { withAdmin } from "@/lib/api-helpers";
 
 export async function GET() {
   return withAdmin("viewer", async () => {
-    const [seoEntries, industries, locations] = await Promise.all([
+    const [seoEntries, industries] = await Promise.all([
       listSeoEntries(),
       listIndustries(true),
-      listLocations(true),
     ]);
     return NextResponse.json({
       seoEntries,
       industries,
-      locations,
     });
   });
 }
@@ -39,15 +34,6 @@ export async function PUT(req: Request) {
       revalidateTag("cms");
     revalidatePath("/", "layout");
       return NextResponse.json({ industry });
-    }
-    if (body.kind === "location") {
-      const location = await upsertLocation(body.data);
-      revalidateTag("cms");
-      revalidatePath(`/locations/${location.slug}`);
-      revalidatePath("/sitemap.xml");
-      revalidateTag("cms");
-    revalidatePath("/", "layout");
-      return NextResponse.json({ location });
     }
     const entry = await upsertSeoEntry(body.data);
     revalidateTag("cms");
@@ -67,8 +53,6 @@ export async function DELETE(req: Request) {
     }
     if (kind === "industry") {
       await deleteIndustry(id);
-    } else if (kind === "location") {
-      await deleteLocation(id);
     } else {
       await deleteSeoEntry(id);
     }

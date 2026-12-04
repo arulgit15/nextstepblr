@@ -2,7 +2,6 @@ import {
   getSeoForPath,
   getSiteConfig,
   listIndustries,
-  listLocations,
   listServiceCategories,
   listServices,
 } from "@/lib/cms";
@@ -17,12 +16,11 @@ export async function getPublicShellData(
   const admin = wantsPreview ? await getCurrentAdmin() : null;
   const isPreview = Boolean(wantsPreview && admin);
 
-  const [site, categories, services, industries, locations, seo] = await Promise.all([
+  const [site, categories, services, industries, seo] = await Promise.all([
     getSiteConfig({ draft: isPreview }),
     listServiceCategories(isPreview),
     listServices(isPreview),
     listIndustries(isPreview),
-    listLocations(isPreview),
     routePath ? getSeoForPath(routePath) : Promise.resolve(null),
   ]);
 
@@ -38,7 +36,6 @@ export async function getPublicShellData(
     categories,
     services,
     industries,
-    locations,
     structuredData,
     isPreview,
   };

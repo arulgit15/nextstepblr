@@ -27,7 +27,6 @@ const ROUTES = [
   "/team",
   "/contact",
   "/industries/b2b-saas-and-tech",
-  "/locations/bengaluru",
   "/login",
 ];
 

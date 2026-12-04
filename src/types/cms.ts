@@ -104,13 +104,10 @@ export interface CorePillar {
   description: string;
 }
 
-export interface AiSimulatorEntry {
+export interface TrustedBrandItem {
   id: string;
-  tabLabel: string;
-  categoryTag: string;
-  question: string;
-  answer: string;
-  highlights: string[];
+  name: string;
+  logoUrl?: string;
 }
 
 export interface HomepageData {
@@ -124,6 +121,20 @@ export interface HomepageData {
     backgroundVideoUrl: string;
     backgroundImageUrl: string;
   };
+  trustedBrandsLabel?: string;
+  trustedBrands?: TrustedBrandItem[];
+  tickerItems?: string[];
+  stuckSection?: {
+    eyebrow: string;
+    headline: string;
+    headlineAccent: string;
+    problemBody: string;
+    solutionBody: string;
+    leftCardTitle: string;
+    leftCardItems: string[];
+    rightCardTitle: string;
+    rightLoopSteps: string[];
+  };
   servicesMosaic: {
     title: string;
     subtitle: string;
@@ -133,19 +144,9 @@ export interface HomepageData {
     badge: string;
     headline: string;
     description: string;
+    ctaLabel?: string;
+    ctaHref?: string;
     milestones: TimelineMilestone[];
-  };
-  architectureFlow: {
-    centerTopLabel: string;
-    centerBottomLabel: string;
-    leftNodes: string[];
-    customerSeeTitle: string;
-    customerSeeQuery: string;
-    customerSeeBrand: string;
-    customerSeeRating: string;
-    youGetTitle: string;
-    youGetHeading: string;
-    youGetItems: string[];
   };
   pricingSection: {
     headline: string;
@@ -156,16 +157,6 @@ export interface HomepageData {
     eyebrow: string;
     headline: string;
     pillars: CorePillar[];
-  };
-  aiSimulator: {
-    badge: string;
-    headline: string;
-    subheadline: string;
-    ctaLabel: string;
-    ctaHref: string;
-    questionsLabel?: string;
-    questionsHref?: string;
-    entries: AiSimulatorEntry[];
   };
   bottomCta: {
     headline: string;
@@ -415,20 +406,6 @@ export interface IndustryItem {
   description: string;
   challenges: string[];
   solutions: string[];
-  seoTitle: string;
-  seoDescription: string;
-  status: PublishStatus;
-  sortOrder: number;
-}
-
-export interface LocationItem {
-  id: string;
-  slug: string;
-  city: string;
-  regionGroup: string;
-  headline: string;
-  description: string;
-  highlights: string[];
   seoTitle: string;
   seoDescription: string;
   status: PublishStatus;

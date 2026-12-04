@@ -43,13 +43,13 @@ export default function LoginPage() {
       <div className="relative z-10 w-full max-w-[420px]">
         <Link
           href="/"
-          className="mb-6 inline-flex items-center gap-2 text-xs text-[#A3A7AD] transition hover:text-white"
+          className="mb-6 inline-flex items-center gap-2 text-xs text-[#525866] transition hover:text-[#090A0E]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to NextStep</span>
         </Link>
 
-        <div className="ns-glass-accent rounded-[28px] p-8">
+        <div className="ns-glass-accent rounded-[24px] p-8">
           <div className="flex items-center gap-3">
             <BrandLogo
               agencyName="NextStep"
@@ -58,11 +58,11 @@ export default function LoginPage() {
               priority
               className="h-9 w-auto object-contain"
             />
-            <div className="border-l border-white/10 pl-3">
-              <h1 className="text-base font-semibold text-white">
+            <div className="border-l border-black/12 pl-3">
+              <h1 className="text-base font-semibold text-[#090A0E]">
                 Studio CMS
               </h1>
-              <p className="text-[11px] text-[#8B919A]">
+              <p className="text-[11px] text-[#525866]">
                 Zero-code admin workspace
               </p>
             </div>
@@ -72,7 +72,7 @@ export default function LoginPage() {
             <div>
               <label
                 htmlFor="login-email"
-                className="mb-1.5 block text-xs font-medium text-[#D4D6DA]"
+                className="mb-1.5 block text-xs font-medium text-[#2E323B]"
               >
                 Admin email
               </label>
@@ -83,14 +83,14 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@nextstep.agency"
-                className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm text-white placeholder:text-[#8B919A]"
+                className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="login-password"
-                className="mb-1.5 block text-xs font-medium text-[#D4D6DA]"
+                className="mb-1.5 block text-xs font-medium text-[#2E323B]"
               >
                 Password
               </label>
@@ -101,14 +101,14 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm text-white placeholder:text-[#8B919A]"
+                className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
               />
             </div>
 
             {error && (
               <p
                 role="alert"
-                className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-300"
+                className="rounded-lg border border-red-600/30 bg-red-50 px-3 py-2 text-xs text-red-700"
               >
                 {error}
               </p>
@@ -117,7 +117,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ns-accent text-sm font-semibold text-ns-accent-ink transition hover:bg-white hover:text-black disabled:opacity-60"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ns-accent text-sm font-semibold text-ns-accent-ink transition hover:bg-[#090A0E] hover:text-white disabled:opacity-60"
             >
               <span>{loading ? "Signing in..." : "Sign in to CMS"}</span>
               <ArrowRight className="h-4 w-4" />

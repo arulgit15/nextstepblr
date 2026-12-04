@@ -92,13 +92,13 @@ export function BrandAndSettingsModule({
       const d = await res.json();
       setHasDraft(Boolean(d.hasUnpublishedChanges));
       if (publishNow) {
-        const accent = normalizeHex(config.brand.accentColor, "#FE0000");
+        const accent = normalizeHex(config.brand.accentColor, "#E00000");
         document.documentElement.style.setProperty("--ns-accent", accent);
         document.documentElement.style.setProperty("--ns-accent-rgb", hexToRgbTuple(accent));
         document.documentElement.style.setProperty("--ns-accent-ink", getContrastInk(accent));
         document.documentElement.style.setProperty(
           "--ns-bg",
-          normalizeHex(config.brand.backgroundColor, "#000000")
+          normalizeHex(config.brand.backgroundColor, "#FFFFFF")
         );
         document.documentElement.style.setProperty(
           "--ns-font-primary",
@@ -238,7 +238,7 @@ export function BrandAndSettingsModule({
           title="Prebuilt Website Design Themes"
           description="Switch your entire public website theme — planetary horizon, SVG cables, buttons, and highlights — in one click, or customize any color below."
         >
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {BRAND_THEME_PRESETS.map((preset) => {
               const isSelected =
                 normalizeHex(config.brand.accentColor) ===
@@ -304,9 +304,13 @@ export function BrandAndSettingsModule({
           </div>
 
           {/* Live Theme Swatch Preview */}
+          {(() => {
+            const previewBg = normalizeHex(config.brand.backgroundColor, "#FFFFFF");
+            const isLight = getContrastInk(previewBg) === "#000000";
+            return (
           <div
             className="relative mt-5 overflow-hidden rounded-2xl border border-zinc-800 p-6 text-center"
-            style={{ backgroundColor: normalizeHex(config.brand.backgroundColor, "#000000") }}
+            style={{ backgroundColor: previewBg }}
           >
             <div
               className="pointer-events-none absolute -bottom-16 left-1/2 h-32 w-3/4 -translate-x-1/2 rounded-[100%]"
@@ -317,7 +321,13 @@ export function BrandAndSettingsModule({
                 filter: "blur(18px)",
               }}
             />
-            <span className="relative z-10 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] text-zinc-200">
+            <span
+              className={`relative z-10 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] ${
+                isLight
+                  ? "border-black/15 bg-black/5 text-zinc-800"
+                  : "border-white/10 bg-white/5 text-zinc-200"
+              }`}
+            >
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: normalizeHex(config.brand.accentColor) }}
@@ -325,7 +335,9 @@ export function BrandAndSettingsModule({
               Live Theme Preview ({normalizeHex(config.brand.accentColor)})
             </span>
             <h3
-              className="relative z-10 mt-3 text-lg font-semibold text-white"
+              className={`relative z-10 mt-3 text-lg font-semibold ${
+                isLight ? "text-zinc-950" : "text-white"
+              }`}
               style={{ fontFamily: `${resolvePrimaryFontVar(config.brand.fontPrimary)}, sans-serif` }}
             >
               {config.brand.agencyName}{" "}
@@ -340,7 +352,9 @@ export function BrandAndSettingsModule({
               </span>
             </h3>
             <p
-              className="relative z-10 mt-1 text-[11px] text-zinc-400"
+              className={`relative z-10 mt-1 text-[11px] ${
+                isLight ? "text-zinc-600" : "text-zinc-400"
+              }`}
               style={{ fontFamily: `${resolvePrimaryFontVar(config.brand.fontPrimary)}, sans-serif` }}
             >
               {config.brand.fontPrimary} + {config.brand.fontEditorial}
@@ -356,13 +370,17 @@ export function BrandAndSettingsModule({
                 Primary CTA
               </span>
               <span
-                className="rounded-full border px-4 py-1.5 text-xs font-medium text-white"
+                className={`rounded-full border px-4 py-1.5 text-xs font-medium ${
+                  isLight ? "text-zinc-900" : "text-white"
+                }`}
                 style={{ borderColor: `${normalizeHex(config.brand.accentColor)}66` }}
               >
                 Glass Pill
               </span>
             </div>
           </div>
+            );
+          })()}
         </AdminCard>
 
         <AdminCard title="Brand Identity & Visual Tokens" description="Update your agency name, logo, tagline, and fine-tune custom brand colors.">

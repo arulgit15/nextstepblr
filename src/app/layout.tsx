@@ -56,10 +56,10 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const { data: config } = await getSiteConfig();
-  const accent = normalizeHex(config.brand.accentColor, "#FE0000");
+  const accent = normalizeHex(config.brand.accentColor, "#E00000");
   const accentRgb = hexToRgbTuple(accent);
   const accentInk = getContrastInk(accent);
-  const bg = normalizeHex(config.brand.backgroundColor, "#000000");
+  const bg = normalizeHex(config.brand.backgroundColor, "#FFFFFF");
   const primaryFontVar = resolvePrimaryFontVar(config.brand.fontPrimary);
   const editorialFontVar = resolveEditorialFontVar(config.brand.fontEditorial);
   const activeFontClasses = getActiveFontClasses(
@@ -82,7 +82,7 @@ export default async function RootLayout({
         } as React.CSSProperties
       }
     >
-      <body className="min-h-screen bg-[var(--ns-bg)] text-white antialiased selection:bg-[rgba(var(--ns-accent-rgb),0.3)] selection:text-white">
+      <body className="min-h-screen bg-[var(--ns-bg)] text-[#090A0E] antialiased selection:bg-[rgba(var(--ns-accent-rgb),0.16)] selection:text-[#090A0E]">
         {children}
       </body>
     </html>

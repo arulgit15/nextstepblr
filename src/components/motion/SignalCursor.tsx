@@ -56,7 +56,7 @@ export function SignalCursor() {
         className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full border transition-[width,height,border-color,background-color] duration-150 ${
           hoveringInteractive
             ? "h-10 w-10 border-ns-accent bg-ns-accent/12"
-            : "h-6 w-6 border-white/35 bg-transparent"
+            : "h-6 w-6 border-[#090A0E]/35 bg-transparent"
         }`}
       />
       <motion.div

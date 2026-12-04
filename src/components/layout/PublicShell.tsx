@@ -5,13 +5,13 @@ import dynamic from "next/dynamic";
 import Script from "next/script";
 import type {
   IndustryItem,
-  LocationItem,
   ServiceCategory,
   ServiceItem,
   SiteConfigData,
 } from "@/types/cms";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { WhatsAppFloatingWidget } from "@/components/layout/WhatsAppFloatingWidget";
 import { hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
 
 const LeadModal = dynamic(
@@ -47,7 +47,6 @@ export function PublicShell({
   categories,
   services,
   industries,
-  locations,
   structuredData = "",
   isPreview = false,
   children,
@@ -56,7 +55,6 @@ export function PublicShell({
   categories: ServiceCategory[];
   services: ServiceItem[];
   industries: IndustryItem[];
-  locations: LocationItem[];
   structuredData?: string;
   isPreview?: boolean;
   children: React.ReactNode;
@@ -133,9 +131,9 @@ export function PublicShell({
     return () => window.clearTimeout(timer);
   }, [config.leadModal.enabled, config.leadModal.autoOpenDelayMs]);
 
-  const accent = normalizeHex(config.brand.accentColor, "#2EE59D");
+  const accent = normalizeHex(config.brand.accentColor, "#E00000");
   const accentRgb = hexToRgbTuple(accent);
-  const bg = normalizeHex(config.brand.backgroundColor, "#000000");
+  const bg = normalizeHex(config.brand.backgroundColor, "#FFFFFF");
 
   if (config.maintenanceMode.enabled && !isPreview) {
     return (
@@ -152,10 +150,10 @@ export function PublicShell({
         <span className="rounded-full border border-ns-accent/40 bg-ns-accent/10 px-4 py-1 text-xs font-semibold text-ns-accent">
           {config.brand.agencyName}
         </span>
-        <h1 className="mt-5 text-3xl font-semibold text-white sm:text-5xl">
+        <h1 className="mt-5 text-3xl font-semibold text-[#090A0E] sm:text-5xl">
           {config.maintenanceMode.title}
         </h1>
-        <p className="mt-4 max-w-md text-sm text-[#A3A7AD]">
+        <p className="mt-4 max-w-md text-sm text-[#525866]">
           {config.maintenanceMode.message}
         </p>
       </div>
@@ -220,7 +218,7 @@ export function PublicShell({
       }}
     >
       {isPreview && (
-        <div className="sticky top-0 z-50 bg-ns-accent px-4 py-1.5 text-center text-xs font-semibold text-black">
+        <div className="sticky top-0 z-50 bg-ns-accent px-4 py-1.5 text-center text-xs font-semibold text-white">
           CMS Draft Preview Mode — Viewing unpublished edits before publishing live.
         </div>
       )}
@@ -239,7 +237,10 @@ export function PublicShell({
         config={config}
         services={services}
         industries={industries}
-        locations={locations}
+      />
+      <WhatsAppFloatingWidget
+        phone={config.contact.phone}
+        agencyName={config.brand.agencyName}
       />
       {modalOpen && (
         <LeadModal

@@ -1,299 +1,244 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
 import {
-  ArrowDownRight,
   ArrowRight,
-  Bot,
-  Code2,
-  Megaphone,
-  Palette,
-  Radio,
-  SearchCheck,
+  ArrowUpRight,
+  BarChart3,
+  Calendar,
+  Rocket,
+  Target,
+  TrendingUp,
+  Users,
+  Zap,
 } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
-import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
-import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { useLeadModal } from "@/components/layout/PublicShell";
 
-const AmbientShaderCanvas = dynamic(
-  () =>
-    import("@/components/motion/AmbientShaderCanvas").then(
-      (m) => m.AmbientShaderCanvas
-    ),
-  { ssr: false }
-);
+const HERO_HIGHLIGHTS = [
+  { icon: Rocket, title: "Conversion-Focused", subtitle: "Marketing" },
+  { icon: Zap, title: "Scroll-Stopping", subtitle: "Creative" },
+  { icon: BarChart3, title: "Measurable", subtitle: "Business Growth" },
+];
 
 export function HeroSection({ data }: { data: HomepageData["hero"] }) {
   const { openLeadModal } = useLeadModal();
-  const [mountMotionVideo, setMountMotionVideo] = useState(false);
-
-  const posterSrc = data.backgroundImageUrl || "/images/hero-poster.webp";
-  const videoSrc = data.backgroundVideoUrl || "/videos/hero-signal-loop.mp4";
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const isDesktop = window.matchMedia("(min-width: 768px)").matches;
-    if (!isDesktop) return;
-    const id = window.setTimeout(() => setMountMotionVideo(true), 320);
-    return () => window.clearTimeout(id);
-  }, []);
 
   return (
-    <section className="relative flex min-h-[90dvh] items-center overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)]/80 px-4 pt-28 pb-20 sm:px-8 lg:pt-32 lg:pb-24">
-      {/* Immediate-paint hero poster for crisp fast LCP */}
-      <img
-        src={posterSrc}
-        alt=""
-        width={960}
-        height={540}
-        decoding="async"
-        fetchPriority="high"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-[0.28]"
-      />
-
-      {/* Deferred seamless obsidian + crimson background loop on desktop */}
-      {mountMotionVideo && videoSrc && (
-        <video
-          src={videoSrc}
-          poster={posterSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45 transition-opacity duration-700"
-        />
-      )}
-
-      {/* Interactive WebGL fluid signal plasma shader */}
-      <AmbientShaderCanvas className="opacity-65 mix-blend-screen" intensity={0.88} />
-
-      {/* Vignette legibility veil over media */}
+    <section className="relative flex min-h-[82dvh] items-center overflow-hidden border-b border-black/[0.06] bg-white px-4 pt-28 pb-12 sm:px-8 lg:pt-32 lg:pb-16">
+      {/* Soft radial crimson-rose spotlight glow behind right character stage */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_45%,rgba(5,5,7,0.35),rgba(5,5,7,0.82)_74%,rgba(5,5,7,0.86)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_48%,rgba(224,0,0,0.10),rgba(255,235,235,0.55)_38%,rgba(255,255,255,0.98)_72%)]"
       />
-
-      {/* Top Neural Conduit Signal Intake Seam (receives upward pulses at Hero base) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-24 overflow-hidden"
-      >
-        <div
-          className="absolute inset-x-0 bottom-0 h-16 opacity-60"
-          style={{
-            background:
-              "radial-gradient(ellipse 46% 100% at 50% 100%, rgba(var(--ns-accent-rgb), 0.2), transparent 76%)",
-          }}
-        />
-        <svg
-          viewBox="0 0 1440 96"
-          preserveAspectRatio="none"
-          className="h-full w-full"
-        >
-          <defs>
-            <linearGradient id="ns-hero-intake" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0%" stopColor="rgba(var(--ns-accent-rgb), 0.65)" />
-              <stop offset="55%" stopColor="rgba(var(--ns-accent-rgb), 0.2)" />
-              <stop offset="100%" stopColor="rgba(var(--ns-accent-rgb), 0)" />
-            </linearGradient>
-          </defs>
-          <g
-            fill="none"
-            stroke="url(#ns-hero-intake)"
-            strokeWidth="1.2"
-            vectorEffect="non-scaling-stroke"
-          >
-            <path d="M 420 96 C 420 56, 390 28, 360 0" />
-            <path d="M 520 96 C 520 58, 495 30, 470 0" />
-            <path d="M 720 96 L 720 0" />
-            <path d="M 920 96 C 920 58, 945 30, 970 0" />
-            <path d="M 1020 96 C 1020 56, 1050 28, 1080 0" />
-          </g>
-          <g fill="rgb(var(--ns-accent-rgb))" opacity="0.65">
-            <circle cx="420" cy="93" r="2.2" />
-            <circle cx="520" cy="93" r="1.8" />
-            <circle cx="720" cy="92" r="2.8" />
-            <circle cx="920" cy="93" r="1.8" />
-            <circle cx="1020" cy="93" r="2.2" />
-          </g>
-          <circle cx="720" cy="92" r="1.2" fill="#FFFFFF" opacity="0.85" />
-        </svg>
-      </div>
+        className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#FFEBEB]/60 blur-3xl"
+      />
 
-      <SignalGridBackdrop variant="grid" />
-
-      <div className="relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Immediate-Paint Asymmetric Editorial Headline */}
-        <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2.5 border border-white/15 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-[#E4E7EC]">
-            <Radio className="h-3.5 w-3.5 text-ns-accent-soft" />
-            <span className="font-mono-tabular uppercase tracking-[0.14em] text-[11px]">
-              {data.badge}
-            </span>
+      <div className="relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        {/* Left: Editorial Headline, Underline Accent, CTAs & 3 Highlights */}
+        <div className="lg:col-span-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E00000]/15 bg-[#FFF0F0] px-4 py-1.5 text-xs font-semibold text-[#C60000]">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#E00000]" />
+            <span>{data.badge}</span>
           </div>
 
-          <h1 className="mt-7 text-[clamp(2.5rem,5.8vw,4.85rem)] font-semibold leading-[1.01] tracking-[-0.035em] text-white">
+          <h1 className="mt-6 text-[clamp(2.5rem,5.2vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-[#090A0E]">
             {data.headline}{" "}
-            <span className="font-editorial font-normal italic text-ns-accent">
+            <span className="relative inline-block font-editorial font-normal italic text-[#D40000]">
               {data.headlineAccent}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 260 16"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full"
+              >
+                <path
+                  d="M3 11.5C68 3.5 184 2.5 257 9.5"
+                  stroke="#E00000"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </span>
           </h1>
 
-          <p className="mt-6 max-w-[58ch] text-sm leading-relaxed text-[#B5BAC2] sm:text-base">
+          <p className="mt-6 max-w-[54ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
             {data.subheadline}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <Link
+              href={data.ctaHref || "/work"}
+              className="group inline-flex h-12 items-center gap-2 rounded-lg bg-gradient-to-r from-[#C60000] to-[#E00000] px-7 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(224,0,0,0.5)] transition hover:from-[#090A0E] hover:to-[#090A0E] active:scale-[0.98]"
+            >
+              <span>{data.ctaLabel || "See the Results"}</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+
             <button
               type="button"
               onClick={() => openLeadModal("homepage_hero")}
-              className="group inline-flex h-12 items-center gap-2.5 border border-ns-accent bg-ns-accent px-7 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-black active:scale-[0.98]"
+              className="group inline-flex h-12 items-center gap-2.5 rounded-lg border border-black/15 bg-white px-6 text-sm font-semibold text-[#090A0E] shadow-xs transition hover:border-[#E00000] hover:text-[#C60000]"
             >
-              <span>Book a strategy call</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+              <Calendar className="h-4 w-4 text-[#454A57] transition group-hover:text-[#C60000]" />
+              <span>Book a Strategy Call</span>
             </button>
+          </div>
 
-            <Link
-              href={data.ctaHref || "#services-mosaic"}
-              className="group inline-flex h-12 items-center gap-2 border border-white/15 bg-white/[0.03] px-6 text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:border-ns-accent hover:text-ns-accent-soft"
-            >
-              <span>{data.ctaLabel}</span>
-              <ArrowDownRight className="h-4 w-4 text-ns-accent-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </Link>
+          {/* 3 Clean Horizontal Capability Highlights */}
+          <div className="mt-10 grid grid-cols-1 gap-4 border-t border-black/[0.08] pt-6 sm:grid-cols-3">
+            {HERO_HIGHLIGHTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  <div className="leading-tight">
+                    <div className="text-xs font-semibold text-[#090A0E]">
+                      {item.title}
+                    </div>
+                    <div className="text-xs text-[#525866]">{item.subtitle}</div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        {/* Right: Interactive 3D Signal Telemetry Frame */}
-        <div className="lg:col-span-5">
-          <TiltSpotlightCard accentGlow className="ns-panel-accent relative p-6 sm:p-7">
-            <div className="pointer-events-none absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-ns-accent" />
-            <div className="pointer-events-none absolute top-0 right-0 h-3.5 w-3.5 border-t-2 border-r-2 border-ns-accent" />
-            <div className="pointer-events-none absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-ns-accent" />
-            <div className="pointer-events-none absolute right-0 bottom-0 h-3.5 w-3.5 border-r-2 border-b-2 border-ns-accent" />
+        {/* Right: Seamless Character Stage + Orbital Arcs + Floating Metric Cards */}
+        <div className="relative lg:col-span-6">
+          <div className="relative mx-auto max-w-[560px]">
+            {/* Subtle orbital connector SVG arcs */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 560 480"
+              fill="none"
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-55"
+            >
+              <path
+                d="M140 86 Q 280 28, 430 112"
+                stroke="rgba(224,0,0,0.28)"
+                strokeWidth="1.2"
+                strokeDasharray="4 4"
+              />
+              <path
+                d="M95 250 Q 175 160, 290 175"
+                stroke="rgba(224,0,0,0.24)"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M365 250 Q 455 215, 475 150"
+                stroke="rgba(224,0,0,0.24)"
+                strokeWidth="1.2"
+              />
+            </svg>
 
-            <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
-              <span className="flex items-center gap-2 font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-ns-accent-soft">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-ns-accent" />
-                One Connected Studio
-              </span>
-              <span className="font-mono-tabular text-[10px] text-[#9CA3AF]">
-                India · Global
-              </span>
+            {/* Seamless blended character artwork */}
+            <div className="relative z-10 mx-auto max-w-[460px]">
+              <img
+                src="/images/hero-spotlight-character.webp"
+                alt="Editorial illustration of a standout brand rising above the crowd in a crimson spotlight"
+                width={1024}
+                height={1024}
+                decoding="async"
+                fetchPriority="high"
+                className="block aspect-square w-full object-cover mix-blend-multiply [mask-image:radial-gradient(ellipse_at_50%_46%,black_62%,transparent_98%)]"
+              />
             </div>
 
-            {/* Live Oscilloscope Telemetry SVG */}
-            <div className="mt-4 overflow-hidden border border-white/[0.08] bg-black/75 px-3 py-2">
-              <svg
-                viewBox="0 0 320 34"
-                aria-hidden="true"
-                className="h-8 w-full overflow-visible"
-              >
-                <defs>
-                  <linearGradient id="ns-wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="rgba(var(--ns-accent-rgb), 0.15)" />
-                    <stop offset="55%" stopColor="rgb(var(--ns-accent-rgb))" />
-                    <stop offset="100%" stopColor="rgba(255,255,255,0.85)" />
-                  </linearGradient>
-                </defs>
-                <line x1="0" y1="17" x2="320" y2="17" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
-                <path
-                  d="M0 17 Q 20 5, 40 17 T 80 17 T 120 17 Q 138 3, 156 17 T 196 17 Q 214 31, 234 17 T 274 17 T 320 17"
-                  fill="none"
-                  stroke="rgba(var(--ns-accent-rgb), 0.25)"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M0 17 Q 20 5, 40 17 T 80 17 T 120 17 Q 138 3, 156 17 T 196 17 Q 214 31, 234 17 T 274 17 T 320 17"
-                  fill="none"
-                  stroke="url(#ns-wave-grad)"
-                  strokeWidth="2"
-                  strokeDasharray="110 210"
-                  strokeLinecap="round"
-                >
-                  <animate
-                    attributeName="stroke-dashoffset"
-                    values="320;0"
-                    dur="3.4s"
-                    repeatCount="indefinite"
-                  />
-                </path>
-              </svg>
-            </div>
+            {/* Floating Card 1: +312% Conversion Rate */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: [0, -6, 0] }}
+              transition={{
+                opacity: { duration: 0.45 },
+                y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute top-3 left-2 z-20 flex items-center gap-3 rounded-xl border border-black/[0.07] bg-white/95 px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(9,10,14,0.16)] backdrop-blur-sm sm:top-6 sm:left-4"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+                <TrendingUp className="h-4 w-4" />
+              </span>
+              <div className="leading-tight">
+                <div className="font-mono-tabular text-sm font-bold text-[#090A0E]">
+                  +312%
+                </div>
+                <div className="text-[11px] text-[#525866]">Conversion Rate</div>
+              </div>
+            </motion.div>
 
-            {/* Real Core Capabilities Icons (No fake percentages) */}
-            <div className="mt-4 space-y-2.5">
-              {[
-                {
-                  idx: "01",
-                  title: "Brand Identity & UI/UX",
-                  note: "Logos, guidelines & interfaces",
-                  Icon: Palette,
-                  href: "/services/brand-identity",
-                },
-                {
-                  idx: "02",
-                  title: "Websites & Web Platforms",
-                  note: "Fast mobile & e-commerce builds",
-                  Icon: Code2,
-                  href: "/services/website-development",
-                },
-                {
-                  idx: "03",
-                  title: "Google SEO & Local Maps",
-                  note: "On-page, technical & city search",
-                  Icon: SearchCheck,
-                  href: "/services/seo",
-                },
-                {
-                  idx: "04",
-                  title: "Paid Ads, Content & CRM",
-                  note: "Google Ads, Meta Ads & lead tracking",
-                  Icon: Megaphone,
-                  href: "/services/google-ads",
-                },
-              ].map(({ idx, title, note, Icon, href }) => (
-                <Link
-                  key={idx}
-                  href={href}
-                  className="group flex items-center justify-between gap-3 border border-white/[0.08] bg-black/55 px-3.5 py-2.5 transition hover:border-ns-accent/60 hover:bg-black/85"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-ns-accent/35 bg-ns-accent/15 text-ns-accent-soft transition group-hover:bg-ns-accent group-hover:text-ns-accent-ink">
-                      <Icon className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="truncate text-xs font-semibold text-white">
-                        {title}
-                      </div>
-                      <div className="truncate text-[11px] text-[#9CA3AF]">
-                        {note}
-                      </div>
-                    </div>
+            {/* Floating Card 2: 5.4x ROAS */}
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, y: [0, 5, 0] }}
+              transition={{
+                opacity: { duration: 0.5, delay: 0.08 },
+                y: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute top-[42%] left-2 z-20 hidden items-center gap-2.5 rounded-xl border border-black/[0.07] bg-white/95 px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(9,10,14,0.16)] backdrop-blur-sm sm:flex"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+                <Target className="h-4 w-4" />
+              </span>
+              <div className="leading-tight">
+                <div className="font-mono-tabular text-sm font-bold text-[#090A0E]">
+                  5.4x
+                </div>
+                <div className="text-[11px] text-[#525866]">ROAS</div>
+              </div>
+            </motion.div>
+
+            {/* Floating Card 3: 10M+ People Reached */}
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: [0, -5, 0] }}
+              transition={{
+                opacity: { duration: 0.5, delay: 0.14 },
+                y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
+              }}
+              className="absolute top-12 right-2 z-20 flex items-center gap-2.5 rounded-xl border border-black/[0.07] bg-white/95 px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(9,10,14,0.16)] backdrop-blur-sm sm:top-20 sm:right-0"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+                <Users className="h-4 w-4" />
+              </span>
+              <div className="leading-tight">
+                <div className="font-mono-tabular text-sm font-bold text-[#090A0E]">
+                  10M+
+                </div>
+                <div className="text-[11px] text-[#525866]">People Reached</div>
+              </div>
+            </motion.div>
+
+            {/* Bottom Dark Glass Bar */}
+            <div className="relative z-20 -mt-6 mx-auto flex max-w-[440px] items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#090A0E]/92 px-4 py-3 text-white shadow-[0_22px_48px_-14px_rgba(9,10,14,0.45)] backdrop-blur-md">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E00000] text-white">
+                  <Zap className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-semibold">
+                    Launch in days, not quarters.
                   </div>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#8B919A] transition group-hover:translate-x-0.5 group-hover:text-ns-accent-soft" />
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-4 flex items-center justify-between border border-white/10 bg-black/65 px-4 py-3 text-xs">
-              <span className="flex items-center gap-2 text-[#D4D6DA]">
-                <Bot className="h-4 w-4 text-ns-accent-soft" />
-                <span>Websites, SEO, Ads & CRM in one studio</span>
-              </span>
+                  <div className="truncate text-xs text-[#D4D6DA]">
+                    Zero fluff · No long contracts
+                  </div>
+                </div>
+              </div>
               <Link
                 href="/work"
-                className="font-mono-tabular text-[11px] font-semibold text-ns-accent-soft hover:text-white"
+                aria-label="Explore our work"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#090A0E] transition hover:bg-[#E00000] hover:text-white"
               >
-                Client work →
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-          </TiltSpotlightCard>
+          </div>
         </div>
       </div>
     </section>

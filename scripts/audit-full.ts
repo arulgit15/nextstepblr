@@ -36,7 +36,6 @@ async function run() {
     "/terms",
     "/refund-policy",
     "/industries/b2b-saas-and-tech",
-    "/locations/bengaluru",
     "/login",
     "/sitemap.xml",
     "/robots.txt",
@@ -216,9 +215,7 @@ async function run() {
     body: JSON.stringify({ data: aboutOrig, publishNow: true }),
   });
 
-  // 3b. Contact & FAQ Page Publish & Restore + Homepage FAQ Beam check
-  const homeHtmlCheck = await (await fetch(`${BASE}/`)).text();
-  assert.ok(homeHtmlCheck.includes("/contact#faq"), "Homepage simulator must link Have questions? pill to /contact#faq");
+  // 3b. Contact & FAQ Page Publish & Restore
   const contactOrigRes = await fetch(`${BASE}/api/admin/pages/contact`, { headers: { Cookie: cookie } });
   assert.equal(contactOrigRes.status, 200);
   const contactOrig = (await contactOrigRes.json()).data;

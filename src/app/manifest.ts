@@ -12,8 +12,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     description: config.seoDefaults.defaultDescription,
     start_url: "/",
     display: "standalone",
-    background_color: normalizeHex(config.brand.backgroundColor, "#000000"),
-    theme_color: normalizeHex(config.brand.accentColor, "#FE0000"),
+    background_color: normalizeHex(config.brand.backgroundColor, "#FFFFFF"),
+    theme_color: normalizeHex(config.brand.accentColor, "#E00000"),
     icons: [
       {
         src: "/icons/icon-192.png",

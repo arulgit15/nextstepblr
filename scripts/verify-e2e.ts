@@ -28,7 +28,6 @@ async function run() {
     "/terms",
     "/refund-policy",
     "/industries/b2b-saas-and-tech",
-    "/locations/bengaluru",
     "/login",
     "/sitemap.xml",
     "/robots.txt",

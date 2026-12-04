@@ -29,20 +29,20 @@ export function SignalGridBackdrop({
         }}
       />
 
-      {/* Directional brand signal glow (no dome silhouette) */}
+      {/* Directional brand signal glow */}
       <div
-        className="absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full opacity-25 blur-[95px]"
+        className="absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full opacity-14 blur-[95px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(var(--ns-accent-rgb), 0.55) 0%, transparent 72%)",
+            "radial-gradient(circle, rgba(var(--ns-accent-rgb), 0.48) 0%, transparent 72%)",
         }}
       />
       {variant !== "radial" && (
         <div
-          className="absolute -bottom-40 left-[-8%] h-[360px] w-[540px] rounded-full opacity-15 blur-[110px]"
+          className="absolute -bottom-40 left-[-8%] h-[360px] w-[540px] rounded-full opacity-10 blur-[110px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(var(--ns-accent-rgb), 0.45) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(var(--ns-accent-rgb), 0.36) 0%, transparent 70%)",
           }}
         />
       )}

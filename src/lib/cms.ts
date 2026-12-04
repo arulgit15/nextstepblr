@@ -15,7 +15,6 @@ import type {
   LeadRecord,
   LeadStatus,
   LegalPageData,
-  LocationItem,
   MediaAsset,
   NewsletterSubscriber,
   PortfolioCategory,
@@ -1338,121 +1337,6 @@ export async function deleteIndustry(id: string) {
   db.prepare(`DELETE FROM industries WHERE id = ?`).run(id);
 }
 
-function mapLocationRow(r: Record<string, unknown>): LocationItem {
-  return {
-    id: String(r.id),
-    slug: String(r.slug),
-    city: String(r.city),
-    regionGroup: String(r.region_group || "India"),
-    headline: String(r.headline || ""),
-    description: String(r.description || ""),
-    highlights: safeParse(r.highlights, []),
-    seoTitle: String(r.seo_title || ""),
-    seoDescription: String(r.seo_description || ""),
-    status: (r.status as PublishStatus) || "published",
-    sortOrder: Number(r.sort_order || 0),
-  };
-}
-
-const listPublishedLocations = cachedPublished(
-  async () => listLocationsDirect(false),
-  ["cms-locations-published"]
-);
-
-const listLocationsCached = cache(async (includeDrafts: boolean): Promise<LocationItem[]> => {
-  return includeDrafts ? listLocationsDirect(true) : listPublishedLocations();
-});
-
-async function listLocationsDirect(includeDrafts: boolean): Promise<LocationItem[]> {
-  const sb = await getReadySupabase();
-  if (sb) {
-    let q = sb.from("locations").select("*").order("sort_order", { ascending: true });
-    if (!includeDrafts) q = q.eq("status", "published");
-    const { data, error } = await q;
-    if (error) throw new Error(error.message);
-    return (data || []).map((r) => mapLocationRow(r as Record<string, unknown>));
-  }
-
-  const db = getDb();
-  const where = includeDrafts ? "" : "WHERE status = 'published'";
-  const rows = db
-    .prepare(`SELECT * FROM locations ${where} ORDER BY sort_order ASC`)
-    .all() as Record<string, unknown>[];
-  return rows.map(mapLocationRow);
-}
-
-export async function listLocations(includeDrafts = false): Promise<LocationItem[]> {
-  return listLocationsCached(includeDrafts);
-}
-
-export async function getLocationBySlug(slug: string): Promise<LocationItem | null> {
-  const list = await listLocations(false);
-  return list.find((l) => l.slug === slug) || null;
-}
-
-export async function upsertLocation(
-  input: Omit<LocationItem, "id"> & { id?: string }
-): Promise<LocationItem> {
-  const id = input.id || `loc-${crypto.randomUUID().slice(0, 8)}`;
-  const sb = await getReadySupabase();
-  if (sb) {
-    const { error } = await sb.from("locations").upsert(
-      {
-        id,
-        slug: input.slug,
-        city: input.city,
-        region_group: input.regionGroup,
-        headline: input.headline,
-        description: input.description,
-        highlights: input.highlights,
-        seo_title: input.seoTitle,
-        seo_description: input.seoDescription,
-        status: input.status,
-        sort_order: input.sortOrder,
-      },
-      { onConflict: "id" }
-    );
-    if (error) throw new Error(error.message);
-    return { ...input, id };
-  }
-
-  const db = getDb();
-  const existing = db.prepare(`SELECT id FROM locations WHERE id = ?`).get(id);
-  const args = [
-    input.slug,
-    input.city,
-    input.regionGroup,
-    input.headline,
-    input.description,
-    JSON.stringify(input.highlights),
-    input.seoTitle,
-    input.seoDescription,
-    input.status,
-    input.sortOrder,
-  ];
-  if (existing) {
-    db.prepare(
-      `UPDATE locations SET slug = ?, city = ?, region_group = ?, headline = ?, description = ?, highlights = ?, seo_title = ?, seo_description = ?, status = ?, sort_order = ? WHERE id = ?`
-    ).run(...args, id);
-  } else {
-    db.prepare(
-      `INSERT INTO locations (id, slug, city, region_group, headline, description, highlights, seo_title, seo_description, status, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(id, ...args);
-  }
-  return { ...input, id };
-}
-
-export async function deleteLocation(id: string) {
-  const sb = await getReadySupabase();
-  if (sb) {
-    const { error } = await sb.from("locations").delete().eq("id", id);
-    if (error) throw new Error(error.message);
-    return;
-  }
-  const db = getDb();
-  db.prepare(`DELETE FROM locations WHERE id = ?`).run(id);
-}
-
 // ============================================================================
 // SEO Entries
 // ============================================================================
@@ -2360,7 +2244,6 @@ export async function createBackupSnapshot(
     teamMembers,
     pricingPlans,
     industries,
-    locations,
     seoEntries,
   ] = await Promise.all([
     getSiteConfig({ draft: true }),
@@ -2375,7 +2258,6 @@ export async function createBackupSnapshot(
     listTeamMembers(true),
     listPricingPlans(true),
     listIndustries(true),
-    listLocations(true),
     listSeoEntries(),
   ]);
 
@@ -2392,7 +2274,6 @@ export async function createBackupSnapshot(
     teamMembers,
     pricingPlans,
     industries,
-    locations,
     seoEntries,
   };
 

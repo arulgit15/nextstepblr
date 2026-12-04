@@ -32,29 +32,29 @@ export function OrbitalIconCluster({
 }) {
   return (
     <div
-      className={`relative overflow-hidden border border-white/12 bg-[#07080B] ${
+      className={`relative overflow-hidden border border-black/12 bg-[#F6F7F9] ${
         compact ? "p-5" : "p-6 sm:p-8"
       }`}
     >
       {/* Subtle radial glow tuned to site accent */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(var(--ns-accent-rgb),0.2),transparent_68%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(var(--ns-accent-rgb),0.12),transparent_68%)]"
       />
 
       {/* Concentric signal rings */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ns-accent/25"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ns-accent/30"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/10"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-black/12"
       />
 
       <div className="relative z-10 flex flex-col items-center">
-        <div className="mb-5 border border-ns-accent/45 bg-black/85 px-4 py-2 text-center shadow-[0_0_24px_rgba(var(--ns-accent-rgb),0.22)]">
-          <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+        <div className="mb-5 border border-ns-accent bg-[#090A0E] px-4 py-2 text-center shadow-[0_10px_28px_-10px_rgba(var(--ns-accent-rgb),0.3)]">
+          <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FF6B6B]">
             {centerTop}
           </div>
           <div className="mt-0.5 text-sm font-semibold text-white">
@@ -66,12 +66,12 @@ export function OrbitalIconCluster({
           {NODES.map(({ Icon, label }) => (
             <div
               key={label}
-              className="group flex items-center gap-2.5 border border-white/10 bg-black/75 px-3 py-2.5 transition duration-200 hover:border-ns-accent/70 hover:bg-[#111319]"
+              className="group flex items-center gap-2.5 border border-black/10 bg-white px-3 py-2.5 transition duration-200 hover:border-ns-accent hover:shadow-sm"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-ns-accent/40 bg-ns-accent/15 text-ns-accent-soft transition group-hover:bg-ns-accent group-hover:text-ns-accent-ink">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-ns-accent/35 bg-ns-accent/10 text-ns-accent-soft transition group-hover:bg-ns-accent group-hover:text-ns-accent-ink">
                 <Icon className="h-3.5 w-3.5" />
               </span>
-              <span className="truncate text-[11px] font-medium text-[#E4E7EC] group-hover:text-white">
+              <span className="truncate text-[11px] font-medium text-[#2E323B] group-hover:text-[#090A0E]">
                 {label}
               </span>
             </div>

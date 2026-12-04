@@ -7,7 +7,6 @@ import {
   DEFAULT_HOMEPAGE,
   DEFAULT_INDUSTRIES,
   DEFAULT_LEGAL_PAGES,
-  DEFAULT_LOCATIONS,
   DEFAULT_MEDIA_ASSETS,
   DEFAULT_PORTFOLIO_CATEGORIES,
   DEFAULT_PORTFOLIO_PROJECTS,
@@ -262,28 +261,6 @@ async function seedSupabaseIfEmpty(sb: SupabaseClient) {
         seo_description: i.seoDescription,
         status: i.status,
         sort_order: i.sortOrder,
-      })),
-      { onConflict: "id", ignoreDuplicates: true }
-    );
-  }
-
-  const { count: locCount } = await sb
-    .from("locations")
-    .select("id", { count: "exact", head: true });
-  if ((locCount ?? 0) === 0) {
-    await sb.from("locations").upsert(
-      DEFAULT_LOCATIONS.map((l) => ({
-        id: l.id,
-        slug: l.slug,
-        city: l.city,
-        region_group: l.regionGroup,
-        headline: l.headline,
-        description: l.description,
-        highlights: l.highlights,
-        seo_title: l.seoTitle,
-        seo_description: l.seoDescription,
-        status: l.status,
-        sort_order: l.sortOrder,
       })),
       { onConflict: "id", ignoreDuplicates: true }
     );

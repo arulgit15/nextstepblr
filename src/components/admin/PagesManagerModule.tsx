@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import type { AboutPageData, ContactPageData, HomepageData } from "@/types/cms";
+import { DEFAULT_HOMEPAGE } from "@/lib/default-seed";
 import {
   AdminCard,
   Field,
@@ -128,6 +129,161 @@ export function PagesManagerModule({
               value={home.hero.backgroundVideoUrl}
               onChange={(url) => setHome({ ...home, hero: { ...home.hero, backgroundVideoUrl: url } })}
             />
+          </div>
+        </AdminCard>
+
+        {/* Trusted Brands Logo Marquee */}
+        <AdminCard
+          title="1A. Trusted Brands Logo Strip (Hero Marquee)"
+          actions={
+            <button
+              type="button"
+              onClick={() => {
+                const current = home.trustedBrands || DEFAULT_HOMEPAGE.trustedBrands || [];
+                setHome({
+                  ...home,
+                  trustedBrands: [
+                    ...current,
+                    { id: `tb-${Date.now()}`, name: "New Brand", logoUrl: "" },
+                  ],
+                });
+              }}
+              className="inline-flex h-8 items-center gap-1 rounded-lg bg-zinc-800 px-3 text-xs text-white hover:bg-ns-accent hover:text-black"
+            >
+              <Plus className="h-3.5 w-3.5" /> Add Brand
+            </button>
+          }
+        >
+          <div className="space-y-4">
+            <Field label="Strip Label">
+              <input
+                className={inputCls}
+                value={home.trustedBrandsLabel ?? DEFAULT_HOMEPAGE.trustedBrandsLabel ?? "Trusted by ambitious brands"}
+                onChange={(e) => setHome({ ...home, trustedBrandsLabel: e.target.value })}
+              />
+            </Field>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {(home.trustedBrands || DEFAULT_HOMEPAGE.trustedBrands || []).map((brand, idx) => (
+                <div
+                  key={brand.id || idx}
+                  className="space-y-2.5 rounded-xl border border-zinc-800 bg-zinc-900/40 p-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <input
+                      className={`${inputCls} h-9`}
+                      placeholder="Brand name"
+                      value={brand.name}
+                      onChange={(e) => {
+                        const list = [...(home.trustedBrands || DEFAULT_HOMEPAGE.trustedBrands || [])];
+                        list[idx] = { ...brand, name: e.target.value };
+                        setHome({ ...home, trustedBrands: list });
+                      }}
+                    />
+                    <button
+                      type="button"
+                      aria-label={`Remove ${brand.name}`}
+                      onClick={() => {
+                        const list = (home.trustedBrands || DEFAULT_HOMEPAGE.trustedBrands || []).filter(
+                          (_, i) => i !== idx
+                        );
+                        setHome({ ...home, trustedBrands: list });
+                      }}
+                      className="rounded-lg border border-zinc-800 p-2 text-zinc-400 hover:border-red-500/40 hover:text-red-400"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <MediaPickerField
+                    label="Brand Logo Image (PNG/SVG/WebP)"
+                    value={brand.logoUrl || ""}
+                    onChange={(url) => {
+                      const list = [...(home.trustedBrands || DEFAULT_HOMEPAGE.trustedBrands || [])];
+                      list[idx] = { ...brand, logoUrl: url };
+                      setHome({ ...home, trustedBrands: list });
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </AdminCard>
+
+        {/* Ticker Strip & Reality Check ("Your brand isn't failing. It's stuck.") */}
+        <AdminCard title="1B. Ticker Strip &amp; Reality Check Section">
+          <div className="space-y-4">
+            <Field label="Ticker Phrases (comma-separated)">
+              <input
+                className={inputCls}
+                value={(home.tickerItems || DEFAULT_HOMEPAGE.tickerItems || []).join(", ")}
+                onChange={(e) =>
+                  setHome({
+                    ...home,
+                    tickerItems: e.target.value
+                      .split(",")
+                      .map((s) => s.trim())
+                      .filter(Boolean),
+                  })
+                }
+              />
+            </Field>
+
+            {(() => {
+              const stuck = home.stuckSection || DEFAULT_HOMEPAGE.stuckSection!;
+              const patchStuck = (patch: Partial<NonNullable<HomepageData["stuckSection"]>>) =>
+                setHome({ ...home, stuckSection: { ...stuck, ...patch } });
+              return (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <Field label="Eyebrow">
+                    <input
+                      className={inputCls}
+                      value={stuck.eyebrow}
+                      onChange={(e) => patchStuck({ eyebrow: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="Headline">
+                    <input
+                      className={inputCls}
+                      value={stuck.headline}
+                      onChange={(e) => patchStuck({ headline: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="Headline Accent (Crimson)">
+                    <input
+                      className={inputCls}
+                      value={stuck.headlineAccent}
+                      onChange={(e) => patchStuck({ headlineAccent: e.target.value })}
+                    />
+                  </Field>
+                  <Field label="Execution Loop Card Title">
+                    <input
+                      className={inputCls}
+                      value={stuck.rightCardTitle}
+                      onChange={(e) => patchStuck({ rightCardTitle: e.target.value })}
+                    />
+                  </Field>
+                  <div className="sm:col-span-2">
+                    <Field label="Problem Body">
+                      <textarea
+                        rows={2}
+                        className={textareaCls}
+                        value={stuck.problemBody}
+                        onChange={(e) => patchStuck({ problemBody: e.target.value })}
+                      />
+                    </Field>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <Field label="NextStep Solution Body">
+                      <textarea
+                        rows={2}
+                        className={textareaCls}
+                        value={stuck.solutionBody}
+                        onChange={(e) => patchStuck({ solutionBody: e.target.value })}
+                      />
+                    </Field>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </AdminCard>
 
@@ -272,6 +428,24 @@ export function PagesManagerModule({
                 />
               </Field>
             </div>
+            <Field label="CTA Label">
+              <input
+                className={inputCls}
+                value={home.launchTimeline.ctaLabel ?? "Find Your Next Step Packages"}
+                onChange={(e) =>
+                  setHome({ ...home, launchTimeline: { ...home.launchTimeline, ctaLabel: e.target.value } })
+                }
+              />
+            </Field>
+            <Field label="CTA Link">
+              <input
+                className={inputCls}
+                value={home.launchTimeline.ctaHref ?? "/services"}
+                onChange={(e) =>
+                  setHome({ ...home, launchTimeline: { ...home.launchTimeline, ctaHref: e.target.value } })
+                }
+              />
+            </Field>
           </div>
 
           <div className="mt-4 space-y-2">
@@ -337,137 +511,9 @@ export function PagesManagerModule({
           </div>
         </AdminCard>
 
-        {/* Architecture Flow & Pricing Intro */}
-        <AdminCard title="4. Service Architecture Flow & Pricing Copy">
+        {/* Pricing Section Copy */}
+        <AdminCard title="4. Pricing Section Copy">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label="Flow Hub Top / Bottom Labels">
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  className={inputCls}
-                  value={home.architectureFlow.centerTopLabel}
-                  onChange={(e) =>
-                    setHome({
-                      ...home,
-                      architectureFlow: { ...home.architectureFlow, centerTopLabel: e.target.value },
-                    })
-                  }
-                />
-                <input
-                  className={inputCls}
-                  value={home.architectureFlow.centerBottomLabel}
-                  onChange={(e) =>
-                    setHome({
-                      ...home,
-                      architectureFlow: { ...home.architectureFlow, centerBottomLabel: e.target.value },
-                    })
-                  }
-                />
-              </div>
-            </Field>
-            <Field label="Customer Panel Title & Query">
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  className={inputCls}
-                  value={home.architectureFlow.customerSeeTitle}
-                  onChange={(e) =>
-                    setHome({
-                      ...home,
-                      architectureFlow: { ...home.architectureFlow, customerSeeTitle: e.target.value },
-                    })
-                  }
-                />
-                <input
-                  className={inputCls}
-                  value={home.architectureFlow.customerSeeQuery}
-                  onChange={(e) =>
-                    setHome({
-                      ...home,
-                      architectureFlow: { ...home.architectureFlow, customerSeeQuery: e.target.value },
-                    })
-                  }
-                />
-              </div>
-            </Field>
-            <Field label="Customer Preview Brand & Rating">
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  className={inputCls}
-                  value={home.architectureFlow.customerSeeBrand}
-                  onChange={(e) =>
-                    setHome({
-                      ...home,
-                      architectureFlow: { ...home.architectureFlow, customerSeeBrand: e.target.value },
-                    })
-                  }
-                />
-                <input
-                  className={inputCls}
-                  value={home.architectureFlow.customerSeeRating}
-                  onChange={(e) =>
-                    setHome({
-                      ...home,
-                      architectureFlow: { ...home.architectureFlow, customerSeeRating: e.target.value },
-                    })
-                  }
-                />
-              </div>
-            </Field>
-            <Field label="You Get Title & Heading">
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  className={inputCls}
-                  value={home.architectureFlow.youGetTitle}
-                  onChange={(e) =>
-                    setHome({
-                      ...home,
-                      architectureFlow: { ...home.architectureFlow, youGetTitle: e.target.value },
-                    })
-                  }
-                />
-                <input
-                  className={inputCls}
-                  value={home.architectureFlow.youGetHeading}
-                  onChange={(e) =>
-                    setHome({
-                      ...home,
-                      architectureFlow: { ...home.architectureFlow, youGetHeading: e.target.value },
-                    })
-                  }
-                />
-              </div>
-            </Field>
-            <Field label="Left Architecture Nodes (one per line)">
-              <textarea
-                rows={4}
-                className={textareaCls}
-                value={home.architectureFlow.leftNodes.join("\n")}
-                onChange={(e) =>
-                  setHome({
-                    ...home,
-                    architectureFlow: {
-                      ...home.architectureFlow,
-                      leftNodes: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
-                    },
-                  })
-                }
-              />
-            </Field>
-            <Field label="Right Output Items (one per line)">
-              <textarea
-                rows={4}
-                className={textareaCls}
-                value={home.architectureFlow.youGetItems.join("\n")}
-                onChange={(e) =>
-                  setHome({
-                    ...home,
-                    architectureFlow: {
-                      ...home.architectureFlow,
-                      youGetItems: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
-                    },
-                  })
-                }
-              />
-            </Field>
             <Field label="Pricing Section Headline">
               <input
                 className={inputCls}
@@ -556,103 +602,9 @@ export function PagesManagerModule({
           </div>
         </AdminCard>
 
-        {/* AI Search Simulator & Bottom CTA */}
-        <AdminCard
-          title="6. AI Search Simulator & Bottom CTA"
-          actions={
-            <button
-              type="button"
-              onClick={() =>
-                setHome({
-                  ...home,
-                  aiSimulator: {
-                    ...home.aiSimulator,
-                    entries: [
-                      ...home.aiSimulator.entries,
-                      {
-                        id: `ai-${Date.now()}`,
-                        tabLabel: "New Topic",
-                        categoryTag: "Category",
-                        question: "How can NextStep help?",
-                        answer: "Detailed strategy answer...",
-                        highlights: ["Key benefit 1"],
-                      },
-                    ],
-                  },
-                })
-              }
-              className="inline-flex h-8 items-center gap-1 rounded-lg border border-zinc-700 px-3 text-xs text-white hover:border-ns-accent"
-            >
-              <Plus className="h-3.5 w-3.5" /> Add Prompt
-            </button>
-          }
-        >
-          <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label="Simulator Badge">
-              <input
-                className={inputCls}
-                value={home.aiSimulator.badge}
-                onChange={(e) =>
-                  setHome({ ...home, aiSimulator: { ...home.aiSimulator, badge: e.target.value } })
-                }
-              />
-            </Field>
-            <Field label="Simulator Headline">
-              <input
-                className={inputCls}
-                value={home.aiSimulator.headline}
-                onChange={(e) =>
-                  setHome({ ...home, aiSimulator: { ...home.aiSimulator, headline: e.target.value } })
-                }
-              />
-            </Field>
-            <div className="sm:col-span-2">
-              <Field label="Simulator Subheadline">
-                <input
-                  className={inputCls}
-                  value={home.aiSimulator.subheadline}
-                  onChange={(e) =>
-                    setHome({ ...home, aiSimulator: { ...home.aiSimulator, subheadline: e.target.value } })
-                  }
-                />
-              </Field>
-            </div>
-            <Field label="Simulator CTA Label">
-              <input
-                className={inputCls}
-                value={home.aiSimulator.ctaLabel}
-                onChange={(e) =>
-                  setHome({ ...home, aiSimulator: { ...home.aiSimulator, ctaLabel: e.target.value } })
-                }
-              />
-            </Field>
-            <Field label="Simulator CTA Link">
-              <input
-                className={inputCls}
-                value={home.aiSimulator.ctaHref}
-                onChange={(e) =>
-                  setHome({ ...home, aiSimulator: { ...home.aiSimulator, ctaHref: e.target.value } })
-                }
-              />
-            </Field>
-            <Field label="Questions Beam Pill Label">
-              <input
-                className={inputCls}
-                value={home.aiSimulator.questionsLabel ?? "Have questions?"}
-                onChange={(e) =>
-                  setHome({ ...home, aiSimulator: { ...home.aiSimulator, questionsLabel: e.target.value } })
-                }
-              />
-            </Field>
-            <Field label="Questions Beam Pill Link">
-              <input
-                className={inputCls}
-                value={home.aiSimulator.questionsHref ?? "/contact#faq"}
-                onChange={(e) =>
-                  setHome({ ...home, aiSimulator: { ...home.aiSimulator, questionsHref: e.target.value } })
-                }
-              />
-            </Field>
+        {/* Bottom CTA */}
+        <AdminCard title="6. Bottom CTA Section">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Bottom CTA Headline">
               <input
                 className={inputCls}
@@ -689,79 +641,6 @@ export function PagesManagerModule({
                 }
               />
             </Field>
-          </div>
-          <div className="space-y-3">
-            {home.aiSimulator.entries.map((entry, idx) => (
-              <div key={entry.id} className="space-y-2 rounded-xl border border-zinc-800 p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="grid flex-1 grid-cols-3 gap-2">
-                    <input
-                      className={inputCls}
-                      placeholder="Tab label"
-                      value={entry.tabLabel}
-                      onChange={(e) => {
-                        const next = [...home.aiSimulator.entries];
-                        next[idx] = { ...entry, tabLabel: e.target.value };
-                        setHome({ ...home, aiSimulator: { ...home.aiSimulator, entries: next } });
-                      }}
-                    />
-                    <input
-                      className={inputCls}
-                      placeholder="Category tag"
-                      value={entry.categoryTag}
-                      onChange={(e) => {
-                        const next = [...home.aiSimulator.entries];
-                        next[idx] = { ...entry, categoryTag: e.target.value };
-                        setHome({ ...home, aiSimulator: { ...home.aiSimulator, entries: next } });
-                      }}
-                    />
-                    <input
-                      className={inputCls}
-                      placeholder="Question"
-                      value={entry.question}
-                      onChange={(e) => {
-                        const next = [...home.aiSimulator.entries];
-                        next[idx] = { ...entry, question: e.target.value };
-                        setHome({ ...home, aiSimulator: { ...home.aiSimulator, entries: next } });
-                      }}
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const next = home.aiSimulator.entries.filter((_, i) => i !== idx);
-                      setHome({ ...home, aiSimulator: { ...home.aiSimulator, entries: next } });
-                    }}
-                    className="p-2 text-zinc-400 hover:text-red-400"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                </div>
-                <textarea
-                  rows={2}
-                  className={textareaCls}
-                  value={entry.answer}
-                  onChange={(e) => {
-                    const next = [...home.aiSimulator.entries];
-                    next[idx] = { ...entry, answer: e.target.value };
-                    setHome({ ...home, aiSimulator: { ...home.aiSimulator, entries: next } });
-                  }}
-                />
-                <input
-                  className={inputCls}
-                  placeholder="Highlight pills (comma-separated)"
-                  value={entry.highlights.join(", ")}
-                  onChange={(e) => {
-                    const next = [...home.aiSimulator.entries];
-                    next[idx] = {
-                      ...entry,
-                      highlights: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
-                    };
-                    setHome({ ...home, aiSimulator: { ...home.aiSimulator, entries: next } });
-                  }}
-                />
-              </div>
-            ))}
           </div>
         </AdminCard>
       </div>

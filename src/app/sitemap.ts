@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { listBlogPosts, listIndustries, listLocations, listServices } from "@/lib/cms";
+import { listBlogPosts, listIndustries, listServices } from "@/lib/cms";
 import { getSiteBaseUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -7,10 +7,9 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteBaseUrl();
   const now = new Date();
-  const [services, industries, locations, blogPosts] = await Promise.all([
+  const [services, industries, blogPosts] = await Promise.all([
     listServices(false),
     listIndustries(false),
-    listLocations(false),
     listBlogPosts(false),
   ]);
 
@@ -53,18 +52,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.65,
   }));
 
-  const locationRoutes = locations.map((l) => ({
-    url: `${baseUrl}/locations/${l.slug}`,
-    lastModified: now,
-    changeFrequency: "monthly" as const,
-    priority: 0.65,
-  }));
-
   return [
     ...staticRoutes,
     ...blogRoutes,
     ...serviceRoutes,
     ...industryRoutes,
-    ...locationRoutes,
   ];
 }

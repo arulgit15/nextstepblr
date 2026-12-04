@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Copy, Pencil, Plus, RefreshCw, Save, Search, Trash2, Upload } from "lucide-react";
-import type { IndustryItem, LocationItem, MediaAsset, SeoEntry } from "@/types/cms";
+import type { IndustryItem, MediaAsset, SeoEntry } from "@/types/cms";
 import { formatBytes, slugify } from "@/lib/utils";
 import {
   AdminCard,
@@ -33,15 +33,11 @@ export function MediaAndSeoModule({
   // SEO state
   const [seoEntries, setSeoEntries] = useState<SeoEntry[]>([]);
   const [industries, setIndustries] = useState<IndustryItem[]>([]);
-  const [locations, setLocations] = useState<LocationItem[]>([]);
   const [editSeo, setEditSeo] = useState<SeoEntry | null>(null);
   const [delSeo, setDelSeo] = useState<SeoEntry | null>(null);
   const [newIndName, setNewIndName] = useState("");
   const [editIndustry, setEditIndustry] = useState<IndustryItem | null>(null);
   const [delIndustry, setDelIndustry] = useState<IndustryItem | null>(null);
-  const [newLocCity, setNewLocCity] = useState("");
-  const [editLocation, setEditLocation] = useState<LocationItem | null>(null);
-  const [delLocation, setDelLocation] = useState<LocationItem | null>(null);
 
   async function loadMedia() {
     const res = await fetch(`/api/admin/media?folder=${folderFilter}`);
@@ -54,7 +50,6 @@ export function MediaAndSeoModule({
       const d = await res.json();
       setSeoEntries(d.seoEntries || []);
       setIndustries(d.industries || []);
-      setLocations(d.locations || []);
     }
   }
 
@@ -672,177 +667,6 @@ export function MediaAndSeoModule({
             </button>
           </form>
         </AdminCard>
-
-        <AdminCard title="Programmatic Location Pages (/locations/[slug])">
-          {editLocation && (
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                const res = await fetch("/api/admin/seo", {
-                  method: "PUT",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    kind: "location",
-                    data: { ...editLocation, slug: slugify(editLocation.slug || editLocation.city) },
-                  }),
-                });
-                if (res.ok) {
-                  setEditLocation(null);
-                  notify("success", "Location page updated.");
-                  loadSeo();
-                } else notify("error", "Failed to save location.");
-              }}
-              className="mb-4 space-y-2.5 rounded-xl border border-ns-accent/30 bg-zinc-900/50 p-3"
-            >
-              <div className="grid grid-cols-3 gap-2">
-                <input
-                  required
-                  className={inputCls}
-                  placeholder="City"
-                  value={editLocation.city}
-                  onChange={(e) => setEditLocation({ ...editLocation, city: e.target.value })}
-                />
-                <input
-                  required
-                  className={inputCls}
-                  placeholder="slug"
-                  value={editLocation.slug}
-                  onChange={(e) => setEditLocation({ ...editLocation, slug: slugify(e.target.value) })}
-                />
-                <input
-                  className={inputCls}
-                  placeholder="Region (e.g. India)"
-                  value={editLocation.regionGroup}
-                  onChange={(e) => setEditLocation({ ...editLocation, regionGroup: e.target.value })}
-                />
-              </div>
-              <input
-                className={inputCls}
-                placeholder="Headline"
-                value={editLocation.headline}
-                onChange={(e) => setEditLocation({ ...editLocation, headline: e.target.value })}
-              />
-              <textarea
-                rows={2}
-                className={textareaCls}
-                placeholder="Description"
-                value={editLocation.description}
-                onChange={(e) => setEditLocation({ ...editLocation, description: e.target.value })}
-              />
-              <input
-                className={inputCls}
-                placeholder="Highlights (comma-separated)"
-                value={editLocation.highlights.join(", ")}
-                onChange={(e) =>
-                  setEditLocation({
-                    ...editLocation,
-                    highlights: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
-                  })
-                }
-              />
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  className={inputCls}
-                  placeholder="SEO Title"
-                  value={editLocation.seoTitle}
-                  onChange={(e) => setEditLocation({ ...editLocation, seoTitle: e.target.value })}
-                />
-                <select
-                  className={inputCls}
-                  value={editLocation.status}
-                  onChange={(e) =>
-                    setEditLocation({ ...editLocation, status: e.target.value as "published" | "draft" })
-                  }
-                >
-                  <option value="published">Published</option>
-                  <option value="draft">Draft</option>
-                </select>
-              </div>
-              <div className="flex gap-2">
-                <button type="submit" className="h-8 rounded-lg bg-ns-accent px-3 text-xs font-semibold text-black">
-                  Save Location
-                </button>
-                <button type="button" onClick={() => setEditLocation(null)} className="h-8 rounded-lg border border-zinc-700 px-3 text-xs text-zinc-300">
-                  Cancel
-                </button>
-              </div>
-            </form>
-          )}
-          <div className="mb-4 space-y-2">
-            {locations.map((loc) => (
-              <div
-                key={loc.id}
-                className="flex items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-zinc-900/40 px-3 py-2 text-xs"
-              >
-                <div className="min-w-0">
-                  <div className="truncate font-medium text-white">{loc.city}</div>
-                  <div className="font-mono text-[10px] text-zinc-500">
-                    /locations/{loc.slug} · {loc.status}
-                  </div>
-                </div>
-                <div className="flex shrink-0 items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setEditLocation(loc)}
-                    className="rounded border border-zinc-700 px-2 py-1 text-[11px] text-white hover:border-ns-accent"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    type="button"
-                    aria-label={`Delete location ${loc.city}`}
-                    onClick={() => setDelLocation(loc)}
-                    className="rounded border border-zinc-800 p-1 text-zinc-400 hover:text-red-400"
-                  >
-                    <Trash2 className="h-3 w-3" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (!newLocCity.trim()) return;
-              await fetch("/api/admin/seo", {
-                method: "PUT",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  kind: "location",
-                  data: {
-                    slug: slugify(newLocCity),
-                    city: newLocCity.trim(),
-                    regionGroup: "Global",
-                    headline: `Digital Growth Studio for ${newLocCity.trim()}`,
-                    description: `NextStep partners with ambitious brands in ${newLocCity.trim()} across brand, web, SEO, and paid media.`,
-                    highlights: ["Dedicated strategy pod", "Technical SEO", "Conversion engineering"],
-                    seoTitle: `Digital Agency in ${newLocCity.trim()} | NextStep`,
-                    seoDescription: `Brand & performance marketing in ${newLocCity.trim()}.`,
-                    status: "published",
-                    sortOrder: locations.length + 1,
-                  },
-                }),
-              });
-              setNewLocCity("");
-              notify("success", "Location page published.");
-              loadSeo();
-            }}
-            className="flex gap-2"
-          >
-            <input
-              className={inputCls}
-              placeholder="Add city (e.g. Pune)..."
-              value={newLocCity}
-              onChange={(e) => setNewLocCity(e.target.value)}
-            />
-            <button
-              type="submit"
-              className="h-10 shrink-0 rounded-lg bg-white px-3 text-xs font-semibold text-black hover:bg-ns-accent"
-            >
-              Add
-            </button>
-          </form>
-        </AdminCard>
       </div>
 
       <ConfirmDialog
@@ -870,19 +694,6 @@ export function MediaAndSeoModule({
           loadSeo();
         }}
         onCancel={() => setDelIndustry(null)}
-      />
-      <ConfirmDialog
-        open={Boolean(delLocation)}
-        title="Delete Location Page"
-        message={`Permanently delete location "${delLocation?.city}"?`}
-        onConfirm={async () => {
-          if (!delLocation) return;
-          await fetch(`/api/admin/seo?id=${delLocation.id}&kind=location`, { method: "DELETE" });
-          setDelLocation(null);
-          notify("success", "Location deleted.");
-          loadSeo();
-        }}
-        onCancel={() => setDelLocation(null)}
       />
     </div>
   );

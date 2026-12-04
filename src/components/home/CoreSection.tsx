@@ -1,35 +1,43 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Compass, LineChart, Minus, Plus, ShieldCheck, Zap } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Compass, LineChart, Map, Rocket } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
-import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 import { KineticCounter } from "@/components/motion/KineticCounter";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 
-const PILLAR_ICONS = [Compass, Zap, LineChart, ShieldCheck];
+const PILLAR_ICONS = [Compass, Map, Rocket, LineChart];
 
 export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
-  const [activeIdx, setActiveIdx] = useState<number>(0);
-  const prefersReduced = useReducedMotion();
+  const [activeIdx, setActiveIdx] = useState<number>(3);
 
   return (
-    <section className="relative overflow-hidden border-b border-white/[0.08] bg-[var(--ns-bg)]/78 py-20 sm:py-28">
-      <SectionAtmosphere texture="diagonal" glow="bottom-left" horizonTop intensity="subtle" />
-      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-8">
+    <section
+      id="how-we-work"
+      className="relative overflow-hidden border-b border-black/[0.08] bg-[var(--ns-bg)] py-20 sm:py-28"
+    >
+      <SectionAtmosphere
+        texture="diagonal"
+        glow="bottom-left"
+        horizonTop
+        intensity="subtle"
+      />
+      <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-8">
         <Reveal className="mb-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
-              {data.eyebrow}
+            <span className="inline-flex items-center gap-2.5 border border-ns-accent/35 bg-[#090A0E] px-4 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_6px_18px_-8px_rgba(224,0,0,0.4)] sm:text-[13px]">
+              <span className="h-2 w-2 bg-ns-accent" />
+              <span>{data.eyebrow}</span>
             </span>
-            <h2 className="mt-2.5 text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
+            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#090A0E] sm:text-5xl">
               {data.headline}
             </h2>
           </div>
 
-          <div className="flex items-center justify-between gap-4 border border-white/10 bg-[#0A0B0E] p-3.5 lg:col-span-5">
-            <div className="h-14 w-24 shrink-0 overflow-hidden border border-white/10 bg-black">
+          <div className="flex items-center justify-between gap-4 border border-black/12 bg-[#F6F7F9] p-3.5 lg:col-span-5">
+            <div className="h-14 w-24 shrink-0 overflow-hidden border border-black/15 bg-[#090A0E]">
               <img
                 src="/images/studio-craft.webp"
                 alt=""
@@ -39,90 +47,88 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-110"
               />
             </div>
-            <div className="min-w-0 flex-1 font-mono-tabular text-[11px] text-[#9CA3AF]">
-              <div className="text-white font-semibold">
-                01 — 0<KineticCounter value={`${data.pillars.length}`} /> Core Standards
+            <div className="min-w-0 flex-1 font-mono-tabular text-[11px] text-[#525866]">
+              <div className="font-semibold text-[#090A0E]">
+                01 — 0<KineticCounter value={`${data.pillars.length}`} /> Step Cadence
               </div>
-              <div className="mt-0.5 truncate">Practical principles we follow daily</div>
+              <div className="mt-0.5 truncate">
+                Live dashboard &amp; weekly plain-English updates
+              </div>
             </div>
+            <Link
+              href="/contact"
+              className="hidden shrink-0 border border-black/15 bg-white px-3 py-2 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#090A0E] transition hover:border-ns-accent hover:text-ns-accent-soft sm:inline-flex"
+            >
+              Start →
+            </Link>
           </div>
         </Reveal>
 
-        {/* Interactive Expanding Manifesto Rows (Distinct from 4-col grids) */}
-        <div className="divide-y divide-white/12 border-y border-white/12">
+        {/* Visible 4-Stage Execution Stepper Grid */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {data.pillars.map((pillar, idx) => {
-            const open = activeIdx === idx;
+            const StepIcon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
+            const isActive = activeIdx === idx;
+
             return (
-              <div
+              <button
                 key={pillar.number}
+                type="button"
                 onMouseEnter={() => setActiveIdx(idx)}
-                className={`relative transition-colors ${
-                  open ? "bg-white/[0.03]" : "hover:bg-white/[0.015]"
+                onClick={() => setActiveIdx(idx)}
+                className={`relative flex flex-col justify-between border p-6 text-left transition-all duration-300 sm:p-7 ${
+                  isActive
+                    ? "border-ns-accent bg-[#090A0E] text-white shadow-[0_22px_48px_-24px_rgba(9,10,14,0.45)]"
+                    : "border-black/12 bg-white text-[#090A0E] hover:border-ns-accent/65"
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-y-0 left-0 w-[3px] bg-ns-accent transition-transform duration-300 origin-top ${
-                    open ? "scale-y-100" : "scale-y-0"
-                  }`}
-                />
-
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  onClick={() => setActiveIdx(open ? -1 : idx)}
-                  className="flex w-full items-center justify-between gap-6 px-4 py-6 text-left sm:px-6 sm:py-7"
-                >
-                  <div className="flex items-center gap-5 sm:gap-8">
-                    <span className="font-mono-tabular text-xs font-semibold text-ns-accent-soft sm:text-sm">
-                      {pillar.number}
-                    </span>
-                    <h3 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-                      {pillar.title}
-                    </h3>
-                  </div>
-
-                  <div className="flex items-center gap-5">
-                    {(() => {
-                      const RowIcon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
-                      return (
-                        <RowIcon className="hidden h-4 w-4 text-ns-accent-soft sm:inline" />
-                      );
-                    })()}
+                <div className="w-full">
+                  <div className="flex items-center justify-between border-b border-current/10 pb-4">
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center border transition ${
-                        open
-                          ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
-                          : "border-white/15 bg-black text-white"
+                      className={`font-mono-tabular text-xs font-semibold ${
+                        isActive ? "text-[#FF6B6B]" : "text-ns-accent-soft"
                       }`}
                     >
-                      {open ? (
-                        <Minus className="h-4 w-4" />
-                      ) : (
-                        <Plus className="h-4 w-4" />
-                      )}
+                      {pillar.number}
+                    </span>
+                    <span
+                      className={`flex h-9 w-9 items-center justify-center border transition ${
+                        isActive
+                          ? "border-ns-accent bg-ns-accent text-white"
+                          : "border-black/12 bg-[#F6F7F9] text-ns-accent-soft"
+                      }`}
+                    >
+                      <StepIcon className="h-4 w-4" />
                     </span>
                   </div>
-                </button>
 
-                <AnimatePresence initial={false}>
-                  {open && (
-                    <motion.div
-                      initial={
-                        prefersReduced ? false : { height: 0, opacity: 0 }
-                      }
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: NS_EASE }}
-                      className="overflow-hidden"
-                    >
-                      <p className="max-w-[66ch] px-4 pb-7 text-sm leading-relaxed text-[#B5BAC2] sm:pl-20 sm:pr-12 sm:text-base">
-                        {pillar.description}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                  <h3
+                    className={`mt-5 text-2xl font-semibold tracking-tight ${
+                      isActive ? "text-white" : "text-[#090A0E]"
+                    }`}
+                  >
+                    {pillar.title}
+                  </h3>
+                  <p
+                    className={`mt-3 text-sm leading-relaxed ${
+                      isActive ? "text-[#D4D6DA]" : "text-[#454A57]"
+                    }`}
+                  >
+                    {pillar.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 flex w-full items-center justify-between pt-3 font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.16em]">
+                  <span className={isActive ? "text-[#FF6B6B]" : "text-[#525866]"}>
+                    Phase {pillar.number}
+                  </span>
+                  <ArrowRight
+                    className={`h-3.5 w-3.5 transition-transform ${
+                      isActive ? "translate-x-0.5 text-[#FF6B6B]" : "text-black/30"
+                    }`}
+                  />
+                </div>
+              </button>
             );
           })}
         </div>

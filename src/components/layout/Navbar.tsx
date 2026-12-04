@@ -55,13 +55,13 @@ export function Navbar({
   return (
     <>
       {config.announcementBar.enabled && (
-        <div className="relative z-40 border-b border-ns-accent/30 bg-[#0A0B0D] px-4 py-2 text-center text-xs text-[#E4E7EC]">
+        <div className="relative z-40 border-b border-ns-accent/40 bg-[#090A0E] px-4 py-2 text-center text-xs text-white">
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-ns-accent align-middle" />
           <span>{config.announcementBar.text}</span>
           {config.announcementBar.ctaLabel && (
             <Link
               href={config.announcementBar.ctaHref || "/contact"}
-              className="ml-2 font-semibold text-ns-accent-soft underline underline-offset-4 hover:text-white"
+              className="ml-2 font-semibold text-white underline decoration-ns-accent underline-offset-4 hover:text-ns-accent"
             >
               {config.announcementBar.ctaLabel}
             </Link>
@@ -72,13 +72,13 @@ export function Navbar({
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/10 bg-[#050507]/90 py-2.5 backdrop-blur-xl"
-            : "border-b border-white/[0.06] bg-[var(--ns-bg)]/70 py-3.5 backdrop-blur-md"
+            ? "border-b border-white/12 bg-[#090A0E]/95 py-2.5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+            : "border-b border-white/[0.08] bg-[#090A0E] py-3.5"
         }`}
         onMouseLeave={() => setMegaOpen(false)}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 sm:px-8">
-          {/* Left: Logo + Status Dot */}
+          {/* Left: Logo on Black Navbar */}
           <Link
             href="/"
             className="group flex h-11 items-center gap-3 pr-2 transition"
@@ -90,16 +90,19 @@ export function Navbar({
               width={122}
               height={56}
               priority
+              surface="dark"
               className="h-8 w-auto max-w-[150px] object-contain sm:h-9"
             />
           </Link>
 
-          {/* Center-Right: Architectural Numbered Hairline Navigation (Desktop) */}
+          {/* Center-Right: Architectural Hairline Navigation (Desktop) */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center divide-x divide-white/[0.08] border border-white/[0.08] bg-white/[0.02] md:flex"
+            className="hidden items-center divide-x divide-white/10 border border-white/12 bg-white/[0.03] md:flex"
           >
-            {config.navigation.items.map((item, idx) => {
+            {config.navigation.items
+              .filter((item) => item.href !== "/team")
+              .map((item) => {
               const isServices = item.href === "/services";
               const isActive =
                 pathname === item.href ||
@@ -114,15 +117,15 @@ export function Navbar({
                     href={item.href}
                     className={`group relative inline-flex h-10 items-center gap-1.5 px-2.5 text-xs font-medium tracking-tight transition-colors lg:gap-2 lg:px-4 ${
                       isActive || (isServices && megaOpen)
-                        ? "bg-white/[0.06] text-white"
-                        : "text-[#B5BAC2] hover:bg-white/[0.03] hover:text-white"
+                        ? "bg-white/[0.08] font-semibold text-white"
+                        : "text-[#D4D6DA] hover:bg-white/[0.05] hover:text-white"
                     }`}
                   >
                     <span>{item.label}</span>
                     {isServices && (
                       <ChevronDown
-                        className={`h-3 w-3 text-[#8B919A] transition-transform duration-200 ${
-                          megaOpen ? "rotate-180 text-ns-accent-soft" : ""
+                        className={`h-3 w-3 text-[#9CA3AF] transition-transform duration-200 ${
+                          megaOpen ? "rotate-180 text-[#FF6B6B]" : ""
                         }`}
                       />
                     )}
@@ -144,7 +147,7 @@ export function Navbar({
             <button
               type="button"
               onClick={onOpenModal}
-              className="group inline-flex h-10 items-center gap-2.5 border border-ns-accent/70 bg-ns-accent px-5 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:bg-white hover:border-white hover:text-black active:scale-[0.98]"
+              className="group inline-flex h-10 items-center gap-2.5 border border-ns-accent bg-ns-accent px-5 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-[#090A0E] active:scale-[0.98]"
             >
               <span>{config.navigation.ctaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -156,7 +159,7 @@ export function Navbar({
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="flex h-11 w-11 items-center justify-center border border-white/15 bg-white/[0.04] text-white transition hover:border-ns-accent/60 md:hidden"
+            className="flex h-11 w-11 items-center justify-center border border-white/15 bg-white/[0.05] text-white transition hover:border-ns-accent md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -165,12 +168,12 @@ export function Navbar({
         {/* Full-Width Architectural Command Mega-Menu */}
         {megaOpen && (
           <div className="mx-auto mt-3 hidden max-w-[1120px] px-4 md:block sm:px-8">
-            <div className="ns-panel grid grid-cols-12 overflow-hidden">
-              <div className="col-span-4 flex flex-col justify-between border-r border-white/10 bg-black/50 p-6">
+            <div className="grid grid-cols-12 overflow-hidden border border-white/15 bg-[#090A0E] text-white shadow-2xl">
+              <div className="col-span-4 flex flex-col justify-between border-r border-white/10 bg-[#111318] p-6">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 bg-ns-accent" />
-                    <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+                    <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FF6B6B]">
                       Studio Capabilities
                     </span>
                   </div>
@@ -180,14 +183,14 @@ export function Navbar({
                   <p className="mt-2 text-xs leading-relaxed text-[#A3A7AD]">
                     {config.navigation.megaMenuSubtitle}
                   </p>
-                  <div className="mt-6 flex flex-col divide-y divide-white/[0.08] border border-white/[0.08] text-xs">
+                  <div className="mt-6 flex flex-col divide-y divide-white/[0.08] border border-white/[0.08] bg-[#090A0E] text-xs">
                     <Link
                       href="/services"
                       onClick={() => setMegaOpen(false)}
-                      className="flex items-center justify-between px-3.5 py-2.5 text-white transition hover:bg-white/[0.05]"
+                      className="flex items-center justify-between px-3.5 py-2.5 font-medium text-white transition hover:bg-white/[0.05]"
                     >
                       <span>Explore all services</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-ns-accent-soft" />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#FF6B6B]" />
                     </Link>
                     <Link
                       href="/work"
@@ -195,7 +198,7 @@ export function Navbar({
                       className="flex items-center justify-between px-3.5 py-2.5 text-[#D4D6DA] transition hover:bg-white/[0.05] hover:text-white"
                     >
                       <span>Case studies &amp; pipeline results</span>
-                      <ArrowRight className="h-3.5 w-3.5 text-[#8B919A]" />
+                      <ArrowRight className="h-3.5 w-3.5 text-[#9CA3AF]" />
                     </Link>
                     <button
                       type="button"
@@ -203,14 +206,14 @@ export function Navbar({
                         setMegaOpen(false);
                         onOpenModal();
                       }}
-                      className="flex items-center justify-between bg-ns-accent/10 px-3.5 py-2.5 text-left font-semibold text-ns-accent-soft transition hover:bg-ns-accent hover:text-ns-accent-ink"
+                      className="flex items-center justify-between bg-ns-accent/15 px-3.5 py-2.5 text-left font-semibold text-[#FF6B6B] transition hover:bg-ns-accent hover:text-white"
                     >
                       <span>Request free growth audit</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 </div>
-                <p className="mt-5 font-mono-tabular text-[11px] text-[#8B919A]">
+                <p className="mt-5 font-mono-tabular text-[11px] text-[#9CA3AF]">
                   {config.contact.replySlaText}
                 </p>
               </div>
@@ -226,12 +229,12 @@ export function Navbar({
                       className="group relative flex items-start gap-3.5 p-5 transition hover:bg-white/[0.04]"
                     >
                       <span className="absolute inset-y-0 left-0 w-[2px] scale-y-0 bg-ns-accent transition-transform duration-200 origin-top group-hover:scale-y-100" />
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/12 bg-black text-ns-accent-soft transition group-hover:border-ns-accent/60">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-[#111318] text-[#FF6B6B] transition group-hover:border-ns-accent group-hover:bg-ns-accent group-hover:text-white">
                         <IconComp className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                          <span className="font-mono-tabular text-[10px] text-[#8B919A]">
+                          <span className="font-mono-tabular text-[10px] text-[#9CA3AF]">
                             0{idx + 1}
                           </span>
                           <span className="truncate">{cat.name}</span>
@@ -250,32 +253,31 @@ export function Navbar({
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="mx-4 mt-3 border border-white/15 bg-[#08090B]/95 p-5 backdrop-blur-xl md:hidden">
+          <div className="mx-4 mt-3 border border-white/15 bg-[#090A0E]/98 p-5 shadow-2xl backdrop-blur-xl md:hidden">
             <div className="flex flex-col divide-y divide-white/[0.08] border border-white/[0.08]">
-              {config.navigation.items.map((item, idx) => (
+              {config.navigation.items
+                .filter((item) => item.href !== "/team")
+                .map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex h-12 items-center justify-between px-3.5 text-sm font-medium text-white hover:bg-white/[0.04]"
+                  className="flex h-12 items-center justify-between px-3.5 text-sm font-medium text-white hover:bg-white/[0.05]"
                 >
                   <span>{item.label}</span>
-                  <ArrowRight className="h-4 w-4 text-[#8B919A]" />
+                  <ArrowRight className="h-4 w-4 text-[#9CA3AF]" />
                 </Link>
               ))}
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="flex h-12 items-center justify-between px-3.5 text-sm font-medium text-[#D4D6DA] hover:bg-white/[0.04]"
-              >
-                <span className="flex items-center gap-3">
-                  <span className="font-mono-tabular text-[11px] text-ns-accent-soft">
-                    0{config.navigation.items.length + 1}
-                  </span>
+              {!config.navigation.items.some((i) => i.href === "/contact") && (
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex h-12 items-center justify-between px-3.5 text-sm font-medium text-[#D4D6DA] hover:bg-white/[0.05]"
+                >
                   <span>Contact</span>
-                </span>
-                <ArrowRight className="h-4 w-4 text-[#8B919A]" />
-              </Link>
+                  <ArrowRight className="h-4 w-4 text-[#9CA3AF]" />
+                </Link>
+              )}
             </div>
             <button
               type="button"
@@ -283,7 +285,7 @@ export function Navbar({
                 setMobileOpen(false);
                 onOpenModal();
               }}
-              className="mt-4 flex h-12 w-full items-center justify-center gap-2 bg-ns-accent text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink"
+              className="mt-4 flex h-12 w-full items-center justify-center gap-2 bg-ns-accent text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink hover:bg-white hover:text-[#090A0E]"
             >
               <span>{config.navigation.ctaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />
