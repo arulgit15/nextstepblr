@@ -10,12 +10,12 @@ import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 
 function getPreviewImage(category: string): string {
   const lc = category.toLowerCase();
-  if (lc.includes("brand") || lc.includes("design")) return "/images/work-brand.webp";
+  if (lc.includes("brand") || lc.includes("design")) return "/images/about-formula-character.webp";
   if (lc.includes("ui") || lc.includes("tech") || lc.includes("ai") || lc.includes("crm"))
-    return "/images/work-fintech.webp";
+    return "/images/services-ecosystem-character.webp";
   if (lc.includes("ugc") || lc.includes("social") || lc.includes("content"))
-    return "/images/work-d2c.webp";
-  return "/images/work-saas.webp";
+    return "/images/hero-spotlight-character.webp";
+  return "/images/about-rulebook-character.webp";
 }
 
 export function ServicesMosaic({
@@ -57,14 +57,14 @@ export function ServicesMosaic({
                 className="ns-panel group flex items-center justify-between gap-4 p-4 transition hover:border-ns-accent"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="relative h-14 w-20 shrink-0 overflow-hidden border border-black/15 bg-[#090A0E]">
+                  <div className="relative h-14 w-20 shrink-0 overflow-hidden border border-black/12 bg-white p-1">
                     <img
                       src={getPreviewImage(focusedTile.category)}
                       alt=""
                       width={160}
                       height={100}
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="min-w-0">

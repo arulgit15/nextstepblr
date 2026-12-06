@@ -24,11 +24,11 @@ function slugifyHeading(text: string): string {
 function renderInlineMarkdown(raw: string): string {
   let out = escapeHtml(raw);
   // Inline code
-  out = out.replace(/`([^`]+)`/g, '<code class="rounded bg-white/10 px-1.5 py-0.5 font-mono-tabular text-[0.88em] text-ns-accent-soft">$1</code>');
+  out = out.replace(/`([^`]+)`/g, '<code class="rounded border border-black/10 bg-[#F6F7F9] px-1.5 py-0.5 font-mono-tabular text-[0.88em] text-[#090A0E]">$1</code>');
   // Bold
-  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-white">$1</strong>');
+  out = out.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-[#090A0E]">$1</strong>');
   // Italic
-  out = out.replace(/\*([^*]+)\*/g, '<em class="italic text-[#E4E7EC]">$1</em>');
+  out = out.replace(/\*([^*]+)\*/g, '<em class="italic text-[#3B404C]">$1</em>');
   // Links [label](url) - allow relative paths & http(s)
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) => {
     const cleanHref = href.trim();
@@ -38,7 +38,7 @@ function renderInlineMarkdown(raw: string): string {
         : "#";
     const isExternal = /^https?:\/\//i.test(safeUrl);
     const rel = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
-    return `<a href="${escapeHtml(safeUrl)}"${rel} class="font-medium text-ns-accent-soft underline decoration-ns-accent/50 underline-offset-4 hover:text-white">${label}</a>`;
+    return `<a href="${escapeHtml(safeUrl)}"${rel} class="font-medium text-[#C60000] underline decoration-[#C60000]/45 underline-offset-4 hover:text-[#090A0E]">${label}</a>`;
   });
   return out;
 }
@@ -56,7 +56,7 @@ export function renderArticleMarkdown(markdown: string): {
   function flushParagraph() {
     if (paraLines.length > 0) {
       blocks.push(
-        `<p class="mt-4 text-sm leading-relaxed text-[#D4D6DA] sm:text-base sm:leading-7">${renderInlineMarkdown(
+        `<p class="mt-4 text-sm leading-relaxed text-[#2E323B] sm:text-base sm:leading-7">${renderInlineMarkdown(
           paraLines.join(" ")
         )}</p>`
       );
@@ -67,8 +67,8 @@ export function renderArticleMarkdown(markdown: string): {
   function flushList() {
     if (listItems.length > 0) {
       blocks.push(
-        `<ul class="mt-4 space-y-2 border-l border-ns-accent/40 pl-5 text-sm leading-relaxed text-[#D4D6DA] sm:text-base">${listItems
-          .map((li) => `<li class="list-disc marker:text-ns-accent">${renderInlineMarkdown(li)}</li>`)
+        `<ul class="mt-4 space-y-2 border-l-2 border-[#C60000]/40 pl-5 text-sm leading-relaxed text-[#2E323B] sm:text-base">${listItems
+          .map((li) => `<li class="list-disc text-[#2E323B] marker:text-[#C60000]">${renderInlineMarkdown(li)}</li>`)
           .join("")}</ul>`
       );
       listItems = [];
@@ -91,7 +91,7 @@ export function renderArticleMarkdown(markdown: string): {
       const id = slugifyHeading(text) || `section-${headings.length + 1}`;
       headings.push({ id, level: 2, text });
       blocks.push(
-        `<h2 id="${escapeHtml(id)}" class="scroll-mt-28 mt-10 text-2xl font-semibold tracking-tight text-white sm:text-3xl">${renderInlineMarkdown(
+        `<h2 id="${escapeHtml(id)}" class="scroll-mt-28 mt-10 text-2xl font-semibold tracking-tight text-[#090A0E] sm:text-3xl">${renderInlineMarkdown(
           text
         )}</h2>`
       );
@@ -106,7 +106,7 @@ export function renderArticleMarkdown(markdown: string): {
       const id = slugifyHeading(text) || `sub-${headings.length + 1}`;
       headings.push({ id, level: 3, text });
       blocks.push(
-        `<h3 id="${escapeHtml(id)}" class="scroll-mt-28 mt-7 text-xl font-semibold text-white">${renderInlineMarkdown(
+        `<h3 id="${escapeHtml(id)}" class="scroll-mt-28 mt-7 text-xl font-semibold text-[#090A0E]">${renderInlineMarkdown(
           text
         )}</h3>`
       );
@@ -118,7 +118,7 @@ export function renderArticleMarkdown(markdown: string): {
       flushParagraph();
       flushList();
       blocks.push(
-        `<blockquote class="mt-6 border-l-2 border-ns-accent bg-white/[0.03] px-5 py-4 font-editorial text-lg italic text-white">${renderInlineMarkdown(
+        `<blockquote class="mt-6 border-l-3 border-[#C60000] bg-[#F6F7F9] px-5 py-4 font-editorial text-lg italic text-[#090A0E]">${renderInlineMarkdown(
           bq[1]
         )}</blockquote>`
       );

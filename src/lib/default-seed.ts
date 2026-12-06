@@ -250,10 +250,10 @@ export const DEFAULT_HOMEPAGE: HomepageData = {
 
 export const DEFAULT_ABOUT_PAGE: AboutPageData = {
   hero: {
-    wordmark: "ABOUT",
-    cardTitle: "One Bengaluru team instead of juggling five vendors.",
+    wordmark: "The Next Step Formula",
+    cardTitle: "NOT ANOTHER AGENCY. JUST A DIFFERENT WAY OF THINKING.",
     cardSubtitle:
-      "NextStep combines branding, website development, SEO, paid ads, content production, and custom CRM software so your digital channels pull in the same direction.",
+      "A little unconventional, endlessly curious and always drawn to ideas worth exploring. From the first rough concept to the final frame, we bring creativity, strategy, and a fresh perspective to the table.",
   },
   stats: [
     { value: "1 Team", label: "Design, tech & marketing together" },
@@ -261,7 +261,72 @@ export const DEFAULT_ABOUT_PAGE: AboutPageData = {
     { value: "100%", label: "Assets & code in your name" },
     { value: "Bengaluru", label: "India HQ, serving global clients" },
   ],
-  storyHeading: "Why we built NextStep",
+  storyHeading: "WE BROKE WITH MARKETING THAT FELT LIKE A MONDAY MORNING MEETING.",
+  chronicle: {
+    eyebrow: "The Next Step Chronicle · HOW IT STARTED",
+    lead: "Somewhere between overpriced agency retainers, endless approval loops and freelancers working in separate directions, something felt missing.",
+    paragraphs: [
+      "Businesses weren't short of people making posts. They were looking for people who understood the bigger picture, the brand, the audience, the culture and the business behind it.",
+      "And honestly, marketing shouldn't be that complicated. The digital world doesn't wait for others' references. Trends change, conversations evolve, and good ideas don't always arrive between 9 and 5.",
+      "That's where Next Step comes in. Not born out of another agency business plan, but out of a simple thought: creative work deserves better thinking, and marketing deserves more than just getting posts out on time.",
+      "We brought together different creative minds, a shared obsession with ideas, and a little impatience with the ordinary. No unnecessary corporate drama. No complicated marketing vocabulary. Just people who love what they create and understand why they're creating it.",
+    ],
+    closing: "We're Next Step. And this is how we see marketing.",
+  },
+  corePillars: {
+    eyebrow: "OUR CORE PILLARS",
+    headline: "THE THINKING BEHIND THE CREATIVE.",
+    items: [
+      {
+        number: "01",
+        title: "No Unnecessary Noise",
+        description:
+          "Less corporate jargon, fewer pointless presentations, and more room for actual ideas. We believe good marketing starts with clear thinking, not complicated conversations.",
+      },
+      {
+        number: "02",
+        title: "Culture Moves. So Do We.",
+        description:
+          "Trends don't come with appointment letters. We keep an eye on what's happening, what's changing and what's getting people talking. Because creativity should never exist in a bubble.",
+      },
+      {
+        number: "03",
+        title: "Creativity Meets Purpose",
+        description:
+          "A good-looking post is great. But understanding why it exists is even better. We bring creative thinking and business objectives into the same room, making sure there's a thought behind every move.",
+      },
+    ],
+  },
+  rulebook: {
+    eyebrow: "THE NEXT STEP RULEBOOK",
+    headline: "A LITTLE MADNESS IN THE IDEAS. A LOT OF THOUGHT BEHIND THE WORK.",
+    rules: [
+      {
+        code: "RULE 01",
+        title: "Ideas Don't Wait for Permission",
+        description:
+          "Good ideas don't always arrive during brainstorming sessions. Sometimes they're hiding in a trending audio, a random conversation or something happening on the internet. We keep our eyes open and our minds moving.",
+      },
+      {
+        code: "RULE 02",
+        title: "Creative, Not Cringe",
+        description:
+          "Being different doesn't mean being random. Every meme, visual, campaign and piece of content needs a reason to exist. We like humour, but we know when to be serious. We like trends, but we don't blindly follow them.",
+      },
+      {
+        code: "RULE 03",
+        title: "Talk to the People Doing the Work",
+        description:
+          "No communication maze. No messages travelling through five different people. We believe conversations are better when the people thinking, creating and executing are part of them.",
+      },
+      {
+        code: "RULE 04",
+        title: "Curiosity Over Comfort",
+        description:
+          "We aren't here to repeat what everyone else is doing. We like questioning familiar ideas, exploring unfamiliar formats and experimenting with different creative directions. Because doing the same thing differently is still doing the same thing.",
+      },
+    ],
+  },
   chapters: [
     {
       chapter: "PROBLEM 01",

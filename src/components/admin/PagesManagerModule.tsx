@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import type { AboutPageData, ContactPageData, HomepageData } from "@/types/cms";
-import { DEFAULT_HOMEPAGE } from "@/lib/default-seed";
+import { DEFAULT_ABOUT_PAGE, DEFAULT_HOMEPAGE } from "@/lib/default-seed";
 import {
   AdminCard,
   Field,
@@ -987,6 +987,167 @@ export function PagesManagerModule({
             </div>
           ))}
         </div>
+      </AdminCard>
+
+      <AdminCard title="The Next Step Chronicle &amp; Pillars">
+        {(() => {
+          const chronicle = about.chronicle || DEFAULT_ABOUT_PAGE.chronicle!;
+          const corePillars = about.corePillars || DEFAULT_ABOUT_PAGE.corePillars!;
+          const rulebook = about.rulebook || DEFAULT_ABOUT_PAGE.rulebook!;
+          return (
+            <div className="space-y-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <Field label="Chronicle Eyebrow">
+                  <input
+                    className={inputCls}
+                    value={chronicle.eyebrow}
+                    onChange={(e) =>
+                      setAbout({ ...about, chronicle: { ...chronicle, eyebrow: e.target.value } })
+                    }
+                  />
+                </Field>
+                <Field label="Chronicle Closing Line">
+                  <input
+                    className={inputCls}
+                    value={chronicle.closing}
+                    onChange={(e) =>
+                      setAbout({ ...about, chronicle: { ...chronicle, closing: e.target.value } })
+                    }
+                  />
+                </Field>
+                <div className="sm:col-span-2">
+                  <Field label="Chronicle Lead Highlight">
+                    <textarea
+                      rows={2}
+                      className={textareaCls}
+                      value={chronicle.lead}
+                      onChange={(e) =>
+                        setAbout({ ...about, chronicle: { ...chronicle, lead: e.target.value } })
+                      }
+                    />
+                  </Field>
+                </div>
+                <div className="sm:col-span-2">
+                  <Field label="Chronicle Paragraphs (separate by blank line)">
+                    <textarea
+                      rows={5}
+                      className={textareaCls}
+                      value={chronicle.paragraphs.join("\n\n")}
+                      onChange={(e) =>
+                        setAbout({
+                          ...about,
+                          chronicle: {
+                            ...chronicle,
+                            paragraphs: e.target.value
+                              .split(/\n\n+/)
+                              .map((p) => p.trim())
+                              .filter(Boolean),
+                          },
+                        })
+                      }
+                    />
+                  </Field>
+                </div>
+              </div>
+
+              <div className="border-t border-zinc-800 pt-4 space-y-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <Field label="Core Pillars Eyebrow">
+                    <input
+                      className={inputCls}
+                      value={corePillars.eyebrow}
+                      onChange={(e) =>
+                        setAbout({ ...about, corePillars: { ...corePillars, eyebrow: e.target.value } })
+                      }
+                    />
+                  </Field>
+                  <Field label="Core Pillars Headline">
+                    <input
+                      className={inputCls}
+                      value={corePillars.headline}
+                      onChange={(e) =>
+                        setAbout({ ...about, corePillars: { ...corePillars, headline: e.target.value } })
+                      }
+                    />
+                  </Field>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {corePillars.items.map((pil, idx) => (
+                    <div key={idx} className="space-y-2 rounded-xl border border-zinc-800 p-3">
+                      <input
+                        className={inputCls}
+                        value={pil.title}
+                        onChange={(e) => {
+                          const items = [...corePillars.items];
+                          items[idx] = { ...pil, title: e.target.value };
+                          setAbout({ ...about, corePillars: { ...corePillars, items } });
+                        }}
+                      />
+                      <textarea
+                        rows={3}
+                        className={textareaCls}
+                        value={pil.description}
+                        onChange={(e) => {
+                          const items = [...corePillars.items];
+                          items[idx] = { ...pil, description: e.target.value };
+                          setAbout({ ...about, corePillars: { ...corePillars, items } });
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="border-t border-zinc-800 pt-4 space-y-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <Field label="Rulebook Eyebrow">
+                    <input
+                      className={inputCls}
+                      value={rulebook.eyebrow}
+                      onChange={(e) =>
+                        setAbout({ ...about, rulebook: { ...rulebook, eyebrow: e.target.value } })
+                      }
+                    />
+                  </Field>
+                  <Field label="Rulebook Headline">
+                    <input
+                      className={inputCls}
+                      value={rulebook.headline}
+                      onChange={(e) =>
+                        setAbout({ ...about, rulebook: { ...rulebook, headline: e.target.value } })
+                      }
+                    />
+                  </Field>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {rulebook.rules.map((r, idx) => (
+                    <div key={idx} className="space-y-2 rounded-xl border border-zinc-800 p-3">
+                      <input
+                        className={inputCls}
+                        value={r.title}
+                        onChange={(e) => {
+                          const rules = [...rulebook.rules];
+                          rules[idx] = { ...r, title: e.target.value };
+                          setAbout({ ...about, rulebook: { ...rulebook, rules } });
+                        }}
+                      />
+                      <textarea
+                        rows={3}
+                        className={textareaCls}
+                        value={r.description}
+                        onChange={(e) => {
+                          const rules = [...rulebook.rules];
+                          rules[idx] = { ...r, description: e.target.value };
+                          setAbout({ ...about, rulebook: { ...rulebook, rules } });
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          );
+        })()}
       </AdminCard>
 
       <AdminCard

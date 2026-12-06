@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -47,6 +47,28 @@ export function BlogPostExperience({
 }) {
   const [copied, setCopied] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeHeading, setActiveHeading] = useState<string>(
+    headings[0]?.id || ""
+  );
+
+  useEffect(() => {
+    if (headings.length === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveHeading(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-112px 0px -65% 0px", threshold: 0.01 }
+    );
+    for (const h of headings) {
+      const el = document.getElementById(h.id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [headings]);
 
   function copyLink() {
     navigator.clipboard?.writeText(canonicalUrl).then(() => {
@@ -60,8 +82,8 @@ export function BlogPostExperience({
 
   return (
     <div className="bg-[var(--ns-bg)]">
-      {/* Article Header */}
-      <article className="relative overflow-hidden px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+      {/* Article Header — overflow-x-clip keeps lg:sticky TOC working */}
+      <article className="relative overflow-x-clip px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
         <SectionAtmosphere texture="carbon" glow="top-right" horizonTop={false} intensity="subtle" />
         <div className="relative z-10 mx-auto max-w-[1180px]">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -244,29 +266,37 @@ export function BlogPostExperience({
             </div>
 
             {/* Right Sticky Sidebar: TOC + Internal SEO Service Links */}
-            <aside className="space-y-6 lg:col-span-4">
+            <aside className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto space-y-6">
               {headings.length > 0 && (
-                <div className="border border-black/12 bg-[#F6F7F9] p-6 lg:sticky lg:top-28">
-                  <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
+                <div className="border border-black/12 bg-[#F6F7F9] p-6">
+                  <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C60000]">
                     In This Guide
                   </div>
-                  <nav aria-label="Table of contents" className="mt-4 space-y-2.5">
-                    {headings.map((h) => (
-                      <a
-                        key={h.id}
-                        href={`#${h.id}`}
-                        className={`block text-xs leading-snug text-[#2E323B] transition hover:text-ns-accent-soft ${
-                          h.level === 3 ? "pl-3.5 text-[11px] text-[#525866]" : "font-medium"
-                        }`}
-                      >
-                        {h.text}
-                      </a>
-                    ))}
+                  <nav aria-label="Table of contents" className="mt-4 space-y-2">
+                    {headings.map((h) => {
+                      const isActive = activeHeading === h.id;
+                      return (
+                        <a
+                          key={h.id}
+                          href={`#${h.id}`}
+                          onClick={() => setActiveHeading(h.id)}
+                          className={`block border-l-2 py-0.5 text-xs leading-snug transition ${
+                            isActive
+                              ? "border-[#C60000] pl-2.5 font-semibold text-[#C60000]"
+                              : h.level === 3
+                              ? "border-transparent pl-4 text-[11px] text-[#454A57] hover:text-[#C60000]"
+                              : "border-transparent pl-2 font-medium text-[#1E222D] hover:text-[#C60000]"
+                          }`}
+                        >
+                          {h.text}
+                        </a>
+                      );
+                    })}
                   </nav>
 
                   {relatedServices.length > 0 && (
-                    <div className="mt-8 border-t border-black/10 pt-6">
-                      <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#525866]">
+                    <div className="mt-7 border-t border-black/10 pt-5">
+                      <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#454A57]">
                         Related Services
                       </div>
                       <div className="mt-3 space-y-2">
@@ -277,7 +307,7 @@ export function BlogPostExperience({
                             className="flex items-center justify-between border border-black/10 bg-white px-3 py-2.5 text-xs font-medium text-[#090A0E] transition hover:border-ns-accent"
                           >
                             <span className="truncate">{svc.title}</span>
-                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#C60000]" />
                           </Link>
                         ))}
                       </div>
@@ -288,7 +318,7 @@ export function BlogPostExperience({
 
               {headings.length === 0 && relatedServices.length > 0 && (
                 <div className="border border-black/12 bg-[#F6F7F9] p-6">
-                  <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#525866]">
+                  <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#454A57]">
                     Explore Services
                   </div>
                   <div className="mt-3 space-y-2">
@@ -299,7 +329,7 @@ export function BlogPostExperience({
                         className="flex items-center justify-between border border-black/10 bg-white px-3 py-2.5 text-xs font-medium text-[#090A0E] transition hover:border-ns-accent"
                       >
                         <span className="truncate">{svc.title}</span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#C60000]" />
                       </Link>
                     ))}
                   </div>

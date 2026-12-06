@@ -81,30 +81,41 @@ export function WorkShowcase({
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 Recent Client Work
               </span>
-              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-[#090A0E] sm:text-7xl">
+              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-[4.15rem]">
                 Live websites and platforms{" "}
                 <span className="font-editorial font-normal italic text-ns-accent">
                   built for real businesses
                 </span>
               </h1>
-            </div>
-            <div className="lg:col-span-4">
-              <p className="text-sm leading-relaxed text-[#454A57] sm:text-base">
+              <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
                 Explore live client launches across e-commerce, real estate, and
                 civic technology engineered by NextStep.
               </p>
               <a
                 href="#case-studies"
-                className="mt-6 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-[#090A0E] hover:bg-[#090A0E] hover:text-white"
+                className="mt-7 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-[#090A0E] hover:bg-[#090A0E] hover:text-white"
               >
                 <span>Browse client launches</span>
                 <ArrowDown className="h-3.5 w-3.5" />
               </a>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="mx-auto max-w-[360px]">
+                <img
+                  src="/images/work-results-character.webp"
+                  alt="Editorial illustration of a growth strategist pointing toward rising performance bars and a crimson spotlight arrow"
+                  width={405}
+                  height={459}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="block h-auto w-full object-contain"
+                />
+              </div>
             </div>
           </div>
 

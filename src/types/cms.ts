@@ -174,6 +174,22 @@ export interface AboutPageData {
   };
   stats: { value: string; label: string }[];
   storyHeading: string;
+  chronicle?: {
+    eyebrow: string;
+    lead: string;
+    paragraphs: string[];
+    closing: string;
+  };
+  corePillars?: {
+    eyebrow: string;
+    headline: string;
+    items: { number: string; title: string; description: string }[];
+  };
+  rulebook?: {
+    eyebrow: string;
+    headline: string;
+    rules: { code: string; title: string; description: string }[];
+  };
   chapters: {
     chapter: string;
     title: string;

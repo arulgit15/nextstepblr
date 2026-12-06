@@ -32,54 +32,68 @@ export function ServicesCatalog({
       <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
         <SignalGridBackdrop variant="diagonal" />
 
-        <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
-              Service Directory
-            </span>
-            <h1 className="mt-4 text-5xl font-semibold leading-[1.01] tracking-[-0.035em] text-[#090A0E] sm:text-7xl">
-              Every service{" "}
-              <span className="font-editorial font-normal italic text-ns-accent">
-                from one team.
+        <div className="relative z-10 mx-auto max-w-[1360px]">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+                Service Directory
               </span>
-            </h1>
-            <p className="mt-5 max-w-[54ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
-              Strategy, search, ads, social, design, engineering, production, and
-              CRM — run by one unified studio so every channel executes the same
-              plan.
-            </p>
-            <a
-              href="#service-groups"
-              className="mt-8 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-[#090A0E] hover:bg-[#090A0E] hover:text-white"
-            >
-              <span>Browse discipline index</span>
-              <ArrowDown className="h-3.5 w-3.5" />
-            </a>
+              <h1 className="mt-4 text-5xl font-semibold leading-[1.01] tracking-[-0.035em] text-[#090A0E] sm:text-7xl">
+                Every service{" "}
+                <span className="font-editorial font-normal italic text-ns-accent">
+                  from one team.
+                </span>
+              </h1>
+              <p className="mt-5 max-w-[54ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
+                Strategy, search, ads, social, design, engineering, production, and
+                CRM — run by one unified studio so every channel executes the same
+                plan.
+              </p>
+              <a
+                href="#service-groups"
+                className="mt-8 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-[#090A0E] hover:bg-[#090A0E] hover:text-white"
+              >
+                <span>Browse discipline index</span>
+                <ArrowDown className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="mx-auto max-w-[520px]">
+                <img
+                  src="/images/services-ecosystem-character.webp"
+                  alt="Connected performance marketing, creative video, and growth systems"
+                  width={640}
+                  height={356}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="block h-auto w-full object-contain"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <TiltSpotlightCard accentGlow className="ns-panel divide-y divide-black/[0.08]">
-              {categories.slice(0, 6).map((c, idx) => {
-                const count = services.filter((s) => s.categoryId === c.id).length;
-                return (
-                  <a
-                    key={c.id}
-                    href={`#${c.slug}`}
-                    className="group flex items-center justify-between px-5 py-3.5 text-xs transition hover:bg-[#F6F7F9]"
-                  >
-                    <span className="flex items-center gap-3 font-medium text-[#090A0E]">
-                      <span className="font-mono-tabular text-[10px] font-semibold text-ns-accent-soft">
-                        0{idx + 1}
-                      </span>
-                      <span>{c.name}</span>
+          <div className="mt-12 grid grid-cols-1 gap-2.5 border-t border-black/10 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.slice(0, 6).map((c, idx) => {
+              const count = services.filter((s) => s.categoryId === c.id).length;
+              return (
+                <a
+                  key={c.id}
+                  href={`#${c.slug}`}
+                  className="group flex items-center justify-between border border-black/[0.08] bg-[#FAFBFD] px-4 py-3 text-xs transition hover:border-ns-accent hover:bg-white"
+                >
+                  <span className="flex items-center gap-2.5 font-medium text-[#090A0E]">
+                    <span className="font-mono-tabular text-[10px] font-semibold text-ns-accent-soft">
+                      0{idx + 1}
                     </span>
-                    <span className="font-mono-tabular text-[11px] text-[#525866] group-hover:text-ns-accent-soft">
-                      {count} services →
-                    </span>
-                  </a>
-                );
-              })}
-            </TiltSpotlightCard>
+                    <span className="truncate">{c.name}</span>
+                  </span>
+                  <span className="font-mono-tabular shrink-0 text-[11px] text-[#525866] group-hover:text-ns-accent-soft">
+                    {count} →
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>

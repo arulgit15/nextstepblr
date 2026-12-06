@@ -5,7 +5,6 @@ import { ArrowRight, Flame } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { DEFAULT_HOMEPAGE } from "@/lib/default-seed";
 import { Reveal } from "@/components/motion/MotionPrimitives";
-import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { useLeadModal } from "@/components/layout/PublicShell";
 
@@ -63,21 +62,18 @@ export function BrandStuckSection({
             </div>
           </Reveal>
 
-          {/* Right: Clean Editorial Breakthrough Character Artwork */}
+          {/* Right: Clean Transparent Editorial Breakthrough Illustration */}
           <Reveal delay={0.08} className="lg:col-span-6">
-            <TiltSpotlightCard
-              accentGlow
-              className="relative overflow-hidden rounded-2xl border border-black/10 bg-[#F7F6F2] p-3 shadow-[0_24px_56px_-24px_rgba(9,10,14,0.22)] sm:p-4"
-            >
+            <div className="mx-auto max-w-[520px]">
               <img
                 src="/images/stuck-breakthrough-character.webp"
                 alt="Editorial illustration of a creative strategist breaking past corporate decks and red tape with an upward crimson growth arrow"
-                width={1200}
-                height={896}
+                width={860}
+                height={642}
                 decoding="async"
-                className="block aspect-[4/3] w-full rounded-xl object-cover"
+                className="block h-auto w-full object-contain"
               />
-            </TiltSpotlightCard>
+            </div>
           </Reveal>
         </div>
       </div>

@@ -37,14 +37,14 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
           </div>
 
           <div className="flex items-center justify-between gap-4 border border-black/12 bg-[#F6F7F9] p-3.5 lg:col-span-5">
-            <div className="h-14 w-24 shrink-0 overflow-hidden border border-black/15 bg-[#090A0E]">
+            <div className="h-14 w-24 shrink-0 overflow-hidden border border-black/12 bg-white p-1">
               <img
-                src="/images/studio-craft.webp"
-                alt=""
-                width={200}
-                height={125}
+                src="/images/services-ecosystem-character.webp"
+                alt="NextStep connected marketing systems illustration"
+                width={640}
+                height={356}
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-700 hover:scale-110"
+                className="h-full w-full object-contain transition-transform duration-500 hover:scale-105"
               />
             </div>
             <div className="min-w-0 flex-1 font-mono-tabular text-[11px] text-[#525866]">

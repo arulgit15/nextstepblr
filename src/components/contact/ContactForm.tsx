@@ -120,6 +120,17 @@ export function ContactExperience({
               <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
                 {contactData.hero.subtitle}
               </p>
+
+              <div className="mx-auto mt-8 max-w-[440px] lg:mx-0">
+                <img
+                  src="/images/contact-connect-character.webp"
+                  alt="Editorial illustration of two people exchanging a crimson message paper plane directly"
+                  width={778}
+                  height={438}
+                  decoding="async"
+                  className="block h-auto w-full object-contain"
+                />
+              </div>
             </div>
 
             <div className="mt-10 divide-y divide-black/10 border border-black/12 bg-white shadow-[0_16px_38px_-24px_rgba(9,10,14,0.12)]">

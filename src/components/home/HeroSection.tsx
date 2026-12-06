@@ -139,16 +139,16 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
               />
             </svg>
 
-            {/* Seamless blended character artwork */}
-            <div className="relative z-10 mx-auto max-w-[460px]">
+            {/* Pure transparent edge-faded character artwork */}
+            <div className="relative z-10 mx-auto max-w-[390px] sm:max-w-[430px]">
               <img
                 src="/images/hero-spotlight-character.webp"
                 alt="Editorial illustration of a standout brand rising above the crowd in a crimson spotlight"
-                width={1024}
-                height={1024}
+                width={820}
+                height={820}
                 decoding="async"
                 fetchPriority="high"
-                className="block aspect-square w-full object-cover mix-blend-multiply [mask-image:radial-gradient(ellipse_at_50%_46%,black_62%,transparent_98%)]"
+                className="block aspect-square w-full object-contain"
               />
             </div>
 

@@ -58,30 +58,41 @@ export function BlogIndexExperience({ posts }: { posts: BlogPost[] }) {
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>NextStep Journal</span>
               </span>
-              <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-7xl">
+              <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-[4rem]">
                 Practical guides for{" "}
                 <span className="font-editorial font-normal italic text-ns-accent">
                   websites, search &amp; growth
                 </span>
               </h1>
-            </div>
-            <div className="lg:col-span-4">
-              <p className="text-sm leading-relaxed text-[#454A57] sm:text-base">
+              <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
                 Plain-English guides written by our Bengaluru studio covering website performance, Google SEO, branding, and online lead systems.
               </p>
               <a
                 href="/blog/rss.xml"
-                className="mt-5 inline-flex items-center gap-2 border border-black/15 bg-[#F6F7F9] px-4 py-2 font-mono-tabular text-xs font-medium text-[#090A0E] transition hover:border-ns-accent hover:text-ns-accent-soft"
+                className="mt-6 inline-flex items-center gap-2 border border-black/15 bg-[#F6F7F9] px-4 py-2 font-mono-tabular text-xs font-medium text-[#090A0E] transition hover:border-ns-accent hover:text-ns-accent-soft"
               >
                 <Rss className="h-3.5 w-3.5 text-ns-accent-soft" />
                 <span>RSS Feed</span>
               </a>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="mx-auto max-w-[380px]">
+                <img
+                  src="/images/about-formula-character.webp"
+                  alt="Editorial illustration of NextStep creative thinking"
+                  width={506}
+                  height={501}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="block h-auto w-full object-contain"
+                />
+              </div>
             </div>
           </div>
         </div>
