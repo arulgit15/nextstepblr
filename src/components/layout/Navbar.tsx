@@ -72,8 +72,8 @@ export function Navbar({
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
           scrolled
-            ? "border-b border-white/12 bg-[#090A0E]/95 py-2.5 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl"
-            : "border-b border-white/[0.08] bg-[#090A0E] py-3.5"
+            ? "border-b border-white/12 bg-[#090A0E]/95 py-2 shadow-[0_12px_32px_-16px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+            : "border-b border-white/[0.08] bg-[#090A0E] py-2.5"
         }`}
         onMouseLeave={() => setMegaOpen(false)}
       >

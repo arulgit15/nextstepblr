@@ -35,7 +35,7 @@ export function TeamExperience({
   return (
     <div className="bg-[var(--ns-bg)]">
       {/* 1. Asymmetric Studio Masthead */}
-      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-24 pb-12 sm:px-8 lg:pt-28 lg:pb-14">
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-10 lg:grid-cols-12">

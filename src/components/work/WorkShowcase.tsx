@@ -16,6 +16,7 @@ import type { PortfolioCategory, PortfolioProject } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
@@ -77,22 +78,22 @@ export function WorkShowcase({
   return (
     <div className="bg-[var(--ns-bg)]">
       {/* Editorial Showcase Hero + Client Ticker */}
-      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-32 pb-16 sm:px-8 lg:pt-36">
+      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-24 pb-10 sm:px-8 lg:pt-28 lg:pb-12">
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-8">
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 Recent Client Work
               </span>
-              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-[4.15rem]">
+              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-[4.35rem]">
                 Live websites and platforms{" "}
                 <span className="font-editorial font-normal italic text-ns-accent">
                   built for real businesses
                 </span>
               </h1>
-              <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
+              <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
                 Explore live client launches across e-commerce, real estate, and
                 civic technology engineered by NextStep.
               </p>
@@ -104,23 +105,25 @@ export function WorkShowcase({
                 <ArrowDown className="h-3.5 w-3.5" />
               </a>
             </div>
-            <div className="lg:col-span-6">
-              <div className="mx-auto max-w-[360px]">
-                <img
-                  src="/images/work-results-character.webp"
-                  alt="Editorial illustration of a growth strategist pointing toward rising performance bars and a crimson spotlight arrow"
-                  width={405}
-                  height={459}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="block h-auto w-full object-contain"
-                />
-              </div>
+            <div className="lg:col-span-4">
+              <HeroIllustrationStage
+                src="/images/work-results-character.webp"
+                alt="Editorial illustration of a growth strategist pointing toward rising performance bars and a crimson spotlight arrow"
+                width={429}
+                height={483}
+                maxWidthClass="max-w-[235px] sm:max-w-[255px]"
+                topBadge={{
+                  icon: "layers",
+                  eyebrow: "Case Studies",
+                  label: "Real Client Launches",
+                }}
+                bottomBadge={{ label: "Built for Conversion" }}
+              />
             </div>
           </div>
 
           {clientLogos.length > 0 && (
-            <div className="mt-14 border-t border-black/10 pt-6">
+            <div className="mt-9 border-t border-black/10 pt-5">
               <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
                 <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[#525866]">
                   Partner brands:

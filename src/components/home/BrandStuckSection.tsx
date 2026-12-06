@@ -5,6 +5,7 @@ import { ArrowRight, Flame } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { DEFAULT_HOMEPAGE } from "@/lib/default-seed";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { useLeadModal } from "@/components/layout/PublicShell";
 
@@ -23,7 +24,7 @@ export function BrandStuckSection({
       <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left: High-Contrast Editorial Reality Check */}
-          <Reveal className="lg:col-span-6">
+          <Reveal className="lg:col-span-7">
             <span className="inline-flex items-center gap-2.5 border border-ns-accent/35 bg-[#090A0E] px-4 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_6px_18px_-8px_rgba(224,0,0,0.4)] sm:text-[13px]">
               <Flame className="h-3.5 w-3.5 text-[#FF6B6B]" />
               <span>{content.eyebrow}</span>
@@ -62,18 +63,22 @@ export function BrandStuckSection({
             </div>
           </Reveal>
 
-          {/* Right: Clean Transparent Editorial Breakthrough Illustration */}
-          <Reveal delay={0.08} className="lg:col-span-6">
-            <div className="mx-auto max-w-[520px]">
-              <img
-                src="/images/stuck-breakthrough-character.webp"
-                alt="Editorial illustration of a creative strategist breaking past corporate decks and red tape with an upward crimson growth arrow"
-                width={860}
-                height={642}
-                decoding="async"
-                className="block h-auto w-full object-contain"
-              />
-            </div>
+          {/* Right: Animated Transparent Breakthrough Stage */}
+          <Reveal delay={0.08} className="lg:col-span-5">
+            <HeroIllustrationStage
+              src="/images/stuck-breakthrough-character.webp"
+              alt="Editorial illustration of a creative strategist striding upward on a crimson arrow above floating paperwork and red tape"
+              width={438}
+              height={521}
+              maxWidthClass="max-w-[270px] sm:max-w-[310px]"
+              topBadge={{
+                icon: "trending",
+                eyebrow: "Convert or Cut",
+                label: "Build · Launch · Scale",
+              }}
+              bottomBadge={{ label: "Move Revenue" }}
+              priority={false}
+            />
           </Reveal>
         </div>
       </div>

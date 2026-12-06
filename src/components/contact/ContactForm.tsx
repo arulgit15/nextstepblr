@@ -22,6 +22,7 @@ import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
+import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
 import { DEFAULT_CONTACT_PAGE } from "@/lib/default-seed";
 
 const AmbientShaderCanvas = dynamic(
@@ -100,7 +101,7 @@ export function ContactExperience({
       {/* SECTION 1: 12-Column Studio Intake Split */}
       <section
         id="contact"
-        className="relative overflow-hidden border-b border-black/10 px-4 pt-32 pb-20 sm:px-8 sm:pt-36 sm:pb-24"
+        className="relative overflow-hidden border-b border-black/10 px-4 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-14"
       >
         <SignalGridBackdrop variant="grid" />
 
@@ -121,14 +122,19 @@ export function ContactExperience({
                 {contactData.hero.subtitle}
               </p>
 
-              <div className="mx-auto mt-8 max-w-[440px] lg:mx-0">
-                <img
+              <div className="mt-6">
+                <HeroIllustrationStage
                   src="/images/contact-connect-character.webp"
                   alt="Editorial illustration of two people exchanging a crimson message paper plane directly"
-                  width={778}
-                  height={438}
-                  decoding="async"
-                  className="block h-auto w-full object-contain"
+                  width={802}
+                  height={462}
+                  maxWidthClass="max-w-[280px] sm:max-w-[310px]"
+                  topBadge={{
+                    icon: "zap",
+                    eyebrow: "Direct Line",
+                    label: "Talk to the Builders",
+                  }}
+                  bottomBadge={{ label: "Reply in 1 Day" }}
                 />
               </div>
             </div>

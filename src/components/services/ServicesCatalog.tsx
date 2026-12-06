@@ -9,6 +9,7 @@ import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { KineticCounter } from "@/components/motion/KineticCounter";
+import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 export function ServicesCatalog({
@@ -29,22 +30,22 @@ export function ServicesCatalog({
   return (
     <div className="bg-[var(--ns-bg)]">
       {/* Asymmetric Editorial Split Hero + Quick Category Index */}
-      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-24 pb-12 sm:px-8 lg:pt-28 lg:pb-14">
         <SignalGridBackdrop variant="diagonal" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-8">
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 Service Directory
               </span>
-              <h1 className="mt-4 text-5xl font-semibold leading-[1.01] tracking-[-0.035em] text-[#090A0E] sm:text-7xl">
+              <h1 className="mt-4 text-5xl font-semibold leading-[1.01] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-[4.35rem]">
                 Every service{" "}
                 <span className="font-editorial font-normal italic text-ns-accent">
                   from one team.
                 </span>
               </h1>
-              <p className="mt-5 max-w-[54ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
+              <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
                 Strategy, search, ads, social, design, engineering, production, and
                 CRM — run by one unified studio so every channel executes the same
                 plan.
@@ -58,22 +59,24 @@ export function ServicesCatalog({
               </a>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="mx-auto max-w-[520px]">
-                <img
-                  src="/images/services-ecosystem-character.webp"
-                  alt="Connected performance marketing, creative video, and growth systems"
-                  width={640}
-                  height={356}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="block h-auto w-full object-contain"
-                />
-              </div>
+            <div className="lg:col-span-4">
+              <HeroIllustrationStage
+                src="/images/services-ecosystem-character.webp"
+                alt="Connected performance marketing, creative video, and growth systems"
+                width={664}
+                height={380}
+                maxWidthClass="max-w-[290px] sm:max-w-[320px]"
+                topBadge={{
+                  icon: "sparkles",
+                  eyebrow: "Connected System",
+                  label: `${categories.length} Service Groups`,
+                }}
+                bottomBadge={{ label: "Zero Silos" }}
+              />
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-2.5 border-t border-black/10 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-2.5 border-t border-black/10 pt-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.slice(0, 6).map((c, idx) => {
               const count = services.filter((s) => s.categoryId === c.id).length;
               return (

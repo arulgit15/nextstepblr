@@ -83,7 +83,7 @@ export function BlogPostExperience({
   return (
     <div className="bg-[var(--ns-bg)]">
       {/* Article Header — overflow-x-clip keeps lg:sticky TOC working */}
-      <article className="relative overflow-x-clip px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+      <article className="relative overflow-x-clip px-4 pt-24 pb-16 sm:px-8 lg:pt-28">
         <SectionAtmosphere texture="carbon" glow="top-right" horizonTop={false} intensity="subtle" />
         <div className="relative z-10 mx-auto max-w-[1180px]">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">

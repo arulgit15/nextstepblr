@@ -23,6 +23,7 @@ import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { KineticCounter } from "@/components/motion/KineticCounter";
+import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 const PILLAR_ICONS = [Sparkles, Flame, Target];
@@ -38,7 +39,7 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
   return (
     <div className="bg-[var(--ns-bg)]">
       {/* 1. The Next Step Formula Hero Split */}
-      <section className="relative overflow-hidden border-b border-black/10 bg-white px-4 pt-32 pb-20 sm:px-8 lg:pt-36">
+      <section className="relative overflow-hidden border-b border-black/10 bg-white px-4 pt-24 pb-12 sm:px-8 lg:pt-28 lg:pb-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_35%,rgba(224,0,0,0.07),rgba(255,255,255,0.98)_65%)]"
@@ -46,8 +47,8 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-8">
               <span className="inline-flex items-center gap-2.5 border border-ns-accent/35 bg-[#090A0E] px-4 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-[0.18em] text-white sm:text-[13px]">
                 <span className="h-2 w-2 bg-ns-accent" />
                 <span>{data.hero.wordmark || "The Next Step Formula"}</span>
@@ -78,22 +79,24 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="mx-auto max-w-[400px]">
-                <img
-                  src="/images/about-formula-character.webp"
-                  alt="Editorial illustration of NextStep creative strategists collaborating around bold crimson ideas"
-                  width={506}
-                  height={501}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="block h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(9,10,14,0.08)]"
-                />
-              </div>
+            <div className="lg:col-span-4">
+              <HeroIllustrationStage
+                src="/images/about-formula-character.webp"
+                alt="Editorial illustration of NextStep creative strategists collaborating around bold crimson ideas"
+                width={530}
+                height={525}
+                maxWidthClass="max-w-[250px] sm:max-w-[270px]"
+                topBadge={{
+                  icon: "sparkles",
+                  eyebrow: "The Formula",
+                  label: "Creative + Strategy",
+                }}
+                bottomBadge={{ label: "Zero Corporate Fluff" }}
+              />
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 divide-x divide-y divide-black/10 border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(9,10,14,0.12)] md:grid-cols-4 md:divide-y-0">
+          <div className="mt-10 grid grid-cols-2 divide-x divide-y divide-black/10 border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(9,10,14,0.12)] md:grid-cols-4 md:divide-y-0">
             {data.stats.map((st, idx) => (
               <div key={st.label} className="p-6">
                 <div className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] text-[#525866]">
@@ -212,14 +215,20 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
                 {rulebook.headline}
               </h2>
 
-              <div className="mt-8 mx-auto max-w-[410px] lg:mx-0">
-                <img
+              <div className="mt-8">
+                <HeroIllustrationStage
                   src="/images/about-rulebook-character.webp"
                   alt="Editorial illustration of a creative director breaking past rigid grids toward a crimson portal"
-                  width={563}
-                  height={524}
-                  decoding="async"
-                  className="block h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(9,10,14,0.08)]"
+                  width={587}
+                  height={548}
+                  maxWidthClass="max-w-[270px] sm:max-w-[300px]"
+                  topBadge={{
+                    icon: "flame",
+                    eyebrow: "Rule 04",
+                    label: "Curiosity Over Comfort",
+                  }}
+                  bottomBadge={{ label: "4 Core Rules" }}
+                  priority={false}
                 />
               </div>
             </Reveal>

@@ -8,6 +8,7 @@ import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 function formatDate(iso: string | null) {
@@ -54,23 +55,23 @@ export function BlogIndexExperience({ posts }: { posts: BlogPost[] }) {
   return (
     <div className="bg-[var(--ns-bg)]">
       {/* Editorial Blog Hero */}
-      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-32 pb-16 sm:px-8 lg:pt-36">
+      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-24 pb-10 sm:px-8 lg:pt-28 lg:pb-12">
         <SignalGridBackdrop variant="grid" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-8">
               <span className="inline-flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>NextStep Journal</span>
               </span>
-              <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-[4rem]">
+              <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-[4.25rem]">
                 Practical guides for{" "}
                 <span className="font-editorial font-normal italic text-ns-accent">
                   websites, search &amp; growth
                 </span>
               </h1>
-              <p className="mt-5 max-w-[52ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
+              <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
                 Plain-English guides written by our Bengaluru studio covering website performance, Google SEO, branding, and online lead systems.
               </p>
               <a
@@ -81,18 +82,20 @@ export function BlogIndexExperience({ posts }: { posts: BlogPost[] }) {
                 <span>RSS Feed</span>
               </a>
             </div>
-            <div className="lg:col-span-6">
-              <div className="mx-auto max-w-[380px]">
-                <img
-                  src="/images/about-formula-character.webp"
-                  alt="Editorial illustration of NextStep creative thinking"
-                  width={506}
-                  height={501}
-                  decoding="async"
-                  fetchPriority="high"
-                  className="block h-auto w-full object-contain"
-                />
-              </div>
+            <div className="lg:col-span-4">
+              <HeroIllustrationStage
+                src="/images/about-formula-character.webp"
+                alt="Editorial illustration of NextStep creative thinking"
+                width={530}
+                height={525}
+                maxWidthClass="max-w-[250px] sm:max-w-[270px]"
+                topBadge={{
+                  icon: "book",
+                  eyebrow: "Playbooks",
+                  label: "Plain-English Guides",
+                }}
+                bottomBadge={{ label: "SEO & Growth" }}
+              />
             </div>
           </div>
         </div>

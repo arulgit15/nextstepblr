@@ -27,7 +27,7 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
   const { openLeadModal } = useLeadModal();
 
   return (
-    <section className="relative flex min-h-[82dvh] items-center overflow-hidden border-b border-black/[0.06] bg-white px-4 pt-28 pb-12 sm:px-8 lg:pt-32 lg:pb-16">
+    <section className="relative flex items-center overflow-hidden border-b border-black/[0.06] bg-white px-4 pt-24 pb-10 sm:px-8 lg:pt-24 lg:pb-12">
       {/* Soft radial crimson-rose spotlight glow behind right character stage */}
       <div
         aria-hidden="true"
@@ -40,7 +40,7 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
         {/* Left: Editorial Headline, Underline Accent, CTAs & 3 Highlights */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#E00000]/15 bg-[#FFF0F0] px-4 py-1.5 text-xs font-semibold text-[#C60000]">
             <span className="h-2 w-2 animate-pulse rounded-full bg-[#E00000]" />
             <span>{data.badge}</span>
@@ -112,8 +112,8 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
         </div>
 
         {/* Right: Seamless Character Stage + Orbital Arcs + Floating Metric Cards */}
-        <div className="relative lg:col-span-6">
-          <div className="relative mx-auto max-w-[560px]">
+        <div className="relative lg:col-span-5">
+          <div className="relative mx-auto max-w-[490px]">
             {/* Subtle orbital connector SVG arcs */}
             <svg
               aria-hidden="true"
@@ -139,16 +139,16 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
               />
             </svg>
 
-            {/* Pure transparent edge-faded character artwork */}
-            <div className="relative z-10 mx-auto max-w-[390px] sm:max-w-[430px]">
+            {/* Pure transparent edge-synced editorial character artwork */}
+            <div className="relative z-10 mx-auto max-w-[300px] sm:max-w-[335px]">
               <img
                 src="/images/hero-spotlight-character.webp"
                 alt="Editorial illustration of a standout brand rising above the crowd in a crimson spotlight"
-                width={820}
-                height={820}
+                width={513}
+                height={673}
                 decoding="async"
                 fetchPriority="high"
-                className="block aspect-square w-full object-contain"
+                className="block h-auto w-full object-contain"
               />
             </div>
 
@@ -216,7 +216,7 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
             </motion.div>
 
             {/* Bottom Dark Glass Bar */}
-            <div className="relative z-20 -mt-6 mx-auto flex max-w-[440px] items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#090A0E]/92 px-4 py-3 text-white shadow-[0_22px_48px_-14px_rgba(9,10,14,0.45)] backdrop-blur-md">
+            <div className="relative z-20 -mt-8 mx-auto flex max-w-[440px] items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#090A0E]/92 px-4 py-3 text-white shadow-[0_22px_48px_-14px_rgba(9,10,14,0.45)] backdrop-blur-md">
               <div className="flex min-w-0 items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E00000] text-white">
                   <Zap className="h-4 w-4" />

@@ -41,8 +41,8 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
               <img
                 src="/images/services-ecosystem-character.webp"
                 alt="NextStep connected marketing systems illustration"
-                width={640}
-                height={356}
+                width={664}
+                height={380}
                 decoding="async"
                 className="h-full w-full object-contain transition-transform duration-500 hover:scale-105"
               />
