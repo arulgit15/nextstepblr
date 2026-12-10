@@ -11,11 +11,13 @@
   --ns-bg-alt: #f6f7f9;
   --ns-surface: #ffffff;
   --ns-surface-elevated: #f3f4f7;
-  --ns-accent: #e00000;
-  --ns-accent-rgb: 224, 0, 0;
+  --ns-surface-muted: #fafbfd;
+  --ns-surface-invert: #090a0e;
+  --ns-accent: #bd1622;
+  --ns-accent-rgb: 189, 22, 34;
   --ns-accent-ink: #ffffff;
-  --ns-accent-soft: color-mix(in srgb, var(--ns-accent) 78%, #000000);
-  --ns-accent-glow: rgba(var(--ns-accent-rgb), 0.18);
+  --ns-accent-soft: #b91c1c;
+  --ns-accent-glow: rgba(var(--ns-accent-rgb), 0.22);
   --ns-font-primary: var(--font-albert-sans);
   --ns-font-editorial: var(--font-instrument-serif);
   --ns-text-primary: #090a0e;
@@ -23,9 +25,38 @@
   --ns-text-secondary: #2e323b;
   --ns-text-muted: #525866;
   --ns-text-dim: #666c7a;
+  --ns-border: rgba(9, 10, 14, 0.11);
+  --ns-border-strong: rgba(9, 10, 14, 0.2);
   --ns-glass-border: rgba(9, 10, 14, 0.11);
   --ns-glass-highlight: rgba(255, 255, 255, 0.85);
+  --ns-pattern-ink: rgba(9, 10, 14, 0.06);
+  --ns-pattern-accent: rgba(var(--ns-accent-rgb), 0.16);
+  --ns-badge-bg: #fff0f0;
+  --ns-badge-text: #bd1622;
   --ns-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --ns-bg: #000000;
+  --ns-bg-alt: #080405;
+  --ns-surface: #0c0709;
+  --ns-surface-elevated: #14090d;
+  --ns-surface-muted: #110608;
+  --ns-surface-invert: #ffffff;
+  --ns-accent-soft: #ff6b72;
+  --ns-accent-glow: rgba(var(--ns-accent-rgb), 0.32);
+  --ns-text-primary: #ffffff;
+  --ns-text-secondary: #e2e5ea;
+  --ns-text-muted: #a6adb8;
+  --ns-text-dim: #848b99;
+  --ns-border: rgba(255, 255, 255, 0.12);
+  --ns-border-strong: rgba(255, 255, 255, 0.22);
+  --ns-glass-border: rgba(255, 255, 255, 0.12);
+  --ns-glass-highlight: rgba(255, 209, 209, 0.14);
+  --ns-pattern-ink: rgba(255, 255, 255, 0.055);
+  --ns-pattern-accent: rgba(var(--ns-accent-rgb), 0.34);
+  --ns-badge-bg: rgba(var(--ns-accent-rgb), 0.16);
+  --ns-badge-text: #ff7a82;
 }
 
 html {
@@ -45,23 +76,38 @@ body {
   font-family: var(--ns-font-editorial), Georgia, serif;
 }
 
+.font-display-pdf {
+  font-family: var(--font-bebas-neue), var(--ns-font-primary), sans-serif;
+}
+
 .font-mono-tabular {
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature Architectural Paper Elevation Tokens (Dynamic Accent) */
+/* Signature Architectural Elevation Tokens (Theme + Dynamic Accent Aware) */
 .ns-glass {
   background: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.94) 0%,
     rgba(246, 247, 249, 0.96) 100%
   );
-  border: 1px solid rgba(9, 10, 14, 0.11);
+  border: 1px solid var(--ns-border);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
     0 18px 42px -22px rgba(9, 10, 14, 0.14);
   backdrop-filter: blur(16px);
+}
+
+[data-theme="dark"] .ns-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 9, 12, 0.88) 0%,
+    rgba(8, 4, 6, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 20px 48px -20px rgba(0, 0, 0, 0.78);
 }
 
 .ns-glass-accent {
@@ -76,6 +122,49 @@ body {
     0 14px 36px -18px rgba(var(--ns-accent-rgb), 0.16),
     0 18px 40px -22px rgba(9, 10, 14, 0.14);
   backdrop-filter: blur(18px);
+}
+
+[data-theme="dark"] .ns-glass-accent {
+  background: linear-gradient(
+    160deg,
+    rgba(42, 8, 12, 0.86) 0%,
+    rgba(11, 5, 7, 0.96) 100%
+  );
+  border: 1px solid rgba(var(--ns-accent-rgb), 0.5);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 209, 209, 0.18),
+    0 18px 46px -18px rgba(var(--ns-accent-rgb), 0.34);
+}
+
+/* Signature PDF Frosted Crimson Beveled Card (Pages 19-22) */
+.ns-crimson-glass {
+  background: linear-gradient(
+    155deg,
+    rgba(var(--ns-accent-rgb), 0.24) 0%,
+    rgba(40, 7, 11, 0.86) 44%,
+    rgba(10, 3, 5, 0.95) 100%
+  );
+  border: 1px solid rgba(255, 118, 124, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 209, 209, 0.26),
+    inset 0 -1px 0 0 rgba(var(--ns-accent-rgb), 0.35),
+    0 24px 52px -22px rgba(var(--ns-accent-rgb), 0.36);
+  backdrop-filter: blur(16px);
+  color: #ffffff;
+}
+
+.ns-burgundy-stage {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(128, 16, 26, 0.65) 0%,
+    rgba(54, 0, 0, 0.94) 52%,
+    rgba(28, 0, 2, 0.98) 100%
+  );
+  border: 1px solid rgba(var(--ns-accent-rgb), 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 209, 209, 0.18),
+    0 28px 64px -26px rgba(var(--ns-accent-rgb), 0.35);
+  color: #ffffff;
 }
 
 /* 4.5s linear infinite traveling border glow */
@@ -123,10 +212,10 @@ body {
 }
 
 .ns-input {
-  background-color: #ffffff;
-  color: #090a0e;
-  border: 1px solid rgba(9, 10, 14, 0.16);
-  box-shadow: inset 0 1px 2px 0 rgba(9, 10, 14, 0.05);
+  background-color: var(--ns-surface);
+  color: var(--ns-text-primary);
+  border: 1px solid var(--ns-border-strong);
+  box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.08);
   transition: border-color 0.2s var(--ns-ease), box-shadow 0.2s var(--ns-ease);
 }
 
@@ -134,14 +223,14 @@ body {
   outline: none;
   border-color: var(--ns-accent);
   box-shadow:
-    inset 0 1px 2px 0 rgba(9, 10, 14, 0.04),
-    0 0 0 3px rgba(var(--ns-accent-rgb), 0.14);
+    inset 0 1px 2px 0 rgba(0, 0, 0, 0.06),
+    0 0 0 3px rgba(var(--ns-accent-rgb), 0.2);
 }
 
 /* Dot Matrix Atmospheric Drafting Surface */
 .ns-dot-matrix {
   background-image: radial-gradient(
-    rgba(9, 10, 14, 0.085) 1px,
+    var(--ns-pattern-ink) 1px,
     transparent 1px
   );
   background-size: 22px 22px;
@@ -150,28 +239,49 @@ body {
 /* Signal Architecture Studio Drafting Surfaces & Patterns */
 .ns-grid-hairline {
   background-image:
-    linear-gradient(to right, rgba(9, 10, 14, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(9, 10, 14, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, var(--ns-pattern-ink) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ns-pattern-ink) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
 .ns-diagonal-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(9, 10, 14, 0.042) 0px,
-    rgba(9, 10, 14, 0.042) 1px,
+    var(--ns-pattern-ink) 0px,
+    var(--ns-pattern-ink) 1px,
     transparent 1px,
     transparent 18px
   );
 }
 
-/* Fine Cross-Weave Paper Texture */
+/* Signature PDF Diagonal Crimson Hatching */
+.ns-corner-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(var(--ns-accent-rgb), 0.42) 0px,
+    rgba(var(--ns-accent-rgb), 0.42) 1.5px,
+    transparent 1.5px,
+    transparent 12px
+  );
+}
+
+/* Signature PDF 1-Point Crimson Perspective Horizon Floor Grid */
+.ns-perspective-floor {
+  background-image:
+    linear-gradient(to right, rgba(var(--ns-accent-rgb), 0.46) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--ns-accent-rgb), 0.46) 1px, transparent 1px);
+  background-size: 56px 38px;
+  transform: perspective(480px) rotateX(68deg);
+  transform-origin: center bottom;
+}
+
+/* Fine Cross-Weave Paper / Obsidian Carbon Texture */
 .ns-tex-carbon {
   background-image:
-    linear-gradient(45deg, rgba(9, 10, 14, 0.032) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(9, 10, 14, 0.032) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(9, 10, 14, 0.022) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(9, 10, 14, 0.022) 75%);
+    linear-gradient(45deg, var(--ns-pattern-ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--ns-pattern-ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--ns-pattern-ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--ns-pattern-ink) 75%);
   background-size: 16px 16px;
   background-position: 0 0, 0 8px, 8px -8px, -8px 0;
 }
@@ -180,8 +290,8 @@ body {
 .ns-tex-rings {
   background-image: repeating-radial-gradient(
     circle at 50% 45%,
-    rgba(9, 10, 14, 0.05) 0px,
-    rgba(9, 10, 14, 0.05) 1px,
+    var(--ns-pattern-ink) 0px,
+    var(--ns-pattern-ink) 1px,
     transparent 1px,
     transparent 44px
   );
@@ -191,8 +301,8 @@ body {
 .ns-tex-scanlines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(9, 10, 14, 0.034) 0px,
-    rgba(9, 10, 14, 0.034) 1px,
+    var(--ns-pattern-ink) 0px,
+    var(--ns-pattern-ink) 1px,
     transparent 1px,
     transparent 6px
   );
@@ -203,9 +313,9 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(var(--ns-accent-rgb), 0.18) 20%,
-    rgba(var(--ns-accent-rgb), 0.72) 50%,
-    rgba(var(--ns-accent-rgb), 0.18) 80%,
+    rgba(var(--ns-accent-rgb), 0.24) 20%,
+    rgba(var(--ns-accent-rgb), 0.8) 50%,
+    rgba(var(--ns-accent-rgb), 0.24) 80%,
     transparent 100%
   );
 }
@@ -213,37 +323,37 @@ body {
 .ns-panel {
   background: linear-gradient(
     180deg,
-    #ffffff 0%,
-    #f9fafc 100%
+    var(--ns-surface) 0%,
+    var(--ns-surface-elevated) 100%
   );
-  border: 1px solid rgba(9, 10, 14, 0.11);
+  border: 1px solid var(--ns-border);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-    0 18px 42px -24px rgba(9, 10, 14, 0.12);
+    inset 0 1px 0 0 var(--ns-glass-highlight),
+    0 18px 42px -24px rgba(0, 0, 0, 0.28);
 }
 
 .ns-panel-accent {
   background: linear-gradient(
     160deg,
-    #ffffff 0%,
-    rgba(var(--ns-accent-rgb), 0.04) 100%
+    var(--ns-surface) 0%,
+    rgba(var(--ns-accent-rgb), 0.08) 100%
   );
-  border: 1px solid rgba(var(--ns-accent-rgb), 0.42);
+  border: 1px solid rgba(var(--ns-accent-rgb), 0.45);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-    0 16px 38px -18px rgba(var(--ns-accent-rgb), 0.14);
+    inset 0 1px 0 0 var(--ns-glass-highlight),
+    0 18px 42px -18px rgba(var(--ns-accent-rgb), 0.22);
 }
 
 /* Long-form Blog Editorial Typography */
 .ns-article-prose {
-  color: #2e323b;
+  color: var(--ns-text-secondary);
   font-size: 1rem;
   line-height: 1.78;
 }
 .ns-article-prose h2 {
   margin-top: 2.4rem;
   margin-bottom: 0.9rem;
-  color: #090a0e;
+  color: var(--ns-text-primary);
   font-size: 1.65rem;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -252,7 +362,7 @@ body {
 .ns-article-prose h3 {
   margin-top: 1.8rem;
   margin-bottom: 0.65rem;
-  color: #090a0e;
+  color: var(--ns-text-primary);
   font-size: 1.25rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -261,7 +371,7 @@ body {
   margin-bottom: 1.15rem;
 }
 .ns-article-prose strong {
-  color: #090a0e;
+  color: var(--ns-text-primary);
   font-weight: 600;
 }
 .ns-article-prose a {
@@ -270,7 +380,7 @@ body {
   text-underline-offset: 3px;
 }
 .ns-article-prose a:hover {
-  color: #090a0e;
+  color: var(--ns-text-primary);
 }
 .ns-article-prose ul,
 .ns-article-prose ol {
@@ -289,18 +399,18 @@ body {
 .ns-article-prose blockquote {
   margin: 1.6rem 0;
   border-left: 3px solid var(--ns-accent);
-  background: #f6f7f9;
+  background: var(--ns-surface-elevated);
   padding: 1rem 1.25rem;
-  color: #090a0e;
+  color: var(--ns-text-primary);
   font-style: italic;
 }
 .ns-article-prose code {
-  border: 1px solid rgba(9, 10, 14, 0.12);
-  background: #f6f7f9;
+  border: 1px solid var(--ns-border);
+  background: var(--ns-surface-elevated);
   padding: 0.15rem 0.4rem;
   font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
   font-size: 0.875em;
-  color: #090a0e;
+  color: var(--ns-text-primary);
 }
 .ns-article-prose pre {
   margin: 1.5rem 0;

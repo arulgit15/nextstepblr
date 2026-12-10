@@ -101,9 +101,9 @@ export function ContactExperience({
       {/* SECTION 1: 12-Column Studio Intake Split */}
       <section
         id="contact"
-        className="relative overflow-hidden border-b border-black/10 px-4 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-14"
+        className="relative overflow-hidden border-b border-[var(--ns-border)] px-4 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-14"
       >
-        <SignalGridBackdrop variant="grid" />
+        <SignalGridBackdrop variant="grid" perspectiveFloor cornerHatch />
 
         <div className="relative z-10 mx-auto grid max-w-[1320px] grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left: Studio Brief + Direct Coordinates */}
@@ -112,23 +112,23 @@ export function ContactExperience({
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 Start A Project
               </span>
-              <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.03em] text-[#090A0E] sm:text-6xl">
+              <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.03em] text-[var(--ns-text-primary)] sm:text-6xl">
                 {contactData.hero.headline}{" "}
-                <span className="font-editorial font-normal italic text-ns-accent">
+                <span className="font-editorial font-normal italic text-ns-accent-soft">
                   {contactData.hero.headlineAccent}
                 </span>
               </h1>
-              <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
+              <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
                 {contactData.hero.subtitle}
               </p>
 
               <div className="mt-6">
                 <HeroIllustrationStage
-                  src="/images/contact-connect-character.webp"
-                  alt="Editorial illustration of two people exchanging a crimson message paper plane directly"
-                  width={802}
-                  height={462}
-                  maxWidthClass="max-w-[280px] sm:max-w-[310px]"
+                  src="/images/catalogue/mascots-device-heads.webp"
+                  alt="NextStep multi-discipline squad ready to discuss design, web, video, and growth"
+                  width={934}
+                  height={1078}
+                  maxWidthClass="max-w-[260px] sm:max-w-[295px]"
                   topBadge={{
                     icon: "zap",
                     eyebrow: "Direct Line",
@@ -139,32 +139,32 @@ export function ContactExperience({
               </div>
             </div>
 
-            <div className="mt-10 divide-y divide-black/10 border border-black/12 bg-white shadow-[0_16px_38px_-24px_rgba(9,10,14,0.12)]">
+            <div className="mt-10 divide-y divide-[var(--ns-border)] rounded-xl border border-[var(--ns-border)] bg-[var(--ns-surface)] shadow-[0_16px_38px_-24px_rgba(0,0,0,0.45)]">
               <a
                 href={`mailto:${config.contact.email}`}
-                className="flex items-center justify-between px-5 py-4 text-xs text-[#2E323B] transition hover:bg-[#F6F7F9] hover:text-[#090A0E]"
+                className="flex items-center justify-between px-5 py-4 text-xs text-[var(--ns-text-secondary)] transition hover:bg-[var(--ns-surface-elevated)] hover:text-[var(--ns-text-primary)]"
               >
                 <span className="flex items-center gap-3">
                   <Mail className="h-4 w-4 text-ns-accent-soft" />
                   <span>{config.contact.email}</span>
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#525866]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[var(--ns-text-muted)]" />
               </a>
               <a
                 href={`tel:${config.contact.phone.replace(/\s+/g, "")}`}
-                className="flex items-center justify-between px-5 py-4 text-xs text-[#2E323B] transition hover:bg-[#F6F7F9] hover:text-[#090A0E]"
+                className="flex items-center justify-between px-5 py-4 text-xs text-[var(--ns-text-secondary)] transition hover:bg-[var(--ns-surface-elevated)] hover:text-[var(--ns-text-primary)]"
               >
                 <span className="flex items-center gap-3">
                   <Phone className="h-4 w-4 text-ns-accent-soft" />
                   <span>{config.contact.phone}</span>
                 </span>
-                <ArrowRight className="h-3.5 w-3.5 text-[#525866]" />
+                <ArrowRight className="h-3.5 w-3.5 text-[var(--ns-text-muted)]" />
               </a>
-              <div className="flex items-start gap-3 px-5 py-4 text-xs text-[#454A57]">
+              <div className="flex items-start gap-3 px-5 py-4 text-xs text-[var(--ns-text-secondary)]">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ns-accent-soft" />
                 <span>{config.contact.address}</span>
               </div>
-              <div className="flex items-center gap-3 px-5 py-3.5 font-mono-tabular text-[11px] text-[#525866]">
+              <div className="flex items-center gap-3 px-5 py-3.5 font-mono-tabular text-[11px] text-[var(--ns-text-muted)]">
                 <Clock className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
                 <span>{config.contact.workingHours}</span>
               </div>
@@ -173,7 +173,7 @@ export function ContactExperience({
 
           {/* Right: Structured Studio Brief Form */}
           <div className="lg:col-span-7">
-            <TiltSpotlightCard accentGlow className="ns-panel-accent relative p-6 sm:p-10">
+            <TiltSpotlightCard accentGlow className="ns-panel-accent relative rounded-2xl p-6 sm:p-10">
               <div className="pointer-events-none absolute top-0 left-0 h-3.5 w-3.5 border-t-2 border-l-2 border-ns-accent" />
               <div className="pointer-events-none absolute top-0 right-0 h-3.5 w-3.5 border-t-2 border-r-2 border-ns-accent" />
               <div className="pointer-events-none absolute bottom-0 left-0 h-3.5 w-3.5 border-b-2 border-l-2 border-ns-accent" />
@@ -181,13 +181,13 @@ export function ContactExperience({
 
               {submitted ? (
                 <div className="py-12 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center bg-ns-accent/12 text-ns-accent-soft">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center bg-ns-accent/15 text-ns-accent-soft">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
-                  <h2 className="mt-5 text-2xl font-semibold text-[#090A0E]">
+                  <h2 className="mt-5 text-2xl font-semibold text-[var(--ns-text-primary)]">
                     Brief received!
                   </h2>
-                  <p className="mt-2 text-sm text-[#454A57]">
+                  <p className="mt-2 text-sm text-[var(--ns-text-secondary)]">
                     Your enquiry is in our studio pipeline. A{" "}
                     {config.brand.agencyName} strategist will reach out within
                     one business day.
@@ -245,7 +245,7 @@ export function ContactExperience({
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                        className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                       >
                         Your name *
                       </label>
@@ -256,19 +256,19 @@ export function ContactExperience({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Full name"
-                        className="ns-input h-11 w-full rounded-[6px] px-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
+                        className="ns-input h-11 w-full rounded-[6px] px-3.5 text-sm placeholder:text-[var(--ns-text-dim)]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-phone"
-                        className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                        className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                       >
                         Phone / WhatsApp
                       </label>
                       <div className="ns-input flex h-11 w-full items-center overflow-hidden rounded-[6px] focus-within:border-ns-accent">
-                        <span className="border-r border-black/10 px-3 font-mono-tabular text-xs font-medium text-[#525866]">
+                        <span className="border-r border-[var(--ns-border)] px-3 font-mono-tabular text-xs font-medium text-[var(--ns-text-muted)]">
                           {contactData.hero.phonePrefix}
                         </span>
                         <input
@@ -277,7 +277,7 @@ export function ContactExperience({
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="98765 43210"
-                          className="h-full w-full bg-transparent px-3 text-sm text-[#090A0E] placeholder:text-[#666C7A] focus:outline-none"
+                          className="h-full w-full bg-transparent px-3 text-sm text-[var(--ns-text-primary)] placeholder:text-[var(--ns-text-dim)] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -287,7 +287,7 @@ export function ContactExperience({
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                        className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                       >
                         Email *
                       </label>
@@ -298,14 +298,14 @@ export function ContactExperience({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="ns-input h-11 w-full rounded-[6px] px-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
+                        className="ns-input h-11 w-full rounded-[6px] px-3.5 text-sm placeholder:text-[var(--ns-text-dim)]"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-company"
-                        className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                        className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                       >
                         Business or website
                       </label>
@@ -315,7 +315,7 @@ export function ContactExperience({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="e.g. acmestudio.in"
-                        className="ns-input h-11 w-full rounded-[6px] px-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
+                        className="ns-input h-11 w-full rounded-[6px] px-3.5 text-sm placeholder:text-[var(--ns-text-dim)]"
                       />
                     </div>
                   </div>
@@ -323,16 +323,16 @@ export function ContactExperience({
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                      className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                     >
                       Primary focus{" "}
-                      <span className="text-[#525866]">(optional)</span>
+                      <span className="text-[var(--ns-text-muted)]">(optional)</span>
                     </label>
                     <select
                       id="contact-service"
                       value={serviceInterest}
                       onChange={(e) => setServiceInterest(e.target.value)}
-                      className="ns-input h-11 w-full rounded-[6px] px-3.5 text-sm text-[#090A0E]"
+                      className="ns-input h-11 w-full rounded-[6px] px-3.5 text-sm"
                     >
                       <option value="">Select service or retainer</option>
                       <option value="Full-Stack Growth Retainer">
@@ -352,9 +352,9 @@ export function ContactExperience({
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                      className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                     >
-                      Message <span className="text-[#525866]">(optional)</span>
+                      Message <span className="text-[var(--ns-text-muted)]">(optional)</span>
                     </label>
                     <textarea
                       id="contact-message"
@@ -362,14 +362,14 @@ export function ContactExperience({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Hi! We're looking to scale qualified inbound leads and rebuild our website..."
-                      className="ns-input w-full rounded-[6px] p-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
+                      className="ns-input w-full rounded-[6px] p-3.5 text-sm placeholder:text-[var(--ns-text-dim)]"
                     />
                   </div>
 
                   {error && (
                     <p
                       role="alert"
-                      className="border border-red-600/35 bg-red-50 px-3.5 py-2 text-xs text-red-700"
+                      className="border border-red-500/40 bg-red-950/35 px-3.5 py-2 text-xs text-red-300"
                     >
                       {error}
                     </p>
@@ -378,7 +378,7 @@ export function ContactExperience({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex h-12 w-full items-center justify-center gap-2 bg-ns-accent text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:bg-[#090A0E] hover:text-white disabled:opacity-60"
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-ns-accent text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:bg-white hover:text-[#090A0E] disabled:opacity-60"
                   >
                     <span>
                       {submitting ? "Sending..." : contactData.hero.submitLabel}
@@ -386,13 +386,13 @@ export function ContactExperience({
                     <ArrowRight className="h-4 w-4" />
                   </button>
 
-                  <div className="pt-1 text-center text-[11px] leading-relaxed text-[#525866]">
+                  <div className="pt-1 text-center text-[11px] leading-relaxed text-[var(--ns-text-muted)]">
                     <p>{contactData.hero.privacyNote}</p>
                     <p>
                       By submitting, you agree to our{" "}
                       <Link
                         href="/privacy-policy"
-                        className="text-[#090A0E] underline decoration-black/30 underline-offset-2 hover:text-ns-accent"
+                        className="text-[var(--ns-text-primary)] underline decoration-[var(--ns-border-strong)] underline-offset-2 hover:text-ns-accent-soft"
                       >
                         Privacy Policy
                       </Link>
@@ -407,7 +407,7 @@ export function ContactExperience({
       </section>
 
       {/* SECTION 2: What Happens Next — Bordered 3-Step Track */}
-      <section className="relative overflow-hidden border-b border-black/10 bg-[#F6F7F9] px-4 py-20 sm:px-8">
+      <section className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-4 py-20 sm:px-8">
         <SectionAtmosphere texture="diagonal" glow="bottom-left" horizonTop intensity="subtle" />
         <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -415,32 +415,32 @@ export function ContactExperience({
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 {contactData.stepsSection.badge}
               </span>
-              <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-[#090A0E] sm:text-5xl">
+              <h2 className="mt-2.5 text-3xl font-semibold tracking-[-0.03em] text-[var(--ns-text-primary)] sm:text-5xl">
                 {contactData.stepsSection.headline}{" "}
-                <span className="font-editorial font-normal italic text-ns-accent">
+                <span className="font-editorial font-normal italic text-ns-accent-soft">
                   {contactData.stepsSection.headlineAccent}
                 </span>
               </h2>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 divide-y divide-black/10 border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(9,10,14,0.12)] md:grid-cols-3 md:divide-x md:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-[var(--ns-border)] rounded-2xl border border-[var(--ns-border)] bg-[var(--ns-surface)] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)] md:grid-cols-3 md:divide-x md:divide-y-0">
             {contactData.stepsSection.steps.map((step, idx) => {
               const Icon = STEP_ICONS[idx % STEP_ICONS.length];
               return (
                 <div key={step.step} className="p-7 sm:p-8">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center border border-ns-accent/35 bg-ns-accent/10 text-ns-accent-soft">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-ns-accent/35 bg-ns-accent/15 text-ns-accent-soft">
                       <Icon className="h-4 w-4" />
                     </span>
-                    <span className="font-mono-tabular text-xs text-[#525866]">
+                    <span className="font-mono-tabular text-xs text-[var(--ns-text-muted)]">
                       {step.step}
                     </span>
                   </div>
-                  <h3 className="mt-6 text-lg font-semibold text-[#090A0E]">
+                  <h3 className="mt-6 text-lg font-semibold text-[var(--ns-text-primary)]">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#454A57] sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
                     {step.description}
                   </p>
                 </div>
@@ -461,31 +461,31 @@ export function ContactExperience({
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
               {contactData.faqSection.badge}
             </span>
-            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-[#090A0E] sm:text-5xl">
+            <h2 className="mt-3 text-4xl font-semibold tracking-[-0.03em] text-[var(--ns-text-primary)] sm:text-5xl">
               {contactData.faqSection.headline}{" "}
-              <span className="font-editorial font-normal italic text-ns-accent">
+              <span className="font-editorial font-normal italic text-ns-accent-soft">
                 {contactData.faqSection.headlineAccent}
               </span>
             </h2>
-            <p className="mt-4 text-xs text-[#525866]">
+            <p className="mt-4 text-xs text-[var(--ns-text-muted)]">
               {contactData.faqSection.bottomPrompt}
             </p>
             <a
               href={contactData.faqSection.bottomCtaHref || "#contact"}
-              className="mt-6 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-5 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-[#090A0E] hover:bg-[#090A0E] hover:text-white"
+              className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg border border-ns-accent bg-ns-accent px-5 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-[#090A0E]"
             >
               <span>{contactData.faqSection.bottomCtaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <div className="divide-y divide-black/10 border-y border-black/10 lg:col-span-8">
+          <div className="divide-y divide-[var(--ns-border)] border-y border-[var(--ns-border)] lg:col-span-8">
             {contactData.faqSection.items.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div
                   key={`${item.number}-${idx}`}
-                  className={isOpen ? "bg-[#F6F7F9]" : ""}
+                  className={isOpen ? "bg-[var(--ns-surface-elevated)]" : ""}
                 >
                   <button
                     type="button"
@@ -496,21 +496,21 @@ export function ContactExperience({
                     <div className="flex items-center gap-4">
                       <span
                         className={`font-mono-tabular text-xs font-semibold ${
-                          isOpen ? "text-ns-accent-soft" : "text-[#525866]"
+                          isOpen ? "text-ns-accent-soft" : "text-[var(--ns-text-muted)]"
                         }`}
                       >
                         {item.number}
                       </span>
-                      <span className="text-sm font-semibold text-[#090A0E] sm:text-base">
+                      <span className="text-sm font-semibold text-[var(--ns-text-primary)] sm:text-base">
                         {item.question}
                       </span>
                     </div>
 
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center border transition ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md border transition ${
                         isOpen
                           ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
-                          : "border-black/15 bg-white text-[#2E323B]"
+                          : "border-[var(--ns-border)] bg-[var(--ns-surface)] text-[var(--ns-text-secondary)]"
                       }`}
                     >
                       {isOpen ? (
@@ -530,7 +530,7 @@ export function ContactExperience({
                         transition={{ duration: 0.25, ease: NS_EASE }}
                         className="overflow-hidden"
                       >
-                        <div className="px-4 pb-5 pl-12 text-sm leading-relaxed text-[#454A57] sm:px-6 sm:pl-14">
+                        <div className="px-4 pb-5 pl-12 text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:px-6 sm:pl-14">
                           {item.answer}
                         </div>
                       </motion.div>

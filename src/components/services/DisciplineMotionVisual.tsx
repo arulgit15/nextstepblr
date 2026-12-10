@@ -105,13 +105,13 @@ export function DisciplineMotionVisual({ id }: { id: DisciplineId }) {
 
   if (id === "graphic-design") {
     return (
-      <div className="relative overflow-hidden rounded-2xl border border-black/15 bg-white p-5 shadow-[0_24px_56px_-24px_rgba(9,10,14,0.16)] sm:p-6">
-        <div className="flex items-center justify-between border-b border-black/10 pb-3.5">
-          <span className="flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C60000]">
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--ns-border-strong)] bg-[var(--ns-surface)] p-5 shadow-[0_24px_56px_-24px_rgba(0,0,0,0.45)] sm:p-6">
+        <div className="flex items-center justify-between border-b border-[var(--ns-border)] pb-3.5">
+          <span className="flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-ns-accent-soft">
             <Palette className="h-3.5 w-3.5" />
             Brand Visual System
           </span>
-          <span className="rounded bg-[#090A0E] px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-white">
+          <span className="rounded bg-[#BD1622] px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-white">
             Thumb-Stopper
           </span>
         </div>
@@ -121,52 +121,52 @@ export function DisciplineMotionVisual({ id }: { id: DisciplineId }) {
           <motion.div
             animate={prefersReduced ? undefined : { y: [0, -4, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="rounded-xl border border-black/10 bg-[#090A0E] p-3 text-white"
+            className="rounded-xl border border-white/12 bg-[#090A0E] p-3 text-white"
           >
-            <div className="h-8 w-8 rounded-lg bg-[#E00000]" />
-            <div className="mt-3 font-mono-tabular text-[10px] text-[#FF6B6B]">
-              #E00000
+            <div className="h-8 w-8 rounded-lg bg-[#BD1622]" />
+            <div className="mt-3 font-mono-tabular text-[10px] text-[#FF858D]">
+              #BD1622
             </div>
-            <div className="text-xs font-semibold">Primary Red</div>
+            <div className="text-xs font-semibold">Primary Crimson</div>
           </motion.div>
 
           <motion.div
             animate={prefersReduced ? undefined : { y: [0, 4, 0] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-            className="rounded-xl border border-black/10 bg-[#F6F7F9] p-3 text-[#090A0E]"
+            className="rounded-xl border border-[var(--ns-border)] bg-[var(--ns-surface-elevated)] p-3 text-[var(--ns-text-primary)]"
           >
-            <div className="flex h-8 items-center font-editorial text-2xl italic text-[#090A0E]">
+            <div className="flex h-8 items-center font-editorial text-2xl italic text-[var(--ns-text-primary)]">
               Aa
             </div>
-            <div className="mt-3 font-mono-tabular text-[10px] text-[#525866]">
+            <div className="mt-3 font-mono-tabular text-[10px] text-[var(--ns-text-muted)]">
               Typography
             </div>
-            <div className="text-xs font-semibold">Editorial Serif</div>
+            <div className="text-xs font-semibold">Display + Serif</div>
           </motion.div>
 
           <motion.div
             animate={prefersReduced ? undefined : { y: [0, -3, 0] }}
             transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-            className="rounded-xl border border-[#C60000]/25 bg-[#FFF5F5] p-3 text-[#090A0E]"
+            className="rounded-xl border border-ns-accent/35 bg-ns-accent/10 p-3 text-[var(--ns-text-primary)]"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#C60000] shadow-xs">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-ns-accent text-white shadow-xs">
               <Layers className="h-4 w-4" />
             </div>
-            <div className="mt-3 font-mono-tabular text-[10px] text-[#C60000]">
+            <div className="mt-3 font-mono-tabular text-[10px] text-ns-accent-soft">
               Grid System
             </div>
             <div className="text-xs font-semibold">Unified Ads</div>
           </motion.div>
         </div>
 
-        <div className="mt-4 rounded-xl border border-black/10 bg-[#FAFBFD] p-3.5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#090A0E]">
+        <div className="mt-4 rounded-xl border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] p-3.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[var(--ns-text-primary)]">
             <span>Scroll-Stopping Visual Hierarchy</span>
-            <span className="font-mono-tabular text-[11px] text-[#C60000]">
+            <span className="font-mono-tabular text-[11px] text-ns-accent-soft">
               Zero Templates
             </span>
           </div>
-          <p className="mt-1 text-[11px] text-[#454A57]">
+          <p className="mt-1 text-[11px] text-[var(--ns-text-secondary)]">
             Built from customer psychology, product value &amp; clear messaging.
           </p>
         </div>
@@ -237,29 +237,29 @@ export function DisciplineMotionVisual({ id }: { id: DisciplineId }) {
 
   // brand-strategy
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-black/15 bg-white p-5 shadow-[0_24px_56px_-24px_rgba(9,10,14,0.16)] sm:p-6">
-      <div className="flex items-center justify-between border-b border-black/10 pb-3.5">
-        <span className="flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C60000]">
+    <div className="relative overflow-hidden rounded-2xl border border-[var(--ns-border-strong)] bg-[var(--ns-surface)] p-5 shadow-[0_24px_56px_-24px_rgba(0,0,0,0.45)] sm:p-6">
+      <div className="flex items-center justify-between border-b border-[var(--ns-border)] pb-3.5">
+        <span className="flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-ns-accent-soft">
           <Compass className="h-3.5 w-3.5" />
           Positioning Advantage
         </span>
-        <span className="rounded bg-[#090A0E] px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-white">
+        <span className="rounded bg-[#BD1622] px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-white">
           Category Leader
         </span>
       </div>
 
       {/* Animated Positioning Space Card */}
-      <div className="relative mt-5 flex h-40 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-[#FAFBFD]">
+      <div className="relative mt-5 flex h-40 items-center justify-center overflow-hidden rounded-xl border border-[var(--ns-border)] bg-[var(--ns-bg-alt)]">
         <motion.div
           animate={prefersReduced ? undefined : { scale: [1, 1.08, 1] }}
           transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-          className="h-28 w-28 rounded-full border border-dashed border-[#E00000]/35"
+          className="h-28 w-28 rounded-full border border-dashed border-ns-accent/45"
         />
         <div className="absolute flex items-center gap-3">
-          <div className="rounded-lg border border-black/10 bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#525866] line-through opacity-75">
+          <div className="rounded-lg border border-[var(--ns-border)] bg-[var(--ns-surface)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--ns-text-muted)] line-through opacity-75">
             Lookalike Competitors
           </div>
-          <div className="rounded-lg bg-[#090A0E] px-3 py-2 text-xs font-semibold text-white shadow-lg ring-2 ring-[#E00000]">
+          <div className="rounded-lg bg-[#090A0E] px-3 py-2 text-xs font-semibold text-white shadow-lg ring-2 ring-ns-accent">
             Your Brand Space
           </div>
         </div>
@@ -269,7 +269,7 @@ export function DisciplineMotionVisual({ id }: { id: DisciplineId }) {
         {["Clear Voice", "Market Fit", "Brand Recall"].map((tag) => (
           <div
             key={tag}
-            className="rounded-lg border border-black/10 bg-[#F6F7F9] py-2 font-semibold text-[#090A0E]"
+            className="rounded-lg border border-[var(--ns-border)] bg-[var(--ns-surface-elevated)] py-2 font-semibold text-[var(--ns-text-primary)]"
           >
             {tag}
           </div>

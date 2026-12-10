@@ -109,7 +109,7 @@ export function LeadModal({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center border border-black/12 bg-[#F6F7F9] text-[#525866] transition hover:border-ns-accent hover:text-[#090A0E]"
+              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-md border border-[var(--ns-border)] bg-[var(--ns-surface-elevated)] text-[var(--ns-text-muted)] transition hover:border-ns-accent hover:text-[var(--ns-text-primary)]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -127,13 +127,13 @@ export function LeadModal({
 
             {success ? (
               <div className="py-6 text-center">
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-ns-accent/12 text-ns-accent">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-ns-accent/15 text-ns-accent-soft">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
-                <h3 className="text-2xl font-semibold text-[#090A0E]">
+                <h3 className="text-2xl font-semibold text-[var(--ns-text-primary)]">
                   Request received.
                 </h3>
-                <p className="mt-2 text-sm text-[#454A57]">
+                <p className="mt-2 text-sm text-[var(--ns-text-secondary)]">
                   Thank you! A NextStep growth strategist will reach out{" "}
                   {config.contact.replySlaText.toLowerCase()}
                 </p>
@@ -154,7 +154,7 @@ export function LeadModal({
                       setSuccess(false);
                       onClose();
                     }}
-                    className="inline-flex h-11 items-center justify-center rounded-full bg-[#090A0E] px-6 text-sm font-semibold text-white transition hover:bg-ns-accent"
+                    className="inline-flex h-11 items-center justify-center rounded-full bg-[var(--ns-surface-invert)] px-6 text-sm font-semibold text-[var(--ns-bg)] transition hover:bg-ns-accent hover:text-white"
                   >
                     Back to site
                   </button>
@@ -165,15 +165,15 @@ export function LeadModal({
                 <div className="text-center">
                   <h2
                     id="lead-modal-title"
-                    className="text-2xl font-semibold tracking-tight text-[#090A0E] sm:text-[26px]"
+                    className="text-2xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-[26px]"
                   >
                     {config.leadModal.heading}
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-[#454A57] sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
                     {config.leadModal.subheading}
                   </p>
-                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#F6F7F9] px-3 py-1 text-[11px] font-medium text-[#2E323B]">
-                    <Sparkles className="h-3 w-3 text-ns-accent" />
+                  <div className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--ns-border)] bg-[var(--ns-surface-elevated)] px-3 py-1 text-[11px] font-medium text-[var(--ns-text-secondary)]">
+                    <Sparkles className="h-3 w-3 text-ns-accent-soft" />
                     <span>{config.leadModal.badgeText}</span>
                   </div>
                 </div>
@@ -195,7 +195,7 @@ export function LeadModal({
                     <div>
                       <label
                         htmlFor="modal-name"
-                        className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                        className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                       >
                         Name
                       </label>
@@ -206,13 +206,13 @@ export function LeadModal({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Enter your name"
-                        className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
+                        className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm placeholder:text-[var(--ns-text-dim)]"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="modal-phone"
-                        className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                        className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                       >
                         Phone
                       </label>
@@ -222,7 +222,7 @@ export function LeadModal({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="Enter your phone"
-                        className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
+                        className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm placeholder:text-[var(--ns-text-dim)]"
                       />
                     </div>
                   </div>
@@ -230,7 +230,7 @@ export function LeadModal({
                   <div>
                     <label
                       htmlFor="modal-email"
-                      className="mb-1.5 block text-xs font-medium text-[#2E323B]"
+                      className="mb-1.5 block text-xs font-medium text-[var(--ns-text-secondary)]"
                     >
                       Email
                     </label>
@@ -241,14 +241,14 @@ export function LeadModal({
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
-                      className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm text-[#090A0E] placeholder:text-[#666C7A]"
+                      className="ns-input h-11 w-full rounded-[8px] px-3.5 text-sm placeholder:text-[var(--ns-text-dim)]"
                     />
                   </div>
 
                   {error && (
                     <p
                       role="alert"
-                      className="rounded-[8px] border border-red-600/30 bg-red-50 px-3 py-2 text-xs text-red-700"
+                      className="rounded-[8px] border border-red-500/40 bg-red-950/35 px-3 py-2 text-xs text-red-300"
                     >
                       {error}
                     </p>
@@ -257,7 +257,7 @@ export function LeadModal({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="group relative flex h-12 w-full items-center justify-center rounded-full bg-ns-accent text-sm font-semibold tracking-wide text-white transition hover:bg-[#090A0E] disabled:opacity-60"
+                    className="group relative flex h-12 w-full items-center justify-center rounded-full bg-ns-accent text-sm font-semibold tracking-wide text-white transition hover:bg-white hover:text-[#090A0E] disabled:opacity-60"
                   >
                     <span className="uppercase tracking-[0.14em]">
                       {submitting
@@ -269,7 +269,7 @@ export function LeadModal({
                     </span>
                   </button>
 
-                  <p className="text-center text-[11px] text-[#525866]">
+                  <p className="text-center text-[11px] text-[var(--ns-text-muted)]">
                     {config.leadModal.privacyText.replace(
                       "Privacy Policy",
                       ""
@@ -277,7 +277,7 @@ export function LeadModal({
                     <Link
                       href="/privacy-policy"
                       onClick={onClose}
-                      className="text-[#090A0E] underline decoration-black/30 underline-offset-2 hover:text-ns-accent"
+                      className="text-[var(--ns-text-primary)] underline decoration-[var(--ns-border-strong)] underline-offset-2 hover:text-ns-accent-soft"
                     >
                       Privacy Policy
                     </Link>

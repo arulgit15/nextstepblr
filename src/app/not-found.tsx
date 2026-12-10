@@ -11,16 +11,16 @@ export default function NotFound() {
         <span className="font-mono-tabular border border-ns-accent/45 bg-ns-accent/10 px-3 py-1 text-xs font-semibold text-ns-accent-soft">
           404 · ROUTE NOT FOUND
         </span>
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-[#090A0E] sm:text-5xl">
+        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
           Page not found
         </h1>
-        <p className="mt-3 text-sm text-[#454A57]">
+        <p className="mt-3 text-sm text-[var(--ns-text-secondary)]">
           The route you requested has moved or doesn&apos;t exist in the
           NextStep workspace.
         </p>
         <Link
           href="/"
-          className="mt-8 inline-flex h-11 items-center gap-2 bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:bg-[#090A0E] hover:text-white"
+          className="mt-8 inline-flex h-11 items-center gap-2 rounded-lg bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:bg-white hover:text-[#090A0E]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Return home</span>

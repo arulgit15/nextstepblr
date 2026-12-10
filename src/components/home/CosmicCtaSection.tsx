@@ -2,20 +2,12 @@
 
 import React from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
+import { CrimsonWaveDivider } from "@/components/cosmic/CatalogueDecorators";
 import { MagneticButton, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { useLeadModal } from "@/components/layout/PublicShell";
-
-const AmbientShaderCanvas = dynamic(
-  () =>
-    import("@/components/motion/AmbientShaderCanvas").then(
-      (m) => m.AmbientShaderCanvas
-    ),
-  { ssr: false }
-);
 
 export function CosmicCtaSection({
   headline,
@@ -31,19 +23,12 @@ export function CosmicCtaSection({
   const { openLeadModal } = useLeadModal();
 
   return (
-    <section className="relative overflow-hidden bg-[#F6F7F9] px-4 py-24 sm:px-8 sm:py-28">
-      <div
-        aria-hidden="true"
-        className="ns-diagonal-hatch pointer-events-none absolute inset-0 opacity-65"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.55),rgba(246,247,249,0.94)_80%)]"
-      />
-      <SignalGridBackdrop variant="diagonal" />
+    <section className="relative overflow-hidden bg-[var(--ns-bg-alt)] px-4 py-24 sm:px-8 sm:py-28">
+      <SignalGridBackdrop variant="diagonal" perspectiveFloor />
+      <CrimsonWaveDivider placement="bottom" className="opacity-45" />
 
       <Reveal className="relative z-10 mx-auto max-w-[1160px]">
-        <TiltSpotlightCard accentGlow className="ns-panel-accent relative p-8 sm:p-14 lg:p-16">
+        <TiltSpotlightCard accentGlow className="ns-crimson-glass relative rounded-[24px] p-8 sm:p-14 lg:p-16">
           <div className="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-ns-accent" />
           <div className="pointer-events-none absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-ns-accent" />
           <div className="pointer-events-none absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-ns-accent" />
@@ -53,7 +38,7 @@ export function CosmicCtaSection({
           <svg
             viewBox="0 0 120 120"
             aria-hidden="true"
-            className="pointer-events-none absolute -top-6 -right-6 hidden h-28 w-28 opacity-25 lg:block"
+            className="pointer-events-none absolute -top-6 -right-6 hidden h-28 w-28 opacity-35 lg:block"
           >
             <circle
               cx="60"
@@ -73,18 +58,18 @@ export function CosmicCtaSection({
                 repeatCount="indefinite"
               />
             </circle>
-            <circle cx="60" cy="60" r="22" fill="none" stroke="rgba(9,10,14,0.35)" strokeWidth="1" />
+            <circle cx="60" cy="60" r="22" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1" />
           </svg>
 
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
+            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF858D]">
               Next Step · Start Here
             </span>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[#090A0E] sm:text-5xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
               {headline}
             </h2>
-            <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
+            <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[#E8DCDF] sm:text-base">
               {subheadline}
             </p>
           </div>
@@ -92,14 +77,14 @@ export function CosmicCtaSection({
           <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
             <MagneticButton
               onClick={() => openLeadModal("bottom_cosmic_cta")}
-              className="inline-flex h-12 w-full items-center justify-center gap-2.5 bg-ns-accent px-7 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:bg-[#090A0E] hover:text-white lg:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-lg bg-white px-7 text-xs font-semibold uppercase tracking-[0.08em] text-[#090A0E] transition hover:bg-ns-accent hover:text-white lg:w-auto"
             >
               <span>{ctaLabel}</span>
               <ArrowRight className="h-4 w-4" />
             </MagneticButton>
             <Link
               href={ctaHref || "/contact"}
-              className="inline-flex h-12 w-full items-center justify-center border border-black/15 bg-[#F6F7F9] px-6 text-xs font-semibold text-[#090A0E] transition hover:border-ns-accent hover:text-ns-accent-soft lg:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/25 bg-black/45 px-6 text-xs font-semibold text-white transition hover:border-white lg:w-auto"
             >
               Open full contact brief
             </Link>

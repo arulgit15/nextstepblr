@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArchiveRestore, Check, KeyRound, Plus, Save, Shield, Trash2, UserPlus } from "lucide-react";
 import type { AdminRole, AdminUser, CmsBackup, LegalPageData, SiteConfigData } from "@/types/cms";
-import { BRAND_THEME_PRESETS, getContrastInk, hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
+import { BRAND_THEME_PRESETS, getContrastInk, hexToRgbTuple, isDarkSurface, normalizeHex } from "@/lib/color-utils";
 import {
   EDITORIAL_FONT_OPTIONS,
   PRIMARY_FONT_OPTIONS,
@@ -92,14 +92,13 @@ export function BrandAndSettingsModule({
       const d = await res.json();
       setHasDraft(Boolean(d.hasUnpublishedChanges));
       if (publishNow) {
-        const accent = normalizeHex(config.brand.accentColor, "#E00000");
+        const accent = normalizeHex(config.brand.accentColor, "#BD1622");
+        const bg = normalizeHex(config.brand.backgroundColor, "#000000");
+        document.documentElement.dataset.theme = isDarkSurface(bg) ? "dark" : "light";
         document.documentElement.style.setProperty("--ns-accent", accent);
         document.documentElement.style.setProperty("--ns-accent-rgb", hexToRgbTuple(accent));
         document.documentElement.style.setProperty("--ns-accent-ink", getContrastInk(accent));
-        document.documentElement.style.setProperty(
-          "--ns-bg",
-          normalizeHex(config.brand.backgroundColor, "#FFFFFF")
-        );
+        document.documentElement.style.setProperty("--ns-bg", bg);
         document.documentElement.style.setProperty(
           "--ns-font-primary",
           resolvePrimaryFontVar(config.brand.fontPrimary)
@@ -242,7 +241,9 @@ export function BrandAndSettingsModule({
             {BRAND_THEME_PRESETS.map((preset) => {
               const isSelected =
                 normalizeHex(config.brand.accentColor) ===
-                normalizeHex(preset.accentColor);
+                  normalizeHex(preset.accentColor) &&
+                normalizeHex(config.brand.backgroundColor) ===
+                  normalizeHex(preset.backgroundColor);
               return (
                 <button
                   key={preset.id}
@@ -254,6 +255,8 @@ export function BrandAndSettingsModule({
                         ...config.brand,
                         accentColor: preset.accentColor,
                         backgroundColor: preset.backgroundColor,
+                        fontPrimary: preset.fontPrimary,
+                        fontEditorial: preset.fontEditorial,
                       },
                     })
                   }

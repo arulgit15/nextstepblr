@@ -15,8 +15,8 @@ import {
 import type { PortfolioCategory, PortfolioProject } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
+import { CornerDiagonalHatch } from "@/components/cosmic/CatalogueDecorators";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
-import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
@@ -77,61 +77,67 @@ export function WorkShowcase({
 
   return (
     <div className="bg-[var(--ns-bg)]">
-      {/* Editorial Showcase Hero + Client Ticker */}
-      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-24 pb-10 sm:px-8 lg:pt-28 lg:pb-12">
-        <SignalGridBackdrop variant="grid" />
+      {/* PDF Page 14 Portfolio Showcase Hero + Mascot Squad */}
+      <section className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] px-4 pt-24 pb-10 sm:px-8 lg:pt-28 lg:pb-12">
+        <SignalGridBackdrop variant="grid" perspectiveFloor cornerHatch />
+        <CornerDiagonalHatch position="bottom-left" className="opacity-55" />
 
         <div className="relative z-10 mx-auto max-w-[1360px]">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
-                Recent Client Work
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="inline-flex items-center gap-2 border border-ns-accent/45 bg-[#090A0E] px-3.5 py-1 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.24em] text-[#FF858D]">
+                <span className="h-2 w-2 bg-ns-accent" />
+                <span>Our Portfolio · Recent Client Work</span>
               </span>
-              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-[4.35rem]">
+              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-[var(--ns-text-primary)] sm:text-6xl lg:text-[4.35rem]">
                 Live websites and platforms{" "}
-                <span className="font-editorial font-normal italic text-ns-accent">
+                <span className="font-editorial font-normal italic text-ns-accent-soft">
                   built for real businesses
                 </span>
               </h1>
-              <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
+              <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
                 Explore live client launches across e-commerce, real estate, and
                 civic technology engineered by NextStep.
               </p>
               <a
                 href="#case-studies"
-                className="mt-7 inline-flex h-11 items-center gap-2 border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-[#090A0E] hover:bg-[#090A0E] hover:text-white"
+                className="mt-7 inline-flex h-11 items-center gap-2 rounded-lg border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-[#090A0E]"
               >
                 <span>Browse client launches</span>
                 <ArrowDown className="h-3.5 w-3.5" />
               </a>
             </div>
-            <div className="lg:col-span-4">
-              <HeroIllustrationStage
-                src="/images/work-results-character.webp"
-                alt="Editorial illustration of a growth strategist pointing toward rising performance bars and a crimson spotlight arrow"
-                width={429}
-                height={483}
-                maxWidthClass="max-w-[235px] sm:max-w-[255px]"
-                topBadge={{
-                  icon: "layers",
-                  eyebrow: "Case Studies",
-                  label: "Real Client Launches",
-                }}
-                bottomBadge={{ label: "Built for Conversion" }}
-              />
+            <div className="relative lg:col-span-5">
+              <div className="relative mx-auto flex max-w-[440px] flex-col items-center justify-end">
+                <div
+                  aria-hidden="true"
+                  className="font-display-pdf pointer-events-none select-none text-center text-[4.5rem] leading-none tracking-[0.16em] text-[var(--ns-text-primary)]/16 sm:text-[6.25rem]"
+                >
+                  PORTFOLIO
+                </div>
+                <img
+                  src="/images/catalogue/mascots-device-heads.webp"
+                  alt="NextStep four-discipline creative, engineering, cinema camera, and analytics squad"
+                  width={934}
+                  height={1078}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="relative z-10 -mt-10 h-auto w-[78%] max-w-[330px] object-contain drop-shadow-[0_24px_40px_rgba(189,22,34,0.34)] sm:-mt-14"
+                />
+              </div>
             </div>
           </div>
 
           {clientLogos.length > 0 && (
-            <div className="mt-9 border-t border-black/10 pt-5">
+            <div className="mt-9 border-t border-[var(--ns-border)] pt-5">
               <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
-                <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[#525866]">
+                <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[var(--ns-text-muted)]">
                   Partner brands:
                 </span>
                 {clientLogos.map((logo) => (
                   <span
                     key={logo}
-                    className="text-xs font-semibold uppercase tracking-wider text-[#2E323B] transition hover:text-ns-accent-soft"
+                    className="text-xs font-semibold uppercase tracking-wider text-[var(--ns-text-secondary)] transition hover:text-ns-accent-soft"
                   >
                     {logo}
                   </span>
@@ -145,12 +151,12 @@ export function WorkShowcase({
       {/* Split-Stage Interactive Case Study Stage */}
       <section
         id="case-studies"
-        className="relative overflow-hidden border-b border-black/[0.08] bg-[#F6F7F9] px-4 py-16 sm:px-8 sm:py-24"
+        className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-4 py-16 sm:px-8 sm:py-24"
       >
         <SectionAtmosphere texture="carbon" glow="top-right" horizonTop intensity="medium" />
         <div className="relative z-10 mx-auto max-w-[1360px]">
-          <Reveal className="flex flex-col justify-between gap-6 border-b border-black/10 pb-8 lg:flex-row lg:items-end">
-            <h2 className="text-3xl font-semibold tracking-tight text-[#090A0E] sm:text-5xl">
+          <Reveal className="flex flex-col justify-between gap-6 border-b border-[var(--ns-border)] pb-8 lg:flex-row lg:items-end">
+            <h2 className="text-3xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
               Live launches built by our studio.
             </h2>
 
@@ -159,10 +165,10 @@ export function WorkShowcase({
               <button
                 type="button"
                 onClick={() => selectCategory("all")}
-                className={`h-9 border px-4 text-xs font-semibold transition ${
+                className={`h-9 rounded-lg border px-4 text-xs font-semibold transition ${
                   selectedCat === "all"
                     ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
-                    : "border-black/12 bg-white text-[#2E323B] hover:border-black/30 hover:text-[#090A0E]"
+                    : "border-[var(--ns-border)] bg-[var(--ns-surface)] text-[var(--ns-text-secondary)] hover:border-ns-accent/55 hover:text-[var(--ns-text-primary)]"
                 }`}
               >
                 All work
@@ -172,10 +178,10 @@ export function WorkShowcase({
                   key={c.id}
                   type="button"
                   onClick={() => selectCategory(c.id)}
-                  className={`h-9 border px-4 text-xs font-semibold transition ${
+                  className={`h-9 rounded-lg border px-4 text-xs font-semibold transition ${
                     selectedCat === c.id
                       ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
-                      : "border-black/12 bg-white text-[#2E323B] hover:border-black/30 hover:text-[#090A0E]"
+                      : "border-[var(--ns-border)] bg-[var(--ns-surface)] text-[var(--ns-text-secondary)] hover:border-ns-accent/55 hover:text-[var(--ns-text-primary)]"
                   }`}
                 >
                   {c.name}
@@ -194,9 +200,9 @@ export function WorkShowcase({
                   exit={{ opacity: 0, x: -direction * 24 }}
                   transition={{ duration: 0.34, ease: NS_EASE }}
                 >
-                  <TiltSpotlightCard accentGlow className="ns-panel grid grid-cols-1 lg:grid-cols-12">
+                  <TiltSpotlightCard accentGlow className="ns-panel grid grid-cols-1 rounded-2xl lg:grid-cols-12">
                   {/* Left: Crisp Dark Gallery Browser Viewport */}
-                  <div className="border-b border-black/10 bg-[#090A0E] p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
+                  <div className="border-b border-[var(--ns-border)] bg-[#090A0E] p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
                     <div className="mb-3 flex items-center justify-between font-mono-tabular text-[11px] text-[#9CA3AF]">
                       <span>CLIENT · {activeProject.clientName}</span>
                       <span>
@@ -273,35 +279,35 @@ export function WorkShowcase({
                   </div>
 
                   {/* Right: Case Study Brief & Testimonial */}
-                  <div className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-5">
+                  <div className="flex flex-col justify-between bg-[var(--ns-surface)] p-6 sm:p-8 lg:col-span-5">
                     <div>
                       <span className="border border-ns-accent/35 bg-ns-accent/10 px-3 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
                         {activeProject.categoryName || "Case Study"}
                       </span>
-                      <h3 className="mt-3 text-2xl font-semibold text-[#090A0E]">
+                      <h3 className="mt-3 text-2xl font-semibold text-[var(--ns-text-primary)]">
                         {activeProject.title}
                       </h3>
-                      <p className="mt-2.5 text-xs leading-relaxed text-[#454A57] sm:text-sm">
+                      <p className="mt-2.5 text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
                         {activeProject.summary}
                       </p>
 
                       {activeProject.metricsHighlight && (
-                        <div className="mt-5 border-l-2 border-ns-accent bg-ns-accent/[0.06] px-4 py-3 text-xs font-semibold text-ns-accent-soft">
+                        <div className="mt-5 border-l-2 border-ns-accent bg-ns-accent/[0.08] px-4 py-3 text-xs font-semibold text-ns-accent-soft">
                           Impact: {activeProject.metricsHighlight}
                         </div>
                       )}
 
                       {activeProject.testimonialQuote && (
-                        <div className="mt-5 border border-black/10 bg-[#F6F7F9] p-4">
+                        <div className="mt-5 rounded-xl border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] p-4">
                           <Quote className="h-3.5 w-3.5 text-ns-accent-soft" />
-                          <p className="mt-2 text-xs italic leading-relaxed text-[#090A0E] sm:text-sm">
+                          <p className="mt-2 text-xs italic leading-relaxed text-[var(--ns-text-primary)] sm:text-sm">
                             &ldquo;{activeProject.testimonialQuote}&rdquo;
                           </p>
                           <div className="mt-2.5 text-[11px]">
-                            <span className="font-semibold text-[#090A0E]">
+                            <span className="font-semibold text-[var(--ns-text-primary)]">
                               {activeProject.testimonialAuthor}
                             </span>
-                            <span className="text-[#525866]">
+                            <span className="text-[var(--ns-text-muted)]">
                               {" "}
                               · {activeProject.testimonialRole}
                             </span>
@@ -313,7 +319,7 @@ export function WorkShowcase({
                         {activeProject.deliverables.map((del) => (
                           <span
                             key={del}
-                            className="inline-flex items-center gap-1.5 border border-black/10 bg-[#F6F7F9] px-2.5 py-1 text-[11px] font-medium text-[#2E323B]"
+                            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ns-border)] bg-[var(--ns-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--ns-text-secondary)]"
                           >
                             <Check className="h-3 w-3 text-ns-accent-soft" />
                             <span>{del}</span>
@@ -322,13 +328,13 @@ export function WorkShowcase({
                       </div>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-black/10 pt-5">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ns-border)] pt-5">
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => stepProject(-1)}
                           aria-label="Previous project"
-                          className="inline-flex h-10 w-10 items-center justify-center border border-black/15 bg-white text-[#090A0E] hover:border-ns-accent"
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-[var(--ns-text-primary)] hover:border-ns-accent"
                         >
                           <ArrowLeft className="h-4 w-4" />
                         </button>
@@ -336,7 +342,7 @@ export function WorkShowcase({
                           type="button"
                           onClick={() => stepProject(1)}
                           aria-label="Next project"
-                          className="inline-flex h-10 w-10 items-center justify-center border border-black/15 bg-white text-[#090A0E] hover:border-ns-accent"
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-[var(--ns-text-primary)] hover:border-ns-accent"
                         >
                           <ArrowRight className="h-4 w-4" />
                         </button>
@@ -348,7 +354,7 @@ export function WorkShowcase({
                             href={activeProject.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center gap-1.5 border border-black/15 bg-[#F6F7F9] px-3.5 text-xs font-medium text-[#090A0E] hover:border-ns-accent"
+                            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] px-3.5 text-xs font-medium text-[var(--ns-text-primary)] hover:border-ns-accent"
                           >
                             <span>Live site</span>
                             <ExternalLink className="h-3.5 w-3.5" />
@@ -358,7 +364,7 @@ export function WorkShowcase({
                           href={`/contact?project=${encodeURIComponent(
                             activeProject.title
                           )}`}
-                          className="inline-flex h-10 items-center gap-1.5 bg-ns-accent px-4 text-xs font-semibold text-ns-accent-ink transition hover:bg-[#090A0E] hover:text-white"
+                          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-ns-accent px-4 text-xs font-semibold text-ns-accent-ink transition hover:bg-white hover:text-[#090A0E]"
                         >
                           <span>Build similar</span>
                           <ExternalLink className="h-3.5 w-3.5" />
@@ -382,15 +388,15 @@ export function WorkShowcase({
                         setActiveIndex(idx);
                         setSlideIndex(0);
                       }}
-                      className={`border p-3 text-left transition ${
+                      className={`rounded-xl border p-3 text-left transition ${
                         idx === safeIndex
-                          ? "border-ns-accent bg-[#090A0E] text-white"
-                          : "border-black/12 bg-white text-[#454A57] hover:border-black/30 hover:text-[#090A0E]"
+                          ? "ns-crimson-glass text-white"
+                          : "border-[var(--ns-border)] bg-[var(--ns-surface)] text-[var(--ns-text-secondary)] hover:border-ns-accent/55 hover:text-[var(--ns-text-primary)]"
                       }`}
                     >
                       <div
                         className={`font-mono-tabular text-[10px] font-semibold ${
-                          idx === safeIndex ? "text-[#FF6B6B]" : "text-ns-accent-soft"
+                          idx === safeIndex ? "text-[#FFD1D1]" : "text-ns-accent-soft"
                         }`}
                       >
                         0{idx + 1} · {p.clientName}
@@ -404,7 +410,7 @@ export function WorkShowcase({
               )}
             </div>
           ) : (
-            <div className="mt-10 border border-black/12 bg-white p-12 text-center text-sm text-[#454A57]">
+            <div className="mt-10 rounded-2xl border border-[var(--ns-border)] bg-[var(--ns-surface)] p-12 text-center text-sm text-[var(--ns-text-secondary)]">
               No projects published in this category yet.
             </div>
           )}

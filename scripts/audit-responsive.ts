@@ -21,6 +21,7 @@ const ROUTES = [
   "/",
   "/about",
   "/services",
+  "/pricing",
   "/services/seo",
   "/work",
   "/blog",

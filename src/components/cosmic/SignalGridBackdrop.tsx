@@ -1,14 +1,21 @@
 import React from "react";
+import {
+  CornerDiagonalHatch,
+  PerspectiveFloorGrid,
+} from "@/components/cosmic/CatalogueDecorators";
 
 /**
- * Lightweight GPU-friendly architectural coordinate grid & ambient signal bloom.
- * Replaces the old planetary horizon dome without any synchronous canvas layout reads.
+ * Lightweight GPU-friendly architectural coordinate grid, crimson hatch patterns & perspective horizon floor.
  */
 export function SignalGridBackdrop({
   variant = "grid",
+  perspectiveFloor = false,
+  cornerHatch = true,
   className = "",
 }: {
   variant?: "grid" | "diagonal" | "radial";
+  perspectiveFloor?: boolean;
+  cornerHatch?: boolean;
   className?: string;
 }) {
   return (
@@ -18,7 +25,7 @@ export function SignalGridBackdrop({
     >
       {/* Fine architectural coordinate grid */}
       <div
-        className={`absolute inset-0 opacity-45 ${
+        className={`absolute inset-0 opacity-50 ${
           variant === "diagonal" ? "ns-diagonal-hatch" : "ns-grid-hairline"
         }`}
         style={{
@@ -29,20 +36,23 @@ export function SignalGridBackdrop({
         }}
       />
 
+      {cornerHatch && <CornerDiagonalHatch position="top-right" className="opacity-70" />}
+      {perspectiveFloor && <PerspectiveFloorGrid heightClass="h-44 sm:h-52" />}
+
       {/* Directional brand signal glow */}
       <div
-        className="absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full opacity-14 blur-[95px]"
+        className="absolute -top-32 right-[-10%] h-[420px] w-[420px] rounded-full opacity-20 blur-[95px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(var(--ns-accent-rgb), 0.48) 0%, transparent 72%)",
+            "radial-gradient(circle, rgba(var(--ns-accent-rgb), 0.52) 0%, transparent 72%)",
         }}
       />
       {variant !== "radial" && (
         <div
-          className="absolute -bottom-40 left-[-8%] h-[360px] w-[540px] rounded-full opacity-10 blur-[110px]"
+          className="absolute -bottom-40 left-[-8%] h-[360px] w-[540px] rounded-full opacity-14 blur-[110px]"
           style={{
             background:
-              "radial-gradient(circle, rgba(var(--ns-accent-rgb), 0.36) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(var(--ns-accent-rgb), 0.38) 0%, transparent 70%)",
           }}
         />
       )}

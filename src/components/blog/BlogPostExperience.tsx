@@ -89,33 +89,33 @@ export function BlogPostExperience({
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[#525866] transition hover:text-[#090A0E]"
+              className="inline-flex items-center gap-2 font-mono-tabular text-xs text-[var(--ns-text-muted)] transition hover:text-[var(--ns-text-primary)]"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>All articles</span>
             </Link>
 
-            <span className="border border-ns-accent/35 bg-ns-accent/10 px-3 py-1 font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-ns-accent-soft">
+            <span className="border border-ns-accent/35 bg-ns-accent/12 px-3 py-1 font-mono-tabular text-[11px] font-semibold uppercase tracking-wider text-ns-accent-soft">
               {post.category}
             </span>
           </div>
 
           <header className="max-w-[78ch]">
-            <h1 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[#090A0E] sm:text-5xl lg:text-6xl">
+            <h1 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--ns-text-primary)] sm:text-5xl lg:text-6xl">
               {post.title}
             </h1>
 
             {post.excerpt && (
-              <p className="mt-5 text-base leading-relaxed text-[#454A57] sm:text-lg">
+              <p className="mt-5 text-base leading-relaxed text-[var(--ns-text-secondary)] sm:text-lg">
                 {post.excerpt}
               </p>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-black/10 py-4 text-xs text-[#525866]">
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-[var(--ns-border)] py-4 text-xs text-[var(--ns-text-muted)]">
               <div>
-                <span className="font-semibold text-[#090A0E]">{post.authorName}</span>
+                <span className="font-semibold text-[var(--ns-text-primary)]">{post.authorName}</span>
                 {post.authorRole && (
-                  <span className="text-[#525866]"> · {post.authorRole}</span>
+                  <span className="text-[var(--ns-text-muted)]"> · {post.authorRole}</span>
                 )}
               </div>
               {post.publishedAt && (
@@ -131,7 +131,7 @@ export function BlogPostExperience({
           </header>
 
           {post.coverImageUrl && (
-            <div className="mt-10 overflow-hidden border border-black/15 bg-[#090A0E]">
+            <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--ns-border)] bg-[#090A0E]">
               <img
                 src={post.coverImageUrl}
                 alt={post.coverImageAlt || post.title}
@@ -152,14 +152,14 @@ export function BlogPostExperience({
 
               {/* Tags */}
               {post.tags.length > 0 && (
-                <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-black/10 pt-6">
-                  <span className="font-mono-tabular text-[11px] uppercase tracking-wider text-[#525866]">
+                <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-[var(--ns-border)] pt-6">
+                  <span className="font-mono-tabular text-[11px] uppercase tracking-wider text-[var(--ns-text-muted)]">
                     Topics:
                   </span>
                   {post.tags.map((t) => (
                     <span
                       key={t}
-                      className="border border-black/12 bg-[#F6F7F9] px-3 py-1 text-xs text-[#2E323B]"
+                      className="rounded border border-[var(--ns-border)] bg-[var(--ns-surface)] px-3 py-1 text-xs text-[var(--ns-text-secondary)]"
                     >
                       #{t}
                     </span>
@@ -169,26 +169,26 @@ export function BlogPostExperience({
 
               {/* Article FAQ Accordion */}
               {post.faqs?.length > 0 && (
-                <section className="mt-14 border-t border-black/12 pt-10">
+                <section className="mt-14 border-t border-[var(--ns-border)] pt-10">
                   <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
                     Frequently Asked Questions
                   </span>
-                  <div className="mt-4 divide-y divide-black/10 border-y border-black/10">
+                  <div className="mt-4 divide-y divide-[var(--ns-border)] border-y border-[var(--ns-border)]">
                     {post.faqs.map((faq, idx) => {
                       const open = openFaq === idx;
                       return (
-                        <div key={faq.question + idx} className={open ? "bg-[#F6F7F9]" : "bg-white"}>
+                        <div key={faq.question + idx} className={open ? "bg-[var(--ns-surface-elevated)]" : "bg-[var(--ns-surface)]"}>
                           <button
                             type="button"
                             aria-expanded={open}
                             onClick={() => setOpenFaq(open ? null : idx)}
-                            className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold text-[#090A0E]"
+                            className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm font-semibold text-[var(--ns-text-primary)]"
                           >
                             <span>{faq.question}</span>
                             {open ? (
                               <Minus className="h-4 w-4 shrink-0 text-ns-accent-soft" />
                             ) : (
-                              <Plus className="h-4 w-4 shrink-0 text-[#525866]" />
+                              <Plus className="h-4 w-4 shrink-0 text-[var(--ns-text-muted)]" />
                             )}
                           </button>
                           <AnimatePresence initial={false}>
@@ -200,7 +200,7 @@ export function BlogPostExperience({
                                 transition={{ duration: 0.25, ease: NS_EASE }}
                                 className="overflow-hidden"
                               >
-                                <p className="px-4 pb-5 text-xs leading-relaxed text-[#454A57] sm:text-sm">
+                                <p className="px-4 pb-5 text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
                                   {faq.answer}
                                 </p>
                               </motion.div>
@@ -214,8 +214,8 @@ export function BlogPostExperience({
               )}
 
               {/* Off-Page Social Share Bar */}
-              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border border-black/12 bg-[#F6F7F9] p-5">
-                <span className="flex items-center gap-2 text-xs font-semibold text-[#090A0E]">
+              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--ns-border)] bg-[var(--ns-surface)] p-5">
+                <span className="flex items-center gap-2 text-xs font-semibold text-[var(--ns-text-primary)]">
                   <Share2 className="h-4 w-4 text-ns-accent-soft" />
                   <span>Share this article</span>
                 </span>
@@ -224,7 +224,7 @@ export function BlogPostExperience({
                     href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-black/15 bg-white px-3 py-1.5 text-[#090A0E] hover:border-ns-accent"
+                    className="rounded border border-[var(--ns-border-strong)] bg-[var(--ns-bg-alt)] px-3 py-1.5 text-[var(--ns-text-primary)] hover:border-ns-accent"
                   >
                     WhatsApp
                   </a>
@@ -232,7 +232,7 @@ export function BlogPostExperience({
                     href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-black/15 bg-white px-3 py-1.5 text-[#090A0E] hover:border-ns-accent"
+                    className="rounded border border-[var(--ns-border-strong)] bg-[var(--ns-bg-alt)] px-3 py-1.5 text-[var(--ns-text-primary)] hover:border-ns-accent"
                   >
                     LinkedIn
                   </a>
@@ -240,14 +240,14 @@ export function BlogPostExperience({
                     href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-black/15 bg-white px-3 py-1.5 text-[#090A0E] hover:border-ns-accent"
+                    className="rounded border border-[var(--ns-border-strong)] bg-[var(--ns-bg-alt)] px-3 py-1.5 text-[var(--ns-text-primary)] hover:border-ns-accent"
                   >
                     X / Twitter
                   </a>
                   <button
                     type="button"
                     onClick={copyLink}
-                    className="inline-flex items-center gap-1.5 border border-ns-accent/45 bg-ns-accent/10 px-3 py-1.5 font-semibold text-ns-accent-soft hover:bg-ns-accent hover:text-ns-accent-ink"
+                    className="inline-flex items-center gap-1.5 rounded border border-ns-accent/45 bg-ns-accent/15 px-3 py-1.5 font-semibold text-ns-accent-soft hover:bg-ns-accent hover:text-ns-accent-ink"
                   >
                     {copied ? (
                       <>
@@ -268,8 +268,8 @@ export function BlogPostExperience({
             {/* Right Sticky Sidebar: TOC + Internal SEO Service Links */}
             <aside className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto space-y-6">
               {headings.length > 0 && (
-                <div className="border border-black/12 bg-[#F6F7F9] p-6">
-                  <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C60000]">
+                <div className="rounded-xl border border-[var(--ns-border)] bg-[var(--ns-surface)] p-6">
+                  <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
                     In This Guide
                   </div>
                   <nav aria-label="Table of contents" className="mt-4 space-y-2">
@@ -282,10 +282,10 @@ export function BlogPostExperience({
                           onClick={() => setActiveHeading(h.id)}
                           className={`block border-l-2 py-0.5 text-xs leading-snug transition ${
                             isActive
-                              ? "border-[#C60000] pl-2.5 font-semibold text-[#C60000]"
+                              ? "border-ns-accent pl-2.5 font-semibold text-ns-accent-soft"
                               : h.level === 3
-                              ? "border-transparent pl-4 text-[11px] text-[#454A57] hover:text-[#C60000]"
-                              : "border-transparent pl-2 font-medium text-[#1E222D] hover:text-[#C60000]"
+                              ? "border-transparent pl-4 text-[11px] text-[var(--ns-text-muted)] hover:text-ns-accent-soft"
+                              : "border-transparent pl-2 font-medium text-[var(--ns-text-secondary)] hover:text-ns-accent-soft"
                           }`}
                         >
                           {h.text}
@@ -295,8 +295,8 @@ export function BlogPostExperience({
                   </nav>
 
                   {relatedServices.length > 0 && (
-                    <div className="mt-7 border-t border-black/10 pt-5">
-                      <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#454A57]">
+                    <div className="mt-7 border-t border-[var(--ns-border)] pt-5">
+                      <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--ns-text-muted)]">
                         Related Services
                       </div>
                       <div className="mt-3 space-y-2">
@@ -304,10 +304,10 @@ export function BlogPostExperience({
                           <Link
                             key={svc.id}
                             href={`/services/${svc.slug}`}
-                            className="flex items-center justify-between border border-black/10 bg-white px-3 py-2.5 text-xs font-medium text-[#090A0E] transition hover:border-ns-accent"
+                            className="flex items-center justify-between rounded-lg border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-3 py-2.5 text-xs font-medium text-[var(--ns-text-primary)] transition hover:border-ns-accent"
                           >
                             <span className="truncate">{svc.title}</span>
-                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#C60000]" />
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
                           </Link>
                         ))}
                       </div>
@@ -317,8 +317,8 @@ export function BlogPostExperience({
               )}
 
               {headings.length === 0 && relatedServices.length > 0 && (
-                <div className="border border-black/12 bg-[#F6F7F9] p-6">
-                  <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#454A57]">
+                <div className="rounded-xl border border-[var(--ns-border)] bg-[var(--ns-surface)] p-6">
+                  <div className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--ns-text-muted)]">
                     Explore Services
                   </div>
                   <div className="mt-3 space-y-2">
@@ -326,10 +326,10 @@ export function BlogPostExperience({
                       <Link
                         key={svc.id}
                         href={`/services/${svc.slug}`}
-                        className="flex items-center justify-between border border-black/10 bg-white px-3 py-2.5 text-xs font-medium text-[#090A0E] transition hover:border-ns-accent"
+                        className="flex items-center justify-between rounded-lg border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-3 py-2.5 text-xs font-medium text-[var(--ns-text-primary)] transition hover:border-ns-accent"
                       >
                         <span className="truncate">{svc.title}</span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#C60000]" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ns-accent-soft" />
                       </Link>
                     ))}
                   </div>

@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import dynamicImport from "next/dynamic";
-import { getHomePage, listPricingPlans } from "@/lib/cms";
+import { getHomePage } from "@/lib/cms";
 import { getPublicShellData } from "@/lib/public-data";
 import { buildPageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/PublicShell";
@@ -21,9 +21,6 @@ const CoreSection = dynamicImport(() =>
 const ServicesMosaic = dynamicImport(() =>
   import("@/components/home/ServicesMosaic").then((m) => m.ServicesMosaic)
 );
-const PricingSection = dynamicImport(() =>
-  import("@/components/home/PricingSection").then((m) => m.PricingSection)
-);
 const CosmicCtaSection = dynamicImport(() =>
   import("@/components/home/CosmicCtaSection").then((m) => m.CosmicCtaSection)
 );
@@ -42,10 +39,9 @@ export default async function HomePage({
   searchParams: Promise<{ preview?: string }>;
 }) {
   const sp = await searchParams;
-  const shell = await getPublicShellData(sp, "/");
-  const [homeRes, plans] = await Promise.all([
-    getHomePage(shell.isPreview),
-    listPricingPlans(shell.isPreview),
+  const [shell, homeRes] = await Promise.all([
+    getPublicShellData(sp, "/"),
+    getHomePage(sp?.preview === "1"),
   ]);
   const home = homeRes.data;
 
@@ -61,7 +57,6 @@ export default async function HomePage({
       <LaunchTimeline data={home.launchTimeline} />
       <CoreSection data={home.coreSection} />
       <ServicesMosaic data={home.servicesMosaic} />
-      <PricingSection copy={home.pricingSection} plans={plans} />
       <CosmicCtaSection
         headline={home.bottomCta.headline}
         subheadline={home.bottomCta.subheadline}

@@ -66,7 +66,7 @@ export function HeroIllustrationStage({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
       >
-        <div className="h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(224,0,0,0.10)_0%,rgba(224,0,0,0.03)_55%,transparent_75%)]" />
+        <div className="h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(var(--ns-accent-rgb),0.18)_0%,rgba(var(--ns-accent-rgb),0.04)_55%,transparent_75%)]" />
         <motion.svg
           viewBox="0 0 360 360"
           fill="none"
@@ -76,25 +76,27 @@ export function HeroIllustrationStage({
               ? undefined
               : { duration: 48, repeat: Infinity, ease: "linear" }
           }
-          className="absolute h-[290px] w-[290px] opacity-65 sm:h-[320px] sm:w-[320px]"
+          className="absolute h-[290px] w-[290px] opacity-70 sm:h-[320px] sm:w-[320px]"
         >
           <circle
             cx="180"
             cy="180"
             r="156"
-            stroke="rgba(224,0,0,0.22)"
-            strokeWidth="1.15"
+            stroke="rgb(var(--ns-accent-rgb))"
+            strokeOpacity="0.32"
+            strokeWidth="1.25"
             strokeDasharray="5 7"
           />
           <circle
             cx="180"
             cy="180"
             r="122"
-            stroke="rgba(9,10,14,0.09)"
+            stroke="currentColor"
+            strokeOpacity="0.14"
             strokeWidth="1"
           />
-          <circle cx="180" cy="24" r="3.5" fill="#E00000" />
-          <circle cx="336" cy="180" r="2.5" fill="#090A0E" opacity="0.5" />
+          <circle cx="180" cy="24" r="3.5" fill="rgb(var(--ns-accent-rgb))" />
+          <circle cx="336" cy="180" r="2.5" fill="currentColor" opacity="0.45" />
         </motion.svg>
       </div>
 
@@ -134,16 +136,16 @@ export function HeroIllustrationStage({
                   y: { duration: 4.4, repeat: Infinity, ease: "easeInOut" },
                 }
           }
-          className="absolute top-0 left-0 z-20 flex items-center gap-2.5 rounded-xl border border-black/[0.08] bg-white/95 px-3 py-2 shadow-[0_14px_30px_-10px_rgba(9,10,14,0.16)] backdrop-blur-sm sm:left-2"
+          className="ns-glass absolute top-0 left-0 z-20 flex items-center gap-2.5 rounded-xl px-3 py-2 sm:left-2"
         >
-          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ns-accent/15 text-ns-accent-soft">
             <TopIcon className="h-3.5 w-3.5" />
           </span>
           <div className="leading-tight">
-            <div className="font-mono-tabular text-[9px] font-bold uppercase tracking-wider text-[#C60000]">
+            <div className="font-mono-tabular text-[9px] font-bold uppercase tracking-wider text-ns-accent-soft">
               {topBadge.eyebrow}
             </div>
-            <div className="text-[11px] font-semibold text-[#090A0E]">
+            <div className="text-[11px] font-semibold text-[var(--ns-text-primary)]">
               {topBadge.label}
             </div>
           </div>
@@ -165,9 +167,9 @@ export function HeroIllustrationStage({
                   y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
                 }
           }
-          className="absolute right-0 bottom-0 z-20 flex items-center gap-2 rounded-xl border border-white/15 bg-[#090A0E]/92 px-3 py-2 text-white shadow-[0_14px_30px_-10px_rgba(9,10,14,0.35)] backdrop-blur-sm sm:right-2"
+          className="ns-crimson-glass absolute right-0 bottom-0 z-20 flex items-center gap-2 rounded-xl px-3 py-2 text-white sm:right-2"
         >
-          <span className="h-2 w-2 rounded-full bg-[#E00000]" />
+          <span className="h-2 w-2 rounded-full bg-ns-accent" />
           <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider">
             {bottomBadge.label}
           </span>

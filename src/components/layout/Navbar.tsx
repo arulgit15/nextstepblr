@@ -193,6 +193,14 @@ export function Navbar({
                       <ArrowRight className="h-3.5 w-3.5 text-[#FF6B6B]" />
                     </Link>
                     <Link
+                      href="/pricing"
+                      onClick={() => setMegaOpen(false)}
+                      className="flex items-center justify-between px-3.5 py-2.5 text-[#D4D6DA] transition hover:bg-white/[0.05] hover:text-white"
+                    >
+                      <span>Retainer &amp; package pricing</span>
+                      <ArrowRight className="h-3.5 w-3.5 text-[#9CA3AF]" />
+                    </Link>
+                    <Link
                       href="/work"
                       onClick={() => setMegaOpen(false)}
                       className="flex items-center justify-between px-3.5 py-2.5 text-[#D4D6DA] transition hover:bg-white/[0.05] hover:text-white"

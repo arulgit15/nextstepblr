@@ -1,5 +1,6 @@
 import {
   Albert_Sans,
+  Bebas_Neue,
   Cormorant_Garamond,
   DM_Sans,
   Fraunces,
@@ -15,6 +16,7 @@ import {
 } from "next/font/google";
 
 const albertSans = Albert_Sans({ subsets: ["latin"], variable: "--font-albert-sans", display: "swap", preload: true });
+const bebasNeue = Bebas_Neue({ subsets: ["latin"], weight: "400", variable: "--font-bebas-neue", display: "swap", preload: true });
 const plusJakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-plus-jakarta", display: "swap", preload: false });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap", preload: false });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap", preload: false });
@@ -50,6 +52,7 @@ const EDITORIAL_FONT_CLASSES: Record<string, string> = {
 
 export const ALL_FONT_VARS_CLASS = [
   albertSans.variable,
+  bebasNeue.variable,
   plusJakarta.variable,
   spaceGrotesk.variable,
   manrope.variable,
@@ -72,6 +75,7 @@ export function getActiveFontClasses(
   const eKey = (editorialName || "").trim().toLowerCase();
   return [
     PRIMARY_FONT_CLASSES[pKey] || albertSans.variable,
+    bebasNeue.variable,
     EDITORIAL_FONT_CLASSES[eKey] || instrumentSerif.variable,
     jetbrainsMono.variable,
   ].join(" ");

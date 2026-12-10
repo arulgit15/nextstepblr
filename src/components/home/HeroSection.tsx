@@ -16,6 +16,10 @@ import {
 } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { useLeadModal } from "@/components/layout/PublicShell";
+import {
+  CornerDiagonalHatch,
+  PerspectiveFloorGrid,
+} from "@/components/cosmic/CatalogueDecorators";
 
 const HERO_HIGHLIGHTS = [
   { icon: Rocket, title: "Conversion-Focused", subtitle: "Marketing" },
@@ -27,28 +31,36 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
   const { openLeadModal } = useLeadModal();
 
   return (
-    <section className="relative flex items-center overflow-hidden border-b border-black/[0.06] bg-white px-4 pt-24 pb-10 sm:px-8 lg:pt-24 lg:pb-12">
-      {/* Soft radial crimson-rose spotlight glow behind right character stage */}
+    <section className="relative flex items-center overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] px-4 pt-24 pb-10 sm:px-8 lg:pt-24 lg:pb-12">
+      {/* PDF Cover Backdrop: Deep crimson radial glow behind strategist + corner diagonal hatch + perspective grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_48%,rgba(224,0,0,0.10),rgba(255,235,235,0.55)_38%,rgba(255,255,255,0.98)_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_46%,rgba(var(--ns-accent-rgb),0.26),rgba(var(--ns-accent-rgb),0.06)_40%,transparent_72%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#FFEBEB]/60 blur-3xl"
+        className="pointer-events-none absolute inset-y-0 right-[18%] hidden w-72 bg-gradient-to-b from-ns-accent/22 via-ns-accent/8 to-transparent blur-xl lg:block"
       />
+      <CornerDiagonalHatch position="top-right" className="opacity-80" />
+      <CornerDiagonalHatch position="bottom-left" className="opacity-45" />
+      <PerspectiveFloorGrid heightClass="h-48 sm:h-60" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-[1360px] grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
-        {/* Left: Editorial Headline, Underline Accent, CTAs & 3 Highlights */}
+        {/* Left: Headline, Editorial Underline, CTAs & 3 Highlights */}
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E00000]/15 bg-[#FFF0F0] px-4 py-1.5 text-xs font-semibold text-[#C60000]">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#E00000]" />
-            <span>{data.badge}</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-ns-accent/35 bg-[var(--ns-badge-bg)] px-4 py-1.5 text-xs font-semibold text-[var(--ns-badge-text)]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-ns-accent" />
+              <span>{data.badge}</span>
+            </div>
+            <span className="hidden font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-[var(--ns-text-muted)] sm:inline-block">
+              Grow Naturally · Lead Digitally
+            </span>
           </div>
 
-          <h1 className="mt-6 text-[clamp(2.5rem,5.2vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-[#090A0E]">
+          <h1 className="mt-6 text-[clamp(2.5rem,5.2vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-[var(--ns-text-primary)]">
             {data.headline}{" "}
-            <span className="relative inline-block font-editorial font-normal italic text-[#D40000]">
+            <span className="relative inline-block font-editorial font-normal italic text-ns-accent-soft">
               {data.headlineAccent}
               <svg
                 aria-hidden="true"
@@ -59,7 +71,7 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
               >
                 <path
                   d="M3 11.5C68 3.5 184 2.5 257 9.5"
-                  stroke="#E00000"
+                  stroke="rgb(var(--ns-accent-rgb))"
                   strokeWidth="3.2"
                   strokeLinecap="round"
                 />
@@ -67,14 +79,14 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
             </span>
           </h1>
 
-          <p className="mt-6 max-w-[54ch] text-sm leading-relaxed text-[#454A57] sm:text-base">
+          <p className="mt-6 max-w-[54ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
             {data.subheadline}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Link
               href={data.ctaHref || "/work"}
-              className="group inline-flex h-12 items-center gap-2 rounded-lg bg-gradient-to-r from-[#C60000] to-[#E00000] px-7 text-sm font-semibold text-white shadow-[0_14px_30px_-10px_rgba(224,0,0,0.5)] transition hover:from-[#090A0E] hover:to-[#090A0E] active:scale-[0.98]"
+              className="group inline-flex h-12 items-center gap-2 rounded-lg bg-gradient-to-r from-[#981D24] to-ns-accent px-7 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(var(--ns-accent-rgb),0.55)] transition hover:from-white hover:to-white hover:text-[#090A0E] active:scale-[0.98]"
             >
               <span>{data.ctaLabel || "See the Results"}</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -83,27 +95,29 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
             <button
               type="button"
               onClick={() => openLeadModal("homepage_hero")}
-              className="group inline-flex h-12 items-center gap-2.5 rounded-lg border border-black/15 bg-white px-6 text-sm font-semibold text-[#090A0E] shadow-xs transition hover:border-[#E00000] hover:text-[#C60000]"
+              className="group inline-flex h-12 items-center gap-2.5 rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface)] px-6 text-sm font-semibold text-[var(--ns-text-primary)] shadow-xs transition hover:border-ns-accent hover:text-ns-accent-soft"
             >
-              <Calendar className="h-4 w-4 text-[#454A57] transition group-hover:text-[#C60000]" />
+              <Calendar className="h-4 w-4 text-[var(--ns-text-muted)] transition group-hover:text-ns-accent-soft" />
               <span>Book a Strategy Call</span>
             </button>
           </div>
 
           {/* 3 Clean Horizontal Capability Highlights */}
-          <div className="mt-10 grid grid-cols-1 gap-4 border-t border-black/[0.08] pt-6 sm:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 border-t border-[var(--ns-border)] pt-6 sm:grid-cols-3">
             {HERO_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
                 <div key={item.title} className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--ns-badge-bg)] text-ns-accent-soft">
                     <Icon className="h-4 w-4" />
                   </span>
                   <div className="leading-tight">
-                    <div className="text-xs font-semibold text-[#090A0E]">
+                    <div className="text-xs font-semibold text-[var(--ns-text-primary)]">
                       {item.title}
                     </div>
-                    <div className="text-xs text-[#525866]">{item.subtitle}</div>
+                    <div className="text-xs text-[var(--ns-text-muted)]">
+                      {item.subtitle}
+                    </div>
                   </div>
                 </div>
               );
@@ -111,44 +125,37 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
           </div>
         </div>
 
-        {/* Right: Seamless Character Stage + Orbital Arcs + Floating Metric Cards */}
+        {/* Right: PDF Cover VR Strategist + Crimson Beams + Floating Metric Cards */}
         <div className="relative lg:col-span-5">
           <div className="relative mx-auto max-w-[490px]">
-            {/* Subtle orbital connector SVG arcs */}
+            {/* PDF Horizontal Speed Lines + Orbital Connector Arcs */}
             <svg
               aria-hidden="true"
               viewBox="0 0 560 480"
               fill="none"
-              className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-55"
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-65"
             >
               <path
                 d="M140 86 Q 280 28, 430 112"
-                stroke="rgba(224,0,0,0.28)"
+                stroke="rgba(var(--ns-accent-rgb), 0.35)"
                 strokeWidth="1.2"
                 strokeDasharray="4 4"
               />
-              <path
-                d="M95 250 Q 175 160, 290 175"
-                stroke="rgba(224,0,0,0.24)"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M365 250 Q 455 215, 475 150"
-                stroke="rgba(224,0,0,0.24)"
-                strokeWidth="1.2"
-              />
+              <line x1="400" y1="74" x2="545" y2="74" stroke="rgba(var(--ns-accent-rgb),0.4)" strokeWidth="1" />
+              <line x1="425" y1="104" x2="555" y2="104" stroke="rgba(var(--ns-accent-rgb),0.25)" strokeWidth="1" />
+              <line x1="410" y1="138" x2="540" y2="138" stroke="rgba(var(--ns-accent-rgb),0.3)" strokeWidth="1" />
             </svg>
 
-            {/* Pure transparent edge-synced editorial character artwork */}
-            <div className="relative z-10 mx-auto max-w-[300px] sm:max-w-[335px]">
+            {/* Transparent VR Visor Strategist from PDF Cover Page 1 */}
+            <div className="relative z-10 mx-auto max-w-[300px] sm:max-w-[350px]">
               <img
-                src="/images/hero-spotlight-character.webp"
-                alt="Editorial illustration of a standout brand rising above the crowd in a crimson spotlight"
-                width={513}
-                height={673}
+                src="/images/catalogue/hero-vr-strategist.webp"
+                alt="NextStep strategist wearing red futuristic visor inscribed Strategy Creativity Results with crimson vertical beams"
+                width={717}
+                height={1063}
                 decoding="async"
                 fetchPriority="high"
-                className="block h-auto w-full object-contain"
+                className="block h-auto w-full object-contain drop-shadow-[0_26px_48px_rgba(189,22,34,0.42)]"
               />
             </div>
 
@@ -160,16 +167,18 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
                 opacity: { duration: 0.45 },
                 y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="absolute top-3 left-2 z-20 flex items-center gap-3 rounded-xl border border-black/[0.07] bg-white/95 px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(9,10,14,0.16)] backdrop-blur-sm sm:top-6 sm:left-4"
+              className="ns-glass absolute top-3 left-2 z-20 flex items-center gap-3 rounded-xl px-3.5 py-2.5 sm:top-6 sm:left-4"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ns-accent/18 text-ns-accent-soft">
                 <TrendingUp className="h-4 w-4" />
               </span>
               <div className="leading-tight">
-                <div className="font-mono-tabular text-sm font-bold text-[#090A0E]">
+                <div className="font-mono-tabular text-sm font-bold text-[var(--ns-text-primary)]">
                   +312%
                 </div>
-                <div className="text-[11px] text-[#525866]">Conversion Rate</div>
+                <div className="text-[11px] text-[var(--ns-text-muted)]">
+                  Conversion Rate
+                </div>
               </div>
             </motion.div>
 
@@ -181,16 +190,16 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
                 opacity: { duration: 0.5, delay: 0.08 },
                 y: { duration: 5.2, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="absolute top-[42%] left-2 z-20 hidden items-center gap-2.5 rounded-xl border border-black/[0.07] bg-white/95 px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(9,10,14,0.16)] backdrop-blur-sm sm:flex"
+              className="ns-glass absolute top-[42%] left-2 z-20 hidden items-center gap-2.5 rounded-xl px-3.5 py-2.5 sm:flex"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ns-accent/18 text-ns-accent-soft">
                 <Target className="h-4 w-4" />
               </span>
               <div className="leading-tight">
-                <div className="font-mono-tabular text-sm font-bold text-[#090A0E]">
+                <div className="font-mono-tabular text-sm font-bold text-[var(--ns-text-primary)]">
                   5.4x
                 </div>
-                <div className="text-[11px] text-[#525866]">ROAS</div>
+                <div className="text-[11px] text-[var(--ns-text-muted)]">ROAS</div>
               </div>
             </motion.div>
 
@@ -202,38 +211,40 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
                 opacity: { duration: 0.5, delay: 0.14 },
                 y: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
               }}
-              className="absolute top-12 right-2 z-20 flex items-center gap-2.5 rounded-xl border border-black/[0.07] bg-white/95 px-3.5 py-2.5 shadow-[0_14px_34px_-10px_rgba(9,10,14,0.16)] backdrop-blur-sm sm:top-20 sm:right-0"
+              className="ns-glass absolute top-12 right-2 z-20 flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 sm:top-20 sm:right-0"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF0F0] text-[#C60000]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ns-accent/18 text-ns-accent-soft">
                 <Users className="h-4 w-4" />
               </span>
               <div className="leading-tight">
-                <div className="font-mono-tabular text-sm font-bold text-[#090A0E]">
+                <div className="font-mono-tabular text-sm font-bold text-[var(--ns-text-primary)]">
                   10M+
                 </div>
-                <div className="text-[11px] text-[#525866]">People Reached</div>
+                <div className="text-[11px] text-[var(--ns-text-muted)]">
+                  People Reached
+                </div>
               </div>
             </motion.div>
 
-            {/* Bottom Dark Glass Bar */}
-            <div className="relative z-20 -mt-8 mx-auto flex max-w-[440px] items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#090A0E]/92 px-4 py-3 text-white shadow-[0_22px_48px_-14px_rgba(9,10,14,0.45)] backdrop-blur-md">
+            {/* Bottom Crimson Glass Action Bar */}
+            <div className="ns-crimson-glass relative z-20 -mt-8 mx-auto flex max-w-[440px] items-center justify-between gap-3 rounded-xl px-4 py-3 text-white shadow-[0_22px_48px_-14px_rgba(189,22,34,0.45)]">
               <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E00000] text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ns-accent text-white">
                   <Zap className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
                   <div className="truncate text-sm font-semibold">
-                    Launch in days, not quarters.
+                    Strategy → Creativity → Results
                   </div>
-                  <div className="truncate text-xs text-[#D4D6DA]">
-                    Zero fluff · No long contracts
+                  <div className="truncate text-xs text-[#E5B8BC]">
+                    Zero fluff · Built by one team
                   </div>
                 </div>
               </div>
               <Link
                 href="/work"
                 aria-label="Explore our work"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#090A0E] transition hover:bg-[#E00000] hover:text-white"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#090A0E] transition hover:bg-ns-accent hover:text-white"
               >
                 <ArrowRight className="h-4 w-4" />
               </Link>

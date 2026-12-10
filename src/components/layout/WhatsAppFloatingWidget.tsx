@@ -106,7 +106,7 @@ export function WhatsAppFloatingWidget({
           id="ns-whatsapp-popover"
           role="dialog"
           aria-label="WhatsApp quick enquiry"
-          className="mb-3 w-[min(calc(100vw-2.5rem),350px)] overflow-hidden rounded-2xl border border-[#1E222D] bg-white shadow-[0_24px_60px_rgba(9,10,14,0.28)]"
+          className="mb-3 w-[min(calc(100vw-2.5rem),350px)] overflow-hidden rounded-2xl border border-[var(--ns-border-strong)] bg-[var(--ns-surface)] shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
         >
           {/* Dark branded header */}
           <div className="flex items-center justify-between bg-[#090A0E] px-4 py-3.5 text-white">
@@ -140,10 +140,10 @@ export function WhatsAppFloatingWidget({
                 <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366]/15 text-[#15803D]">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
-                <p className="text-base font-semibold text-[#090A0E]">
+                <p className="text-base font-semibold text-[var(--ns-text-primary)]">
                   Saved &amp; ready on WhatsApp
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#454A57]">
+                <p className="mt-1 text-xs leading-relaxed text-[var(--ns-text-secondary)]">
                   Your details are in our pipeline. Continue the conversation on
                   WhatsApp below.
                 </p>
@@ -161,7 +161,7 @@ export function WhatsAppFloatingWidget({
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="h-9 text-xs font-medium text-[#454A57] transition hover:text-[#090A0E]"
+                    className="h-9 text-xs font-medium text-[var(--ns-text-muted)] transition hover:text-[var(--ns-text-primary)]"
                   >
                     Send another enquiry
                   </button>
@@ -183,7 +183,7 @@ export function WhatsAppFloatingWidget({
                 <div>
                   <label
                     htmlFor="wa-widget-name"
-                    className="block text-[11px] font-semibold uppercase tracking-wider text-[#454A57]"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--ns-text-secondary)]"
                   >
                     Name *
                   </label>
@@ -195,7 +195,7 @@ export function WhatsAppFloatingWidget({
                     placeholder="Your name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="mt-1 h-9.5 w-full rounded-lg border border-[#D4D8E0] bg-white px-3 text-sm text-[#090A0E] outline-none transition placeholder:text-[#6E7485] focus:border-[#090A0E]"
+                    className="ns-input mt-1 h-9.5 w-full rounded-lg px-3 text-sm outline-none transition placeholder:text-[var(--ns-text-dim)]"
                   />
                 </div>
 
@@ -203,7 +203,7 @@ export function WhatsAppFloatingWidget({
                   <div>
                     <label
                       htmlFor="wa-widget-email"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-[#454A57]"
+                      className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--ns-text-secondary)]"
                     >
                       Email *
                     </label>
@@ -214,13 +214,13 @@ export function WhatsAppFloatingWidget({
                       placeholder="you@brand.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="mt-1 h-9.5 w-full rounded-lg border border-[#D4D8E0] bg-white px-3 text-sm text-[#090A0E] outline-none transition placeholder:text-[#6E7485] focus:border-[#090A0E]"
+                      className="ns-input mt-1 h-9.5 w-full rounded-lg px-3 text-sm outline-none transition placeholder:text-[var(--ns-text-dim)]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="wa-widget-phone"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-[#454A57]"
+                      className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--ns-text-secondary)]"
                     >
                       WhatsApp No.
                     </label>
@@ -230,7 +230,7 @@ export function WhatsAppFloatingWidget({
                       placeholder="+91 98765..."
                       value={userPhone}
                       onChange={(e) => setUserPhone(e.target.value)}
-                      className="mt-1 h-9.5 w-full rounded-lg border border-[#D4D8E0] bg-white px-3 text-sm text-[#090A0E] outline-none transition placeholder:text-[#6E7485] focus:border-[#090A0E]"
+                      className="ns-input mt-1 h-9.5 w-full rounded-lg px-3 text-sm outline-none transition placeholder:text-[var(--ns-text-dim)]"
                     />
                   </div>
                 </div>
@@ -238,7 +238,7 @@ export function WhatsAppFloatingWidget({
                 <div>
                   <label
                     htmlFor="wa-widget-message"
-                    className="block text-[11px] font-semibold uppercase tracking-wider text-[#454A57]"
+                    className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--ns-text-secondary)]"
                   >
                     Goal / Message
                   </label>
@@ -248,12 +248,12 @@ export function WhatsAppFloatingWidget({
                     placeholder="What are you looking to scale?"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="mt-1 w-full resize-none rounded-lg border border-[#D4D8E0] bg-white px-3 py-2 text-sm text-[#090A0E] outline-none transition placeholder:text-[#6E7485] focus:border-[#090A0E]"
+                    className="ns-input mt-1 w-full resize-none rounded-lg px-3 py-2 text-sm outline-none transition placeholder:text-[var(--ns-text-dim)]"
                   />
                 </div>
 
                 {error && (
-                  <p className="rounded-md bg-[#E00000]/10 px-2.5 py-1.5 text-xs font-medium text-[#C60000]">
+                  <p className="rounded-md bg-red-950/35 px-2.5 py-1.5 text-xs font-medium text-red-300">
                     {error}
                   </p>
                 )}
@@ -281,7 +281,7 @@ export function WhatsAppFloatingWidget({
                     href={directWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#454A57] transition hover:text-[#090A0E]"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ns-text-muted)] transition hover:text-[var(--ns-text-primary)]"
                   >
                     Skip form &amp; open WhatsApp directly
                     <ArrowUpRight className="h-3 w-3" />

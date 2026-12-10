@@ -34,23 +34,33 @@ export function TeamExperience({
 
   return (
     <div className="bg-[var(--ns-bg)]">
-      {/* 1. Asymmetric Studio Masthead */}
-      <section className="relative overflow-hidden border-b border-black/10 bg-[var(--ns-bg)] px-4 pt-24 pb-12 sm:px-8 lg:pt-28 lg:pb-14">
-        <SignalGridBackdrop variant="grid" />
+      {/* 1. Asymmetric Studio Masthead + PDF Production Crew Visual */}
+      <section className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] px-4 pt-24 pb-12 sm:px-8 lg:pt-28 lg:pb-14">
+        <SignalGridBackdrop variant="grid" perspectiveFloor cornerHatch />
 
-        <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+        <div className="relative z-10 mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
               People · {page.heroWordmark || "STUDIO TEAM"}
             </span>
-            <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-[#090A0E] sm:text-6xl lg:text-7xl">
+            <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-[var(--ns-text-primary)] sm:text-6xl lg:text-7xl">
               {page.heroTitle}
             </h1>
+            <div className="mt-6 overflow-hidden rounded-2xl border border-ns-accent/35 bg-[#090A0E] p-3">
+              <img
+                src="/images/catalogue/crew-personal-brand.webp"
+                alt="NextStep multi-discipline production crew in crimson rim lighting"
+                width={1200}
+                height={777}
+                decoding="async"
+                className="h-auto max-h-[260px] w-full object-contain"
+              />
+            </div>
           </div>
 
-          <div className="lg:col-span-4">
-            <TiltSpotlightCard accentGlow className="ns-panel-accent p-6">
-              <div className="font-mono-tabular text-2xl font-semibold text-[#090A0E]">
+          <div className="lg:col-span-5">
+            <TiltSpotlightCard accentGlow className="ns-crimson-glass rounded-2xl p-6">
+              <div className="font-mono-tabular text-2xl font-semibold text-white">
                 {members.length > 0 ? (
                   <>
                     <KineticCounter value={String(members.length).padStart(2, "0")} />{" "}
@@ -60,7 +70,7 @@ export function TeamExperience({
                   "NextStep Studio"
                 )}
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-[#454A57] sm:text-sm">
+              <p className="mt-2 text-xs leading-relaxed text-[#E8DCDF] sm:text-sm">
                 {page.heroSubtitle}
               </p>
             </TiltSpotlightCard>
@@ -70,7 +80,7 @@ export function TeamExperience({
 
       {/* 2. Leadership Split Frames */}
       {founders.length > 0 && (
-      <section className="relative overflow-hidden border-b border-black/[0.08] bg-[#F6F7F9] px-4 py-20 sm:px-8">
+      <section className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-4 py-20 sm:px-8">
         <SectionAtmosphere texture="rings" glow="top-right" horizonTop intensity="subtle" />
         <div className="relative z-10 mx-auto max-w-[1280px]">
           <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -78,23 +88,23 @@ export function TeamExperience({
               <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 Leadership
               </span>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#090A0E] sm:text-5xl">
+              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
                 {page.foundersHeading}
               </h2>
             </div>
-            <p className="max-w-[44ch] text-xs text-[#454A57] sm:text-sm">
+            <p className="max-w-[44ch] text-xs text-[var(--ns-text-secondary)] sm:text-sm">
               {page.foundersSubtitle}
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 divide-y divide-black/10 border border-black/12 bg-white shadow-[0_18px_40px_-24px_rgba(9,10,14,0.12)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-[var(--ns-border)] rounded-2xl border border-[var(--ns-border)] bg-[var(--ns-surface)] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             {founders.map((f) => (
               <TiltSpotlightCard
                 key={f.id}
                 accentGlow
                 className="group grid grid-cols-1 gap-6 p-6 sm:grid-cols-12 sm:items-center sm:p-8"
               >
-                <div className="relative overflow-hidden border border-black/15 bg-[#090A0E] sm:col-span-5">
+                <div className="relative overflow-hidden rounded-xl border border-[var(--ns-border)] bg-[#090A0E] sm:col-span-5">
                   <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden">
                     {f.photoUrl ? (
                       <>
@@ -113,7 +123,7 @@ export function TeamExperience({
                         <span className="flex h-20 w-20 items-center justify-center border border-ns-accent/65 bg-ns-accent/15 font-editorial text-3xl italic text-white">
                           {getInitials(f.name)}
                         </span>
-                        <span className="mt-3 font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[#FF6B6B]">
+                        <span className="mt-3 font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[#FF858D]">
                           {f.role}
                         </span>
                       </div>
@@ -125,10 +135,10 @@ export function TeamExperience({
                   <span className="inline-flex border border-ns-accent/35 bg-ns-accent/10 px-3 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
                     {f.role}
                   </span>
-                  <h3 className="mt-3 text-2xl font-semibold text-[#090A0E]">
+                  <h3 className="mt-3 text-2xl font-semibold text-[var(--ns-text-primary)]">
                     {f.name}
                   </h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#454A57] sm:text-sm">
+                  <p className="mt-2.5 text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
                     {f.bio}
                   </p>
                   {f.linkedinUrl && (
@@ -136,7 +146,7 @@ export function TeamExperience({
                       href={f.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold text-ns-accent-soft hover:text-[#090A0E]"
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-semibold text-ns-accent-soft hover:text-[var(--ns-text-primary)]"
                     >
                       <span>LinkedIn</span>
                       <ExternalLink className="h-3 w-3" />
@@ -156,16 +166,16 @@ export function TeamExperience({
         <div className="relative z-10 mx-auto max-w-[1360px]">
         {specialists.length > 0 && (
         <>
-        <Reveal className="mb-12 flex flex-col justify-between gap-4 border-b border-black/10 pb-8 sm:flex-row sm:items-end">
+        <Reveal className="mb-12 flex flex-col justify-between gap-4 border-b border-[var(--ns-border)] pb-8 sm:flex-row sm:items-end">
           <div>
-            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#525866]">
+            <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--ns-text-muted)]">
               Our Team
             </span>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#090A0E] sm:text-5xl">
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
               {page.teamHeading}
             </h2>
           </div>
-          <p className="max-w-[44ch] text-xs text-[#454A57] sm:text-sm">
+          <p className="max-w-[44ch] text-xs text-[var(--ns-text-secondary)] sm:text-sm">
             {page.teamSubtitle}
           </p>
         </Reveal>
@@ -176,14 +186,14 @@ export function TeamExperience({
             return (
               <TiltSpotlightCard
                 key={member.id}
-                className="group relative flex flex-col border border-black/12 bg-white transition duration-300 hover:border-ns-accent"
+                className="group relative flex flex-col rounded-xl border border-[var(--ns-border)] bg-[var(--ns-surface)] transition duration-300 hover:border-ns-accent"
               >
                 <div
                   onMouseEnter={() => setHoveredId(member.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   className="flex flex-1 flex-col"
                 >
-                <div className="relative flex aspect-[4/4.6] w-full items-center justify-center overflow-hidden border-b border-black/10 bg-[#090A0E]">
+                <div className="relative flex aspect-[4/4.6] w-full items-center justify-center overflow-hidden border-b border-[var(--ns-border)] bg-[#090A0E]">
                   {member.photoUrl ? (
                     <>
                       <img
@@ -205,14 +215,14 @@ export function TeamExperience({
                   )}
 
                   {/* Index corner stamp */}
-                  <span className="font-mono-tabular absolute top-3 left-3 border border-black/15 bg-white px-2 py-0.5 text-[10px] font-semibold text-[#090A0E]">
+                  <span className="font-mono-tabular absolute top-3 left-3 border border-white/15 bg-[#090A0E]/90 px-2 py-0.5 text-[10px] font-semibold text-white">
                     0{idx + 1}
                   </span>
 
                   {/* Crisp High-Contrast Hover Sticker */}
                   {member.hoverSticker && (
                     <div
-                      className={`pointer-events-none absolute right-3 bottom-3 max-w-[180px] border border-black/15 bg-ns-accent px-3 py-1.5 text-[11px] font-bold leading-tight text-ns-accent-ink shadow-xl transition-all duration-200 ${
+                      className={`pointer-events-none absolute right-3 bottom-3 max-w-[180px] border border-white/20 bg-ns-accent px-3 py-1.5 text-[11px] font-bold leading-tight text-ns-accent-ink shadow-xl transition-all duration-200 ${
                         isHovered
                           ? "translate-y-0 opacity-100"
                           : "translate-y-2 opacity-0"
@@ -225,14 +235,14 @@ export function TeamExperience({
 
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <h3 className="text-base font-semibold text-[#090A0E]">
+                    <h3 className="text-base font-semibold text-[var(--ns-text-primary)]">
                       {member.name}
                     </h3>
                     <div className="mt-1 font-mono-tabular text-[11px] font-semibold text-ns-accent-soft">
                       {member.role}
                     </div>
                     {member.bio && (
-                      <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[#454A57]">
+                      <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[var(--ns-text-secondary)]">
                         {member.bio}
                       </p>
                     )}
@@ -243,7 +253,7 @@ export function TeamExperience({
                       href={member.linkedinUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-flex w-fit items-center gap-1 font-mono-tabular text-[11px] text-[#525866] transition hover:text-ns-accent-soft"
+                      className="mt-4 inline-flex w-fit items-center gap-1 font-mono-tabular text-[11px] text-[var(--ns-text-muted)] transition hover:text-ns-accent-soft"
                     >
                       <span>Profile</span>
                       <ExternalLink className="h-3 w-3" />
@@ -262,20 +272,20 @@ export function TeamExperience({
         {page.hiringCard.enabled && (
           <Link
             href={page.hiringCard.ctaHref || "/contact"}
-            className="ns-dot-matrix ns-panel-accent group mt-10 flex flex-col items-start justify-between gap-6 p-7 transition sm:flex-row sm:items-center sm:p-10"
+            className="ns-dot-matrix ns-panel-accent group mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl p-7 transition sm:flex-row sm:items-center sm:p-10"
           >
             <div>
               <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-ns-accent-soft">
                 Open Positions
               </span>
-              <h3 className="mt-2 text-2xl font-semibold text-[#090A0E]">
+              <h3 className="mt-2 text-2xl font-semibold text-[var(--ns-text-primary)]">
                 {page.hiringCard.title}
               </h3>
-              <p className="mt-1 text-xs text-[#454A57] sm:text-sm">
+              <p className="mt-1 text-xs text-[var(--ns-text-secondary)] sm:text-sm">
                 {page.hiringCard.subtitle}
               </p>
             </div>
-            <span className="inline-flex h-11 shrink-0 items-center gap-2 bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition group-hover:bg-[#090A0E] group-hover:text-white">
+            <span className="inline-flex h-11 shrink-0 items-center gap-2 rounded-lg bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition group-hover:bg-white group-hover:text-[#090A0E]">
               <span>{page.hiringCard.ctaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </span>

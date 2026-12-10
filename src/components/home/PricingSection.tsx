@@ -26,25 +26,25 @@ export function PricingSection({
   const filtered = plans.filter((p) => p.billingType === billing && p.isVisible);
 
   return (
-    <section className="relative overflow-hidden border-b border-black/[0.08] bg-[var(--ns-bg)] py-20 sm:py-28">
+    <section className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] py-20 sm:py-24">
       <SectionAtmosphere texture="carbon" glow="center" horizonTop intensity="medium" />
       <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
         {/* Asymmetric Header: Title Left + Architectural Billing Toggle Right */}
-        <Reveal className="flex flex-col justify-between gap-8 border-b border-black/10 pb-10 lg:flex-row lg:items-end">
+        <Reveal className="flex flex-col justify-between gap-8 border-b border-[var(--ns-border)] pb-10 lg:flex-row lg:items-end">
           <div className="max-w-[600px]">
-            <span className="inline-flex items-center gap-2.5 border border-ns-accent/35 bg-[#090A0E] px-4 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_6px_18px_-8px_rgba(224,0,0,0.4)] sm:text-[13px]">
+            <span className="inline-flex items-center gap-2.5 border border-ns-accent/35 bg-[#090A0E] px-4 py-1.5 font-mono-tabular text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_6px_18px_-8px_rgba(var(--ns-accent-rgb),0.45)] sm:text-[13px]">
               <span className="h-2 w-2 bg-ns-accent" />
               <span>Transparent Retainers</span>
             </span>
-            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[#090A0E] sm:text-5xl">
+            <h2 className="mt-4 text-4xl font-semibold tracking-[-0.03em] text-[var(--ns-text-primary)] sm:text-5xl">
               {copy.headline}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#454A57] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
               {copy.description}
             </p>
           </div>
 
-          <div className="inline-flex w-fit flex-wrap border border-black/15 bg-[#F6F7F9] p-1">
+          <div className="inline-flex w-fit flex-wrap border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] p-1">
             {TABS.map((tab) => {
               const active = billing === tab.key;
               return (
@@ -53,7 +53,7 @@ export function PricingSection({
                   type="button"
                   onClick={() => setBilling(tab.key)}
                   className={`relative h-10 px-4 text-xs font-semibold transition sm:px-5 ${
-                    active ? "text-ns-accent-ink" : "text-[#3B404C] hover:text-[#090A0E]"
+                    active ? "text-ns-accent-ink" : "text-[var(--ns-text-secondary)] hover:text-[var(--ns-text-primary)]"
                   }`}
                 >
                   {active && (
@@ -72,12 +72,12 @@ export function PricingSection({
 
         <div className="mt-10">
           {filtered.length === 0 ? (
-            <div className="ns-dot-matrix border border-black/12 bg-white p-12 text-center">
-              <p className="text-sm text-[#2E323B]">{copy.bundleNotice}</p>
+            <div className="ns-dot-matrix border border-[var(--ns-border)] bg-[var(--ns-surface)] p-12 text-center">
+              <p className="text-sm text-[var(--ns-text-secondary)]">{copy.bundleNotice}</p>
             </div>
           ) : (
             <div
-              className={`grid grid-cols-1 divide-y divide-black/12 border border-black/12 bg-white shadow-[0_24px_60px_-28px_rgba(9,10,14,0.16)] md:divide-x md:divide-y-0 ${
+              className={`grid grid-cols-1 gap-5 ${
                 filtered.length === 1
                   ? "mx-auto max-w-lg"
                   : filtered.length === 2
@@ -89,10 +89,10 @@ export function PricingSection({
                 <TiltSpotlightCard
                   key={plan.id}
                   accentGlow={plan.isHighlighted}
-                  className={`relative flex flex-col justify-between p-7 sm:p-8 ${
+                  className={`relative flex flex-col justify-between rounded-2xl p-7 transition sm:p-8 ${
                     plan.isHighlighted
-                      ? "bg-[#090A0E] text-white"
-                      : "bg-white text-[#090A0E]"
+                      ? "ns-crimson-glass shadow-[0_24px_56px_-22px_rgba(var(--ns-accent-rgb),0.5)]"
+                      : "ns-panel text-[var(--ns-text-primary)]"
                   }`}
                 >
                   {plan.isHighlighted && (
@@ -103,7 +103,7 @@ export function PricingSection({
                     <div className="flex items-center justify-between gap-2">
                       <h3
                         className={`text-xl font-semibold ${
-                          plan.isHighlighted ? "text-white" : "text-[#090A0E]"
+                          plan.isHighlighted ? "text-white" : "text-[var(--ns-text-primary)]"
                         }`}
                       >
                         {plan.name}
@@ -116,7 +116,7 @@ export function PricingSection({
                     </div>
                     <p
                       className={`mt-2 min-h-[40px] text-xs leading-relaxed ${
-                        plan.isHighlighted ? "text-[#B5BAC2]" : "text-[#525866]"
+                        plan.isHighlighted ? "text-[#E5B8BC]" : "text-[var(--ns-text-muted)]"
                       }`}
                     >
                       {plan.subtitle}
@@ -124,7 +124,7 @@ export function PricingSection({
 
                     <div
                       className={`mt-6 border-y py-5 ${
-                        plan.isHighlighted ? "border-white/12" : "border-black/10"
+                        plan.isHighlighted ? "border-white/15" : "border-[var(--ns-border)]"
                       }`}
                     >
                       <AnimatePresence mode="wait">
@@ -138,7 +138,7 @@ export function PricingSection({
                         >
                           <span
                             className={`font-mono-tabular text-4xl font-semibold tracking-tight ${
-                              plan.isHighlighted ? "text-white" : "text-[#090A0E]"
+                              plan.isHighlighted ? "text-white" : "text-[var(--ns-text-primary)]"
                             }`}
                           >
                             {plan.priceLabel}
@@ -146,7 +146,7 @@ export function PricingSection({
                           {plan.pricePeriod && (
                             <span
                               className={`text-xs ${
-                                plan.isHighlighted ? "text-[#9CA3AF]" : "text-[#525866]"
+                                plan.isHighlighted ? "text-[#D4D6DA]" : "text-[var(--ns-text-muted)]"
                               }`}
                             >
                               {plan.pricePeriod}
@@ -157,7 +157,7 @@ export function PricingSection({
                       {plan.billingNote && (
                         <p
                           className={`mt-1 font-mono-tabular text-[11px] ${
-                            plan.isHighlighted ? "text-[#9CA3AF]" : "text-[#525866]"
+                            plan.isHighlighted ? "text-[#E5B8BC]" : "text-[var(--ns-text-muted)]"
                           }`}
                         >
                           {plan.billingNote}
@@ -170,12 +170,12 @@ export function PricingSection({
                         <li
                           key={feat}
                           className={`flex items-start gap-2.5 text-xs ${
-                            plan.isHighlighted ? "text-[#E4E7EC]" : "text-[#2E323B]"
+                            plan.isHighlighted ? "text-[#F5F5F5]" : "text-[var(--ns-text-secondary)]"
                           }`}
                         >
                           <Check
                             className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                              plan.isHighlighted ? "text-[#FF6B6B]" : "text-ns-accent-soft"
+                              plan.isHighlighted ? "text-[#FF858D]" : "text-ns-accent-soft"
                             }`}
                           />
                           <span>{feat}</span>
@@ -186,10 +186,10 @@ export function PricingSection({
 
                   <Link
                     href={plan.ctaHref || "/contact"}
-                    className={`group mt-8 flex h-12 w-full items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] transition ${
+                    className={`group mt-8 flex h-12 w-full items-center justify-center gap-2 rounded-lg text-xs font-semibold uppercase tracking-[0.08em] transition ${
                       plan.isHighlighted
-                        ? "bg-ns-accent text-ns-accent-ink hover:bg-white hover:text-[#090A0E]"
-                        : "border border-[#090A0E]/15 bg-[#090A0E] text-white hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink"
+                        ? "bg-white text-[#090A0E] hover:bg-ns-accent hover:text-white"
+                        : "border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-[var(--ns-text-primary)] hover:border-ns-accent hover:bg-ns-accent hover:text-ns-accent-ink"
                     }`}
                   >
                     <span>{plan.ctaLabel}</span>

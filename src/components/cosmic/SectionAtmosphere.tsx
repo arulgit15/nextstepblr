@@ -1,4 +1,5 @@
 import React from "react";
+import { CornerDiagonalHatch } from "@/components/cosmic/CatalogueDecorators";
 
 export type TextureVariant =
   | "carbon"
@@ -6,7 +7,8 @@ export type TextureVariant =
   | "grid"
   | "diagonal"
   | "scanlines"
-  | "rings";
+  | "rings"
+  | "hatch";
 
 export type GlowPlacement =
   | "center"
@@ -15,7 +17,7 @@ export type GlowPlacement =
   | "dual"
   | "none";
 
-const TEXTURE_CLASS: Record<TextureVariant, string> = {
+const TEXTURE_CLASS: Record<Exclude<TextureVariant, "hatch">, string> = {
   carbon: "ns-tex-carbon",
   dots: "ns-dot-matrix",
   grid: "ns-grid-hairline",
@@ -26,7 +28,7 @@ const TEXTURE_CLASS: Record<TextureVariant, string> = {
 
 /**
  * Pure-CSS GPU-composited atmospheric texture + ambient crimson glow layer.
- * Zero runtime JS overhead, preserves WCAG contrast cleanly.
+ * Adapts automatically to light or dark obsidian canvas via semantic CSS vars.
  */
 export function SectionAtmosphere({
   texture = "carbon",
@@ -40,7 +42,7 @@ export function SectionAtmosphere({
   intensity?: "subtle" | "medium";
 }) {
   const texOpacity = intensity === "medium" ? "opacity-75" : "opacity-55";
-  const orbOpacity = intensity === "medium" ? 0.14 : 0.08;
+  const orbOpacity = intensity === "medium" ? 0.16 : 0.09;
 
   return (
     <div
@@ -51,16 +53,22 @@ export function SectionAtmosphere({
         <div className="ns-horizon-glow absolute inset-x-0 top-0 h-[1px]" />
       )}
 
-      {/* Radial-masked tactile surface pattern */}
-      <div
-        className={`absolute inset-0 ${TEXTURE_CLASS[texture]} ${texOpacity}`}
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 90% 80% at 50% 45%, black 30%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 90% 80% at 50% 45%, black 30%, transparent 100%)",
-        }}
-      />
+      {texture === "hatch" ? (
+        <>
+          <CornerDiagonalHatch position="top-right" />
+          <CornerDiagonalHatch position="bottom-left" />
+        </>
+      ) : (
+        <div
+          className={`absolute inset-0 ${TEXTURE_CLASS[texture]} ${texOpacity}`}
+          style={{
+            maskImage:
+              "radial-gradient(ellipse 90% 80% at 50% 45%, black 30%, transparent 100%)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 90% 80% at 50% 45%, black 30%, transparent 100%)",
+          }}
+        />
+      )}
 
       {/* Directional dynamic-accent glow wells */}
       {(glow === "center" || glow === "dual") && (

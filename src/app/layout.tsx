@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import type React from "react";
 import "./globals.css";
 import { getSiteConfig } from "@/lib/cms";
-import { getContrastInk, hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
+import {
+  getContrastInk,
+  hexToRgbTuple,
+  isDarkSurface,
+  normalizeHex,
+} from "@/lib/color-utils";
 import { resolveEditorialFontVar, resolvePrimaryFontVar } from "@/lib/font-catalog";
 import { getActiveFontClasses } from "@/lib/fonts";
 import { getSiteBaseUrl } from "@/lib/seo";
@@ -56,10 +61,11 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const { data: config } = await getSiteConfig();
-  const accent = normalizeHex(config.brand.accentColor, "#E00000");
-  const accentRgb = hexToRgbTuple(accent);
+  const accent = normalizeHex(config.brand.accentColor, "#BD1622");
+  const accentRgb = hexToRgbTuple(accent, "189, 22, 34");
   const accentInk = getContrastInk(accent);
-  const bg = normalizeHex(config.brand.backgroundColor, "#FFFFFF");
+  const bg = normalizeHex(config.brand.backgroundColor, "#000000");
+  const darkMode = isDarkSurface(bg);
   const primaryFontVar = resolvePrimaryFontVar(config.brand.fontPrimary);
   const editorialFontVar = resolveEditorialFontVar(config.brand.fontEditorial);
   const activeFontClasses = getActiveFontClasses(
@@ -70,6 +76,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
+      data-theme={darkMode ? "dark" : "light"}
       className={activeFontClasses}
       style={
         {
@@ -79,10 +86,11 @@ export default async function RootLayout({
           "--ns-bg": bg,
           "--ns-font-primary": primaryFontVar,
           "--ns-font-editorial": editorialFontVar,
+          colorScheme: darkMode ? "dark" : "light",
         } as React.CSSProperties
       }
     >
-      <body className="min-h-screen bg-[var(--ns-bg)] text-[#090A0E] antialiased selection:bg-[rgba(var(--ns-accent-rgb),0.16)] selection:text-[#090A0E]">
+      <body className="min-h-screen bg-[var(--ns-bg)] text-[var(--ns-text-primary)] antialiased selection:bg-[rgba(var(--ns-accent-rgb),0.28)] selection:text-[var(--ns-text-primary)]">
         {children}
       </body>
     </html>

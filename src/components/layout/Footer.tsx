@@ -155,6 +155,11 @@ export function Footer({
                   </Link>
                 </li>
                 <li>
+                  <Link href="/pricing" className="hover:text-[#FF6B6B]">
+                    Pricing &amp; retainers
+                  </Link>
+                </li>
+                <li>
                   <Link href="/work" className="hover:text-[#FF6B6B]">
                     Client work
                   </Link>
