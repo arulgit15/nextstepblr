@@ -47,9 +47,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
     loginLabel: "Login",
     ctaLabel: "Let's talk",
     ctaHref: "/contact",
-    megaMenuTitle: "Everything you need to grow online",
+    megaMenuTitle: "The Revenue Formula",
     megaMenuSubtitle:
-      "Design, technology, search, paid campaigns, and CRM workflows aligned by one Bengaluru studio for Indian and global businesses.",
+      "Four integrated growth systems — Website Development, Graphic Design, Social Media, and Brand Strategy — aligned by our Bengaluru studio.",
   },
   leadModal: {
     enabled: true,
@@ -1173,7 +1173,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       "Online shopping storefront for men's and women's clothing alongside traditional pooja and brass essentials, organized for easy everyday browsing on mobile and desktop.",
     deliverables: ["Website Design & Engineering", "E-Commerce Storefront UI", "SEO Structure"],
-    metricsHighlight: "",
+    metricsHighlight: "Mobile-first D2C storefront uniting apparel & traditional pooja essentials",
     images: ["/images/client-velaash.webp"],
     videoUrl: null,
     testimonialQuote: "",
@@ -1193,7 +1193,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       "Real estate portal showcasing DTCP-approved residential plots, gated community layouts, and custom villas across Namakkal and Paramathi Velur with clear buyer enquiry flows.",
     deliverables: ["Property Website Build", "Local SEO Setup", "Enquiry Lead Capture"],
-    metricsHighlight: "",
+    metricsHighlight: "DTCP layout showcase & direct buyer enquiry funnel across Namakkal",
     images: ["/images/client-yourchoice.webp"],
     videoUrl: null,
     testimonialQuote: "",
@@ -1213,7 +1213,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       "Bilingual Tamil and English civic web platform built for Tamil Nadu citizens to report civic issues, follow live local alerts, track complaints, and view official updates.",
     deliverables: ["Full-Stack Web Platform", "Bilingual English & Tamil UI", "Alert & Complaint Flow"],
-    metricsHighlight: "",
+    metricsHighlight: "Bilingual Tamil & English civic reporting & live alert platform",
     images: ["/images/client-vizhitn.webp"],
     videoUrl: null,
     testimonialQuote: "",

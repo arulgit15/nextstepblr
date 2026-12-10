@@ -7,31 +7,26 @@ import {
   ArrowRight,
   ChevronDown,
   Code2,
-  LayoutDashboard,
   Menu,
   PenTool,
-  Search,
   Share2,
   Sparkles,
-  Video,
   X,
 } from "lucide-react";
-import type { ServiceCategory, SiteConfigData } from "@/types/cms";
+import type { SiteConfigData, ServiceCategory } from "@/types/cms";
+import { SERVICES_DISCIPLINES, type DisciplineId } from "@/lib/services-formula-data";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  Search,
-  Share2,
-  Sparkles,
-  PenTool,
-  Code2,
-  Video,
-  LayoutDashboard,
+const DISCIPLINE_ICON_MAP: Record<DisciplineId, React.ComponentType<{ className?: string }>> = {
+  "web-ai": Code2,
+  "graphic-design": PenTool,
+  "social-media": Share2,
+  "brand-strategy": Sparkles,
 };
 
 export function Navbar({
   config,
-  categories,
+  categories: _categories,
   onOpenModal,
 }: {
   config: SiteConfigData;
@@ -42,6 +37,18 @@ export function Navbar({
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const megaTitle =
+    !config.navigation.megaMenuTitle ||
+    config.navigation.megaMenuTitle === "One team for every channel"
+      ? "The Revenue Formula"
+      : config.navigation.megaMenuTitle;
+
+  const megaSubtitle =
+    !config.navigation.megaMenuSubtitle ||
+    config.navigation.megaMenuSubtitle.toLowerCase().includes("seven")
+      ? "Four integrated growth systems running from one strategy — pick a discipline to explore deliverables and how we solve growth bottlenecks."
+      : config.navigation.megaMenuSubtitle;
 
   useEffect(() => {
     const onScroll = () => {
@@ -174,14 +181,14 @@ export function Navbar({
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 bg-ns-accent" />
                     <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FF6B6B]">
-                      Studio Capabilities
+                      4 Core Disciplines
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-semibold leading-snug text-white">
-                    {config.navigation.megaMenuTitle}
+                    {megaTitle}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#A3A7AD]">
-                    {config.navigation.megaMenuSubtitle}
+                    {megaSubtitle}
                   </p>
                   <div className="mt-6 flex flex-col divide-y divide-white/[0.08] border border-white/[0.08] bg-[#090A0E] text-xs">
                     <Link
@@ -227,29 +234,38 @@ export function Navbar({
               </div>
 
               <div className="col-span-8 grid grid-cols-2 divide-x divide-y divide-white/[0.08]">
-                {categories.slice(0, 6).map((cat, idx) => {
-                  const IconComp = ICON_MAP[cat.icon] || Sparkles;
+                {SERVICES_DISCIPLINES.map((discipline) => {
+                  const IconComp = DISCIPLINE_ICON_MAP[discipline.id] || Sparkles;
                   return (
                     <Link
-                      key={cat.id}
-                      href={`/services#${cat.slug}`}
+                      key={discipline.id}
+                      href={`/services#${discipline.id}`}
                       onClick={() => setMegaOpen(false)}
-                      className="group relative flex items-start gap-3.5 p-5 transition hover:bg-white/[0.04]"
+                      className="group relative flex flex-col justify-between gap-3 p-6 transition hover:bg-white/[0.04]"
                     >
                       <span className="absolute inset-y-0 left-0 w-[2px] scale-y-0 bg-ns-accent transition-transform duration-200 origin-top group-hover:scale-y-100" />
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-[#111318] text-[#FF6B6B] transition group-hover:border-ns-accent group-hover:bg-ns-accent group-hover:text-white">
-                        <IconComp className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                          <span className="font-mono-tabular text-[10px] text-[#9CA3AF]">
-                            0{idx + 1}
-                          </span>
-                          <span className="truncate">{cat.name}</span>
+                      <div className="flex items-start gap-3.5">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-[#111318] text-[#FF6B6B] transition group-hover:border-ns-accent group-hover:bg-ns-accent group-hover:text-white">
+                          <IconComp className="h-4 w-4" />
                         </div>
-                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#A3A7AD]">
-                          {cat.shortDescription}
-                        </p>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 text-xs font-semibold text-white">
+                            <span className="font-mono-tabular text-[10px] text-[#FF6B6B]">
+                              {discipline.number}
+                            </span>
+                            <span className="truncate text-sm">{discipline.title}</span>
+                          </div>
+                          <div className="mt-0.5 font-mono-tabular text-[10px] uppercase tracking-wider text-[#8C93A0]">
+                            {discipline.badge}
+                          </div>
+                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A3A7AD]">
+                            {discipline.hook}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF] transition group-hover:text-[#FF6B6B]">
+                        <span>View deliverables</span>
+                        <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                       </div>
                     </Link>
                   );
@@ -286,6 +302,26 @@ export function Navbar({
                   <ArrowRight className="h-4 w-4 text-[#9CA3AF]" />
                 </Link>
               )}
+            </div>
+            <div className="mt-3 border border-white/[0.08] bg-[#111318] p-3">
+              <div className="mb-2 font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FF6B6B]">
+                Services · 4 Core Systems
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {SERVICES_DISCIPLINES.map((discipline) => (
+                  <Link
+                    key={discipline.id}
+                    href={`/services#${discipline.id}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-1.5 border border-white/[0.08] bg-[#090A0E] px-2.5 py-2 text-[11px] font-medium text-[#E2E5EA] hover:border-ns-accent"
+                  >
+                    <span className="font-mono-tabular text-[10px] text-[#FF6B6B]">
+                      {discipline.number}
+                    </span>
+                    <span className="truncate">{discipline.tabLabel}</span>
+                  </Link>
+                ))}
+              </div>
             </div>
             <button
               type="button"
