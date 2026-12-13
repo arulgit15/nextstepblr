@@ -397,9 +397,17 @@ export interface TeamMember {
   sortOrder: number;
 }
 
+export type PricingBillingType =
+  | "monthly"
+  | "website"
+  | "creative"
+  | "videography"
+  | "hourly"
+  | "bundle";
+
 export interface PricingPlan {
   id: string;
-  billingType: "hourly" | "monthly" | "bundle";
+  billingType: PricingBillingType;
   name: string;
   subtitle: string;
   priceLabel: string;

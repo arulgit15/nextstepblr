@@ -1,8 +1,13 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowDown, ArrowUp, Plus, Save, Trash2 } from "lucide-react";
-import type { PricingPlan, TeamMember, TeamPageData } from "@/types/cms";
+import { ArrowDown, ArrowUp, Plus, RefreshCw, Save, Trash2 } from "lucide-react";
+import type {
+  PricingBillingType,
+  PricingPlan,
+  TeamMember,
+  TeamPageData,
+} from "@/types/cms";
 import {
   AdminCard,
   ConfirmDialog,
@@ -11,6 +16,26 @@ import {
   inputCls,
   textareaCls,
 } from "@/components/admin/AdminPrimitives";
+
+const PRICING_CATEGORIES: {
+  key: "all" | "monthly" | "website" | "creative" | "videography";
+  label: string;
+}[] = [
+  { key: "all", label: "All Categories" },
+  { key: "monthly", label: "01 · Package Level" },
+  { key: "website", label: "02 · Website Level" },
+  { key: "creative", label: "03 · Creative Level" },
+  { key: "videography", label: "04 · Videography Level" },
+];
+
+const BILLING_LABELS: Record<PricingBillingType, string> = {
+  monthly: "01 Package",
+  website: "02 Website",
+  creative: "03 Creative",
+  videography: "04 Videography",
+  hourly: "Hourly",
+  bundle: "Bundle",
+};
 
 export function TeamAndPricingModule({
   mode,
@@ -27,8 +52,12 @@ export function TeamAndPricingModule({
 
   // Pricing state
   const [plans, setPlans] = useState<PricingPlan[]>([]);
+  const [pricingTab, setPricingTab] = useState<
+    "all" | "monthly" | "website" | "creative" | "videography"
+  >("all");
   const [editPlan, setEditPlan] = useState<(Omit<PricingPlan, "id"> & { id?: string }) | null>(null);
   const [delPlan, setDelPlan] = useState<PricingPlan | null>(null);
+  const [syncConfirmOpen, setSyncConfirmOpen] = useState(false);
 
   async function loadTeam() {
     const [mRes, pRes] = await Promise.all([
@@ -106,6 +135,21 @@ export function TeamAndPricingModule({
       setEditPlan(null);
       loadPricing();
     } else notify("error", "Could not save pricing plan.");
+  }
+
+  async function syncCatalogueDefaults() {
+    const res = await fetch("/api/admin/pricing", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "sync" }),
+    });
+    setSyncConfirmOpen(false);
+    if (res.ok) {
+      notify("success", "Synced pricing catalogue to latest 4-section schedule!");
+      loadPricing();
+    } else {
+      notify("error", "Could not sync catalogue.");
+    }
   }
 
   if (mode === "team") {
@@ -459,40 +503,58 @@ export function TeamAndPricingModule({
   }
 
   // Pricing Mode
+  const filteredPlans =
+    pricingTab === "all"
+      ? plans
+      : plans.filter((p) => p.billingType === pricingTab);
+
+  const defaultNewType: PricingBillingType =
+    pricingTab === "all" ? "monthly" : pricingTab;
+
   return (
     <div className="space-y-6">
       {editPlan ? (
         <AdminCard
-          title={editPlan.id ? `Edit Plan: ${editPlan.name}` : "Create Pricing Plan"}
+          title={editPlan.id ? `Edit: ${editPlan.name}` : "Create Pricing Item"}
           actions={
             <button
               type="button"
               onClick={() => setEditPlan(null)}
               className="h-9 rounded-lg border border-zinc-700 px-3 text-xs text-zinc-300"
             >
-              Back to plans
+              Back to catalogue
             </button>
           }
         >
           <form onSubmit={savePlan} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Field label="Billing Type">
+              <Field label="Catalogue Section">
                 <select
                   className={inputCls}
                   value={editPlan.billingType}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const nextType = e.target.value as PricingBillingType;
                     setEditPlan({
                       ...editPlan,
-                      billingType: e.target.value as "hourly" | "monthly" | "bundle",
-                    })
-                  }
+                      billingType: nextType,
+                      features:
+                        nextType === "videography" && editPlan.features.length < 3
+                          ? [
+                              "Entry Level | Per Video | ₹9,999/-",
+                              "Mid Level | Per Video | ₹19,999/-",
+                              "Top Level | Per Video | ₹39,999/-",
+                            ]
+                          : editPlan.features,
+                    });
+                  }}
                 >
-                  <option value="hourly">Hourly Retainer</option>
-                  <option value="monthly">Monthly Retainer</option>
-                  <option value="bundle">Bundle / Sprint</option>
+                  <option value="monthly">01 · Package Level (Startup / Growth / Brand)</option>
+                  <option value="website">02 · Website Level</option>
+                  <option value="creative">03 · Creative Level (Rate Card Item)</option>
+                  <option value="videography">04 · Videography Level (Matrix Row)</option>
                 </select>
               </Field>
-              <Field label="Plan Name *">
+              <Field label="Title / Service Name *">
                 <input
                   required
                   className={inputCls}
@@ -500,40 +562,50 @@ export function TeamAndPricingModule({
                   onChange={(e) => setEditPlan({ ...editPlan, name: e.target.value })}
                 />
               </Field>
-              <Field label="Price Amount *">
+              <Field label={editPlan.billingType === "videography" ? "Summary Range *" : "Price Label *"}>
                 <input
                   required
                   className={inputCls}
-                  placeholder="e.g. ₹45,000"
+                  placeholder="e.g. ₹18,000 or ₹1,500 to ₹2,500"
                   value={editPlan.priceLabel}
                   onChange={(e) => setEditPlan({ ...editPlan, priceLabel: e.target.value })}
                 />
               </Field>
-              <Field label="Price Period">
+              <Field label="Unit / Suffix (Optional)">
                 <input
                   className={inputCls}
-                  placeholder="per month / per hour"
+                  placeholder="/- or per month or per item"
                   value={editPlan.pricePeriod}
                   onChange={(e) => setEditPlan({ ...editPlan, pricePeriod: e.target.value })}
                 />
               </Field>
-              <Field label="Highlight Badge (Optional)">
+              <Field label="Badge Tag (Optional)">
                 <input
                   className={inputCls}
-                  placeholder="e.g. Best value"
+                  placeholder="e.g. Most popular / Up to 5 Pages"
                   value={editPlan.badge}
                   onChange={(e) => setEditPlan({ ...editPlan, badge: e.target.value })}
                 />
               </Field>
-              <Field label="CTA Button Label & Link">
-                <div className="grid grid-cols-2 gap-2">
+              <Field label="Sort Order & CTA">
+                <div className="grid grid-cols-3 gap-2">
+                  <input
+                    type="number"
+                    className={inputCls}
+                    value={editPlan.sortOrder}
+                    onChange={(e) =>
+                      setEditPlan({ ...editPlan, sortOrder: Number(e.target.value) || 0 })
+                    }
+                  />
                   <input
                     className={inputCls}
+                    placeholder="CTA Label"
                     value={editPlan.ctaLabel}
                     onChange={(e) => setEditPlan({ ...editPlan, ctaLabel: e.target.value })}
                   />
                   <input
                     className={inputCls}
+                    placeholder="/contact"
                     value={editPlan.ctaHref}
                     onChange={(e) => setEditPlan({ ...editPlan, ctaHref: e.target.value })}
                   />
@@ -544,32 +616,76 @@ export function TeamAndPricingModule({
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <input
                       className={inputCls}
+                      placeholder="Short summary"
                       value={editPlan.subtitle}
                       onChange={(e) => setEditPlan({ ...editPlan, subtitle: e.target.value })}
                     />
                     <input
                       className={inputCls}
+                      placeholder="Billing note"
                       value={editPlan.billingNote}
                       onChange={(e) => setEditPlan({ ...editPlan, billingNote: e.target.value })}
                     />
                   </div>
                 </Field>
               </div>
-              <div className="sm:col-span-2">
-                <Field label="Features (one per line)">
-                  <textarea
-                    rows={4}
-                    className={textareaCls}
-                    value={editPlan.features.join("\n")}
-                    onChange={(e) =>
-                      setEditPlan({
-                        ...editPlan,
-                        features: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
-                      })
-                    }
-                  />
-                </Field>
-              </div>
+              {editPlan.billingType === "videography" ? (
+                <div className="sm:col-span-2">
+                  <Field label="Videography Tiers (Format: Tier Name | Scope | Price)">
+                    <div className="space-y-2">
+                      {["Entry Level", "Mid Level", "Top Level"].map((tierTitle, tIdx) => {
+                        const raw = editPlan.features[tIdx] || `${tierTitle} | Per Video | ₹0/-`;
+                        const parts = raw.split("|").map((s) => s.trim());
+                        const scopeVal = parts[1] || "";
+                        const priceVal = parts[2] || "";
+                        const updateTier = (newScope: string, newPrice: string) => {
+                          const next = [...editPlan.features];
+                          while (next.length < 3) next.push("");
+                          next[tIdx] = `${tierTitle} | ${newScope} | ${newPrice}`;
+                          setEditPlan({ ...editPlan, features: next });
+                        };
+                        return (
+                          <div key={tierTitle} className="grid grid-cols-3 gap-2">
+                            <input
+                              disabled
+                              value={tierTitle}
+                              className={`${inputCls} opacity-70`}
+                            />
+                            <input
+                              placeholder="Scope (e.g. 5 Photos)"
+                              value={scopeVal}
+                              onChange={(e) => updateTier(e.target.value, priceVal)}
+                              className={inputCls}
+                            />
+                            <input
+                              placeholder="Price (e.g. ₹9,999/-)"
+                              value={priceVal}
+                              onChange={(e) => updateTier(scopeVal, e.target.value)}
+                              className={inputCls}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </Field>
+                </div>
+              ) : (
+                <div className="sm:col-span-2">
+                  <Field label="Included Deliverables / Features (one per line)">
+                    <textarea
+                      rows={5}
+                      className={textareaCls}
+                      value={editPlan.features.join("\n")}
+                      onChange={(e) =>
+                        setEditPlan({
+                          ...editPlan,
+                          features: e.target.value.split("\n").map((s) => s.trim()).filter(Boolean),
+                        })
+                      }
+                    />
+                  </Field>
+                </div>
+              )}
               <div className="flex items-center gap-6 sm:col-span-2">
                 <label className="flex items-center gap-2 text-xs text-white">
                   <input
@@ -578,7 +694,7 @@ export function TeamAndPricingModule({
                     onChange={(e) => setEditPlan({ ...editPlan, isHighlighted: e.target.checked })}
                     className="accent-ns-accent"
                   />
-                  Highlight card with green glow
+                  Highlight card with crimson glow
                 </label>
                 <label className="flex items-center gap-2 text-xs text-white">
                   <input
@@ -587,71 +703,117 @@ export function TeamAndPricingModule({
                     onChange={(e) => setEditPlan({ ...editPlan, isVisible: e.target.checked })}
                     className="accent-ns-accent"
                   />
-                  Visible on public website
+                  Visible on public /pricing page
                 </label>
               </div>
             </div>
             <div className="flex justify-end">
               <button
                 type="submit"
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-ns-accent px-5 text-xs font-semibold text-black hover:bg-white"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-ns-accent px-5 text-xs font-semibold text-white hover:bg-white hover:text-black"
               >
-                <Save className="h-3.5 w-3.5" /> Save Pricing Plan
+                <Save className="h-3.5 w-3.5" /> Save Item
               </button>
             </div>
           </form>
         </AdminCard>
       ) : (
         <AdminCard
-          title="Pricing Retainers & Bundles"
+          title="Pricing Catalogue Management"
           actions={
-            <button
-              type="button"
-              onClick={() =>
-                setEditPlan({
-                  billingType: "monthly",
-                  name: "",
-                  subtitle: "",
-                  priceLabel: "₹",
-                  pricePeriod: "per month",
-                  billingNote: "",
-                  badge: "",
-                  ctaLabel: "Start plan",
-                  ctaHref: "/contact",
-                  features: ["Feature 1", "Feature 2"],
-                  isHighlighted: false,
-                  isVisible: true,
-                  sortOrder: plans.length + 1,
-                })
-              }
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ns-accent px-3.5 text-xs font-semibold text-black hover:bg-white"
-            >
-              <Plus className="h-3.5 w-3.5" /> New Plan
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSyncConfirmOpen(true)}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 px-3 text-xs font-medium text-zinc-200 hover:border-ns-accent"
+              >
+                <RefreshCw className="h-3.5 w-3.5" /> Sync Latest Catalogue
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setEditPlan({
+                    billingType: defaultNewType,
+                    name: "",
+                    subtitle: "",
+                    priceLabel: "₹",
+                    pricePeriod: defaultNewType === "monthly" ? "/-" : "",
+                    billingNote: "",
+                    badge: "",
+                    ctaLabel: "Enquire",
+                    ctaHref: "/contact",
+                    features:
+                      defaultNewType === "videography"
+                        ? [
+                            "Entry Level | Per Video | ₹9,999/-",
+                            "Mid Level | Per Video | ₹19,999/-",
+                            "Top Level | Per Video | ₹39,999/-",
+                          ]
+                        : ["Deliverable 1", "Deliverable 2"],
+                    isHighlighted: false,
+                    isVisible: true,
+                    sortOrder: plans.length + 1,
+                  })
+                }
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-ns-accent px-3.5 text-xs font-semibold text-white hover:bg-white hover:text-black"
+              >
+                <Plus className="h-3.5 w-3.5" /> Add Item
+              </button>
+            </div>
           }
         >
+          <div className="mb-4 flex flex-wrap gap-2">
+            {PRICING_CATEGORIES.map((tab) => {
+              const count =
+                tab.key === "all"
+                  ? plans.length
+                  : plans.filter((p) => p.billingType === tab.key).length;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setPricingTab(tab.key)}
+                  className={`h-8 rounded-lg border px-3 text-xs font-medium transition ${
+                    pricingTab === tab.key
+                      ? "border-ns-accent bg-ns-accent text-white"
+                      : "border-zinc-800 bg-zinc-900/60 text-zinc-300 hover:border-zinc-600"
+                  }`}
+                >
+                  {tab.label} ({count})
+                </button>
+              );
+            })}
+          </div>
+
           <div className="space-y-2">
-            {plans.map((p) => (
+            {filteredPlans.map((p) => (
               <div
                 key={p.id}
                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-xs"
               >
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-md border border-zinc-700 px-2 py-0.5 font-mono text-[10px] uppercase text-zinc-300">
-                      {p.billingType}
+                      {BILLING_LABELS[p.billingType] || p.billingType}
                     </span>
                     <span className="font-semibold text-white">{p.name}</span>
                     <span className="font-mono text-ns-accent">
                       {p.priceLabel} {p.pricePeriod}
                     </span>
+                    {p.isHighlighted && (
+                      <span className="rounded bg-ns-accent/20 px-2 py-0.5 text-[10px] font-semibold text-ns-accent">
+                        Highlighted
+                      </span>
+                    )}
                     {!p.isVisible && (
                       <span className="rounded bg-zinc-800 px-2 py-0.5 text-[10px] text-zinc-400">
                         Hidden
                       </span>
                     )}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-zinc-500">{p.subtitle}</div>
+                  <div className="mt-0.5 truncate text-[11px] text-zinc-500">
+                    {p.subtitle || p.features.slice(0, 3).join(" · ")}
+                  </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -677,16 +839,24 @@ export function TeamAndPricingModule({
 
       <ConfirmDialog
         open={Boolean(delPlan)}
-        title="Delete Pricing Plan"
-        message={`Delete "${delPlan?.name}" (${delPlan?.billingType})?`}
+        title="Delete Pricing Item"
+        message={`Delete "${delPlan?.name}" (${BILLING_LABELS[delPlan?.billingType || "monthly"]})?`}
         onConfirm={async () => {
           if (!delPlan) return;
           await fetch(`/api/admin/pricing?id=${delPlan.id}`, { method: "DELETE" });
           setDelPlan(null);
-          notify("success", "Plan deleted.");
+          notify("success", "Item deleted.");
           loadPricing();
         }}
         onCancel={() => setDelPlan(null)}
+      />
+
+      <ConfirmDialog
+        open={syncConfirmOpen}
+        title="Sync Latest 4-Section Catalogue"
+        message="Replace all current pricing items with the latest 4-section schedule (Package, Website, Creative, Videography)?"
+        onConfirm={syncCatalogueDefaults}
+        onCancel={() => setSyncConfirmOpen(false)}
       />
     </div>
   );

@@ -37,26 +37,44 @@ const DISCIPLINE_SCENES: Record<
   "web-ai": {
     src: "/images/catalogue/scene-web-dev.webp",
     alt: "Web developer in red-lit studio monitoring live traffic and conversion curve",
-    eyebrow: "PDF · 01 Web & SEO Engine",
+    eyebrow: "01 · Web & AI Engineering",
     title: "Conversion-engineered websites & live search growth",
   },
   "graphic-design": {
     src: "/images/catalogue/scene-graphic-design.webp",
     alt: "Graphic designer illustrating brand campaign visuals on pen display tablet under crimson light",
-    eyebrow: "PDF · 02 Creative Studio",
+    eyebrow: "02 · Visual Identity & Creative Design",
     title: "Custom brand identity & scroll-stopping ad systems",
   },
   "social-media": {
     src: "/images/catalogue/scene-social-couch.webp",
     alt: "Social strategist in crimson studio pointing toward live search & reel content",
-    eyebrow: "PDF · 03 Social & Reels",
+    eyebrow: "03 · Social Media Strategy & Growth",
     title: "Reels, shoots & managed multi-channel pipelines",
   },
-  "brand-strategy": {
+  "content-writing": {
     src: "/images/catalogue/scene-content-night.webp",
-    alt: "Brand copywriter and strategist crafting storytelling campaigns with illuminated visuals",
-    eyebrow: "PDF · 04 Brand Strategy & Story",
-    title: "Positioning, editorial messaging & campaign launches",
+    alt: "Content strategist writing persuasive brand copy and SEO narratives under studio lighting",
+    eyebrow: "04 · Content Strategy & Copywriting",
+    title: "Persuasive website copy, SEO blogs & campaign storytelling",
+  },
+  "videography-photography": {
+    src: "/images/catalogue/scene-video-studio.webp",
+    alt: "Production team capturing commercial photography and brand reels in crimson lighting",
+    eyebrow: "05 · Visual Production & Storytelling",
+    title: "Commercial product shoots, brand films & retention reels",
+  },
+  "personal-branding": {
+    src: "/images/catalogue/crew-personal-brand.webp",
+    alt: "Founder personal branding team crafting video, narrative, and social authority assets",
+    eyebrow: "06 · Personal Brand Strategy & Growth",
+    title: "Founder positioning, thought leadership & inbound trust",
+  },
+  "brand-strategy": {
+    src: "/images/catalogue/hero-vr-strategist.webp",
+    alt: "Brand strategist mapping market positioning and competitive differentiation",
+    eyebrow: "07 · Brand Strategy & Positioning",
+    title: "Positioning, editorial messaging & market launch systems",
   },
 };
 
@@ -349,6 +367,14 @@ function DisciplineChapter({
               </div>
             </div>
           </div>
+
+          {discipline.belief && (
+            <div className="mt-6 rounded-2xl border border-ns-accent/45 bg-[#090A0E] px-6 py-4 text-center shadow-[0_14px_34px_-18px_rgba(189,22,34,0.45)]">
+              <p className="font-mono-tabular text-xs font-bold uppercase tracking-[0.16em] text-[#FF858D] sm:text-sm">
+                {discipline.belief}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -440,7 +466,7 @@ export function ServicesCatalog({
                   href="#web-ai"
                   className="inline-flex h-11 items-center gap-2 rounded-lg bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-white hover:text-[#090A0E]"
                 >
-                  <span>Explore the 4 systems</span>
+                  <span>Explore all 7 systems</span>
                   <ArrowDown className="h-3.5 w-3.5" />
                 </a>
                 <button
@@ -463,10 +489,10 @@ export function ServicesCatalog({
                 maxWidthClass="max-w-[380px] sm:max-w-[440px]"
                 topBadge={{
                   icon: "sparkles",
-                  eyebrow: "4 Core Systems",
+                  eyebrow: "7 Core Systems",
                   label: "Attention → Cash Flow",
                 }}
-                bottomBadge={{ label: "Packages Inside Every Section" }}
+                bottomBadge={{ label: "Strategy · Creative · Web & Media" }}
               />
             </div>
           </div>

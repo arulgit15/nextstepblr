@@ -2,6 +2,9 @@ export type DisciplineId =
   | "web-ai"
   | "graphic-design"
   | "social-media"
+  | "content-writing"
+  | "videography-photography"
+  | "personal-branding"
   | "brand-strategy";
 
 export interface DisciplineStep {
@@ -32,6 +35,7 @@ export interface DisciplineData {
   traditionalPoints: string[];
   nextStepTitle: string;
   nextStepPoints: string[];
+  belief?: string;
 }
 
 export const REVENUE_FORMULA_HERO = {
@@ -331,8 +335,273 @@ export const SERVICES_DISCIPLINES: DisciplineData[] = [
     ],
   },
   {
-    id: "brand-strategy",
+    id: "content-writing",
     number: "04",
+    tabLabel: "Content Writing",
+    title: "Content Writing",
+    badge: "Content Strategy & Copywriting",
+    hook: "Your business has something worth selling. But are your words giving customers a reason to buy?",
+    intro:
+      "People don't just buy products or services; they buy the value, trust, and stories behind them. Generic captions, confusing website copy, and weak messaging can make even a great business forgettable. We turn your business ideas into compelling words that capture attention, communicate value, and move customers closer to making a decision.",
+    solvesHeading: "What Content Writing solves for your growth",
+    solves: [
+      {
+        number: "01",
+        label: "The Problem",
+        text: "Your content gets published, but it doesn't connect. Potential customers don't understand what makes your business different, why they should trust you, or why they should choose you over competitors. Without the right words, even your best offers can go unnoticed.",
+      },
+      {
+        number: "02",
+        label: "Our Solution",
+        text: "We create strategic, audience-focused content that speaks directly to your customers. From website copy, SEO blogs, social media captions, and ad copy to brand storytelling and campaign messaging, every word is written with a clear purpose.",
+      },
+      {
+        number: "03",
+        label: "The Business Gain",
+        text: "Clearer brand communication, stronger customer trust, better audience engagement, and more compelling reasons to buy. We turn your words into a business asset that attracts attention, builds connections, and creates sales opportunities.",
+      },
+    ],
+    buildsHeading: "What We Create for Your Business",
+    builds: [
+      {
+        lead: "We make your brand sound different.",
+        detail: "Developing a unique tone of voice that makes your business recognisable.",
+      },
+      {
+        lead: "We turn your business into a story.",
+        detail: "Crafting brand narratives that connect with customers beyond just products and prices.",
+      },
+      {
+        lead: "We write words that sell your value.",
+        detail: "Creating persuasive copy that explains why customers should choose you.",
+      },
+      {
+        lead: "We make your website speak for you.",
+        detail: "Writing clear, conversion-focused website content that builds trust and encourages enquiries.",
+      },
+      {
+        lead: "We help customers find you.",
+        detail: "Creating SEO-focused blogs and website content around what your potential customers search for.",
+      },
+      {
+        lead: "We make social media worth reading.",
+        detail: "Writing engaging captions, hooks, and carousel content that encourage people to stop and interact.",
+      },
+      {
+        lead: "We make your ads more persuasive.",
+        detail: "Developing compelling headlines and ad copy that motivate customers to take action.",
+      },
+      {
+        lead: "We simplify complex ideas.",
+        detail: "Turning technical products, services, and business information into easy-to-understand content.",
+      },
+      {
+        lead: "We keep your messaging consistent.",
+        detail: "Maintaining the same brand voice across websites, social media, campaigns, and marketing materials.",
+      },
+      {
+        lead: "We write with a purpose.",
+        detail: "Making every piece of content work towards awareness, trust, engagement, or conversion.",
+      },
+    ],
+    comparisonHeading: "WHY OUR CONTENT DOES MORE THAN JUST FILL SPACE.",
+    traditionalTitle: "Traditional Content Writing",
+    traditionalPoints: [
+      "Writes generic captions that could belong to any business.",
+      "Focuses on word count instead of customer understanding.",
+      "Uses trending phrases without considering brand personality.",
+      "Describes products without communicating their real value.",
+      "Publishes content without a clear marketing objective.",
+    ],
+    nextStepTitle: "The Next Step Approach",
+    nextStepPoints: [
+      "Researches your audience before choosing the right words.",
+      "Creates brand-specific messaging that sounds authentic and memorable.",
+      "Uses storytelling to make your business more relatable.",
+      "Turns product features into customer-focused benefits.",
+      "Connects every piece of content to a larger marketing and business goal.",
+    ],
+  },
+  {
+    id: "videography-photography",
+    number: "05",
+    tabLabel: "Videography & Photography",
+    title: "Videography & Photography",
+    badge: "Visual Production & Brand Storytelling",
+    hook: "Your products deserve more than ordinary pictures. Are your visuals making customers want what you sell?",
+    intro:
+      "Customers often see your brand before they experience your product or service. Poor-quality visuals, repetitive shots, and lifeless videos can make even the best offerings look ordinary. We turn your products, people, and brand stories into compelling visual experiences that capture attention, build desire, and make customers take notice.",
+    solvesHeading: "What Videography & Photography solves for your growth",
+    solves: [
+      {
+        number: "01",
+        label: "The Problem",
+        text: "Your products have value, but your visuals aren't communicating it. Poor lighting, unplanned shoots, repetitive content, and generic product images make your brand blend into the competition. Customers scroll past because they don't see a reason to stop.",
+      },
+      {
+        number: "02",
+        label: "Our Solution",
+        text: "We bring your brand to life through professional photography and creative video production. From product shoots, brand films, promotional videos, and reels to behind-the-scenes stories and campaign visuals, we plan and produce content that showcases your business at its best.",
+      },
+      {
+        number: "03",
+        label: "The Business Gain",
+        text: "Stronger visual identity, better product presentation, increased audience interest, and more engaging marketing campaigns. We help customers see the value behind your brand before they even make a purchase.",
+      },
+    ],
+    buildsHeading: "What We Create for Your Business",
+    builds: [
+      {
+        lead: "We make your products look irresistible.",
+        detail: "Professional product photography that highlights details, quality, and value.",
+      },
+      {
+        lead: "We tell your brand story visually.",
+        detail: "Brand films and promotional videos that communicate what makes your business different.",
+      },
+      {
+        lead: "We create reels people want to watch.",
+        detail: "Engaging short-form videos designed for social media attention and audience retention.",
+      },
+      {
+        lead: "We bring your campaigns to life.",
+        detail: "Creative photoshoots and videos built around your marketing ideas and campaign objectives.",
+      },
+      {
+        lead: "We capture the details that matter.",
+        detail: "High-quality images that showcase craftsmanship, features, textures, and experiences.",
+      },
+      {
+        lead: "We make your business feel human.",
+        detail: "Behind-the-scenes videos, team moments, and customer-focused storytelling that build connection.",
+      },
+      {
+        lead: "We showcase your space and experience.",
+        detail: "Professional photography and videos for restaurants, retail stores, interiors, and businesses.",
+      },
+      {
+        lead: "We plan before we shoot.",
+        detail: "Creative concepts, shot lists, and visual direction to make every production purposeful.",
+      },
+      {
+        lead: "We make every frame brand-ready.",
+        detail: "Professional editing, colour grading, sound, and post-production that maintain visual consistency.",
+      },
+      {
+        lead: "We create content across platforms.",
+        detail: "Delivering visuals in formats suited to websites, advertisements, Instagram, and other digital channels.",
+      },
+    ],
+    comparisonHeading: "WHY OUR VISUAL PRODUCTION DOES MORE THAN JUST LOOK GOOD.",
+    traditionalTitle: "Traditional Production Agencies",
+    traditionalPoints: [
+      "Shoots products without understanding the brand's marketing goals.",
+      "Relies on repetitive angles and predictable concepts.",
+      "Focuses on camera quality instead of storytelling.",
+      "Delivers beautiful footage without considering how it will be used.",
+      "Creates one-off visuals without a consistent brand direction.",
+    ],
+    nextStepTitle: "The Next Step Approach",
+    nextStepPoints: [
+      "Plans every shoot around your brand, audience, and business objectives.",
+      "Develops creative concepts that make your business stand out.",
+      "Combines cinematography, storytelling, and visual direction.",
+      "Produces platform-ready content designed for multiple marketing channels.",
+      "Connects every shoot to a larger content and campaign strategy.",
+    ],
+    belief: "OUR BELIEF: DON'T JUST SHOW CUSTOMERS WHAT YOU SELL. MAKE THEM FEEL WHY THEY SHOULD WANT IT.",
+  },
+  {
+    id: "personal-branding",
+    number: "06",
+    tabLabel: "Personal Branding",
+    title: "Personal Branding",
+    badge: "Personal Brand Strategy & Growth",
+    hook: "People trust people before they trust businesses. Are you building a name people remember or staying behind your brand?",
+    intro:
+      "You might have years of experience, valuable knowledge, and a great business, but if nobody knows the person behind it, you're missing opportunities to build influence and trust. We help entrepreneurs, founders, and professionals turn their expertise, personality, and ideas into a powerful personal brand that attracts the right audience and creates new business opportunities.",
+    solvesHeading: "What Personal Branding solves for your growth",
+    solves: [
+      {
+        number: "01",
+        label: "The Problem",
+        text: "You're good at what you do, but your expertise isn't visible. Your competitors are building authority, attracting opportunities, and becoming familiar names in the industry while your knowledge remains behind the scenes.",
+      },
+      {
+        number: "02",
+        label: "Our Solution",
+        text: "We build your personal brand with a clear strategy that reflects who you are and what you stand for. From positioning and content planning to personal storytelling, professional shoots, social media management, and audience engagement, we help your voice reach the right people.",
+      },
+      {
+        number: "03",
+        label: "The Business Gain",
+        text: "Greater visibility, stronger professional credibility, industry authority, valuable connections, and more opportunities for partnerships, clients, and business growth. We help turn your name into an asset that creates opportunities beyond traditional advertising.",
+      },
+    ],
+    buildsHeading: "What We Build for Your Personal Brand",
+    builds: [
+      {
+        lead: "We find what makes you worth following.",
+        detail: "Identifying your expertise, personality, strengths, and unique perspective.",
+      },
+      {
+        lead: "We position you as an authority.",
+        detail: "Building a clear identity around what you know and what you want to be known for.",
+      },
+      {
+        lead: "We turn your knowledge into content.",
+        detail: "Transforming your experience, opinions, and insights into engaging posts, reels, and videos.",
+      },
+      {
+        lead: "We make your story relatable.",
+        detail: "Creating authentic storytelling that helps people connect with the person behind the expertise.",
+      },
+      {
+        lead: "We build your digital presence.",
+        detail: "Developing a consistent and professional presence across relevant social platforms.",
+      },
+      {
+        lead: "We make your voice recognisable.",
+        detail: "Establishing a distinctive communication style that reflects your personality.",
+      },
+      {
+        lead: "We create content people trust.",
+        detail: "Sharing valuable insights, industry knowledge, experiences, and practical advice.",
+      },
+      {
+        lead: "We put you in front of the right audience.",
+        detail: "Developing content strategies that improve relevant reach and visibility.",
+      },
+      {
+        lead: "We turn visibility into opportunities.",
+        detail: "Building clear pathways for enquiries, collaborations, partnerships, and business leads.",
+      },
+      {
+        lead: "We grow your influence consistently.",
+        detail: "Tracking content performance and refining your strategy as your personal brand evolves.",
+      },
+    ],
+    comparisonHeading: "WHY OUR PERSONAL BRANDING DOES MORE THAN JUST BUILD FOLLOWERS.",
+    traditionalTitle: "Traditional Personal Branding",
+    traditionalPoints: [
+      "Posts motivational quotes without showcasing real expertise.",
+      "Focuses on follower count instead of professional credibility.",
+      "Creates scripted content that doesn't reflect the person's personality.",
+      "Follows trends without establishing a distinct identity.",
+      "Publishes content without connecting visibility to business opportunities.",
+    ],
+    nextStepTitle: "The Next Step Approach",
+    nextStepPoints: [
+      "Builds positioning around your actual expertise and experience.",
+      "Creates authority through valuable, informative, and relatable content.",
+      "Develops storytelling that reflects your authentic personality.",
+      "Establishes a recognisable voice and consistent digital identity.",
+      "Connects personal visibility with meaningful professional and business opportunities.",
+    ],
+  },
+  {
+    id: "brand-strategy",
+    number: "07",
     tabLabel: "Brand Strategy",
     title: "Brand Strategy",
     badge: "Brand Strategy & Positioning",

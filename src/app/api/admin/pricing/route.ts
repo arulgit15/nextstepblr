@@ -3,6 +3,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import {
   deletePricingPlan,
   listPricingPlans,
+  syncDefaultPricingCatalogue,
   upsertPricingPlan,
 } from "@/lib/cms";
 import { withAdmin } from "@/lib/api-helpers";
@@ -16,9 +17,17 @@ export async function GET() {
 export async function POST(req: Request) {
   return withAdmin("editor", async () => {
     const body = await req.json();
+    if (body?.action === "sync") {
+      const plans = await syncDefaultPricingCatalogue();
+      revalidateTag("cms");
+      revalidatePath("/");
+      revalidatePath("/pricing");
+      return NextResponse.json({ plans });
+    }
     const plan = await upsertPricingPlan(body.data);
     revalidateTag("cms");
     revalidatePath("/");
+    revalidatePath("/pricing");
     return NextResponse.json({ plan }, { status: 201 });
   });
 }
@@ -29,6 +38,7 @@ export async function PUT(req: Request) {
     const plan = await upsertPricingPlan(body.data);
     revalidateTag("cms");
     revalidatePath("/");
+    revalidatePath("/pricing");
     return NextResponse.json({ plan });
   });
 }
@@ -43,6 +53,7 @@ export async function DELETE(req: Request) {
     await deletePricingPlan(id);
     revalidateTag("cms");
     revalidatePath("/");
+    revalidatePath("/pricing");
     return NextResponse.json({ ok: true });
   });
 }

@@ -4,17 +4,10 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  BarChart2,
-  CalendarCheck,
-  Camera,
   Compass,
-  FileText,
-  Film,
   LineChart,
   Map,
   Rocket,
-  Search,
-  Send,
 } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { Reveal } from "@/components/motion/MotionPrimitives";
@@ -22,25 +15,6 @@ import { KineticCounter } from "@/components/motion/KineticCounter";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 
 const PILLAR_ICONS = [Compass, Map, Rocket, LineChart];
-
-const PDF_PROCESS_STEPS = [
-  { label: "Research", icon: Search },
-  { label: "Content Plan", icon: FileText },
-  { label: "Mood Board", icon: null },
-  { label: "Shoot", icon: Camera },
-  { label: "Edit", icon: Film },
-  { label: "Schedule", icon: CalendarCheck },
-  { label: "Publishing", icon: Send },
-  { label: "Reporting", icon: BarChart2 },
-];
-
-const PDF_WEEKLY_ROADMAP = [
-  { week: "WEEK 1", title: "Onboarding & Research" },
-  { week: "WEEK 2", title: "Planning & Moodboarding" },
-  { week: "WEEK 3", title: "Shoot & Content Creation" },
-  { week: "WEEK 4", title: "Editing Reels & Creatives" },
-  { week: "WEEK 5", title: "Posting & Optimization" },
-];
 
 export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
   const [activeIdx, setActiveIdx] = useState<number>(3);
@@ -166,80 +140,6 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
             );
           })}
         </div>
-
-        {/* PDF Pages 12 & 13: 8-Step Creative Workflow & 5-Week Execution Roadmap */}
-        <Reveal className="ns-burgundy-stage mt-12 rounded-[24px] p-6 sm:p-10">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-end">
-            <div>
-              <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.2em] text-[#FFD1D1]">
-                PDF Studio Playbook · Pages 12–13
-              </span>
-              <h3 className="mt-2 font-display-pdf text-3xl uppercase tracking-[0.06em] text-white sm:text-5xl">
-                Our Processes &amp; 5-Week Delivery Time-Line
-              </h3>
-            </div>
-            <span className="font-mono-tabular text-xs text-[#E5B8BC]">
-              From research brief to published campaigns in 35 days
-            </span>
-          </div>
-
-          {/* 8-Step Production Flow */}
-          <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-            {PDF_PROCESS_STEPS.map((step, i) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.label}
-                  className="flex flex-col items-center justify-between rounded-xl border border-white/15 bg-black/40 p-4 text-center transition hover:border-ns-accent"
-                >
-                  <span className="font-mono-tabular text-[10px] font-semibold text-[#FF858D]">
-                    0{i + 1}
-                  </span>
-                  <div className="my-3 flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white">
-                    {Icon ? (
-                      <Icon className="h-5 w-5" />
-                    ) : (
-                      /* Recreated P12 Mood Board Color Swatch Motif */
-                      <div className="flex h-5 w-8 overflow-hidden rounded border border-white/60">
-                        <span className="flex-1 bg-[#D66786]" />
-                        <span className="flex-1 bg-[#E490A7]" />
-                        <span className="flex-1 bg-[#C1C896]" />
-                        <span className="flex-1 bg-[#A2A87E]" />
-                      </div>
-                    )}
-                  </div>
-                  <span className="font-display-pdf text-base tracking-[0.08em] text-white">
-                    {step.label}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* 5-Week Delivery Node Timeline (PDF Page 13) */}
-          <div className="relative mt-8 border-t border-white/15 pt-7">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[58px] right-10 left-10 hidden h-[2px] bg-white/25 lg:block"
-            />
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {PDF_WEEKLY_ROADMAP.map((item) => (
-                <div
-                  key={item.week}
-                  className="relative flex flex-col items-start rounded-xl border border-white/12 bg-black/30 p-4 lg:items-center lg:border-transparent lg:bg-transparent lg:p-0 lg:text-center"
-                >
-                  <span className="font-display-pdf text-2xl tracking-[0.08em] text-white">
-                    {item.week}
-                  </span>
-                  <span className="relative z-10 my-2.5 hidden h-4 w-4 rounded-full border-2 border-[#FFD1D1] bg-[#93726A] shadow-[0_0_12px_rgba(255,209,209,0.5)] lg:block" />
-                  <p className="mt-1 text-xs font-semibold leading-snug text-[#F5F5F5] sm:text-sm">
-                    {item.title}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

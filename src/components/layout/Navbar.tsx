@@ -5,12 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
+  Camera,
   ChevronDown,
   Code2,
+  FileText,
   Menu,
   PenTool,
   Share2,
   Sparkles,
+  UserCheck,
   X,
 } from "lucide-react";
 import type { SiteConfigData, ServiceCategory } from "@/types/cms";
@@ -21,6 +24,9 @@ const DISCIPLINE_ICON_MAP: Record<DisciplineId, React.ComponentType<{ className?
   "web-ai": Code2,
   "graphic-design": PenTool,
   "social-media": Share2,
+  "content-writing": FileText,
+  "videography-photography": Camera,
+  "personal-branding": UserCheck,
   "brand-strategy": Sparkles,
 };
 
@@ -46,8 +52,9 @@ export function Navbar({
 
   const megaSubtitle =
     !config.navigation.megaMenuSubtitle ||
-    config.navigation.megaMenuSubtitle.toLowerCase().includes("seven")
-      ? "Four integrated growth systems running from one strategy — pick a discipline to explore deliverables and how we solve growth bottlenecks."
+    config.navigation.megaMenuSubtitle.toLowerCase().includes("seven") ||
+    config.navigation.megaMenuSubtitle.toLowerCase().includes("four integrated")
+      ? "Seven integrated growth systems running from one strategy — pick a discipline to explore deliverables and how we turn attention into cash flow."
       : config.navigation.megaMenuSubtitle;
 
   useEffect(() => {
@@ -181,7 +188,7 @@ export function Navbar({
                   <div className="flex items-center gap-2">
                     <span className="h-2 w-2 bg-ns-accent" />
                     <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FF6B6B]">
-                      4 Core Disciplines
+                      7 Core Disciplines
                     </span>
                   </div>
                   <h3 className="mt-3 text-lg font-semibold leading-snug text-white">
@@ -234,18 +241,21 @@ export function Navbar({
               </div>
 
               <div className="col-span-8 grid grid-cols-2 divide-x divide-y divide-white/[0.08]">
-                {SERVICES_DISCIPLINES.map((discipline) => {
+                {SERVICES_DISCIPLINES.map((discipline, idx) => {
                   const IconComp = DISCIPLINE_ICON_MAP[discipline.id] || Sparkles;
+                  const isSpanFull = idx === SERVICES_DISCIPLINES.length - 1;
                   return (
                     <Link
                       key={discipline.id}
                       href={`/services#${discipline.id}`}
                       onClick={() => setMegaOpen(false)}
-                      className="group relative flex flex-col justify-between gap-3 p-6 transition hover:bg-white/[0.04]"
+                      className={`group relative flex flex-col justify-between gap-2 p-4 transition hover:bg-white/[0.04] ${
+                        isSpanFull ? "col-span-2" : ""
+                      }`}
                     >
                       <span className="absolute inset-y-0 left-0 w-[2px] scale-y-0 bg-ns-accent transition-transform duration-200 origin-top group-hover:scale-y-100" />
-                      <div className="flex items-start gap-3.5">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-[#111318] text-[#FF6B6B] transition group-hover:border-ns-accent group-hover:bg-ns-accent group-hover:text-white">
+                      <div className="flex items-start gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-white/15 bg-[#111318] text-[#FF6B6B] transition group-hover:border-ns-accent group-hover:bg-ns-accent group-hover:text-white">
                           <IconComp className="h-4 w-4" />
                         </div>
                         <div className="min-w-0">
@@ -253,19 +263,15 @@ export function Navbar({
                             <span className="font-mono-tabular text-[10px] text-[#FF6B6B]">
                               {discipline.number}
                             </span>
-                            <span className="truncate text-sm">{discipline.title}</span>
+                            <span className="truncate text-[13px]">{discipline.title}</span>
                           </div>
-                          <div className="mt-0.5 font-mono-tabular text-[10px] uppercase tracking-wider text-[#8C93A0]">
+                          <div className="mt-0.5 font-mono-tabular text-[9px] uppercase tracking-wider text-[#8C93A0]">
                             {discipline.badge}
                           </div>
-                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A3A7AD]">
+                          <p className="mt-1 line-clamp-1 text-[11px] leading-relaxed text-[#A3A7AD]">
                             {discipline.hook}
                           </p>
                         </div>
-                      </div>
-                      <div className="flex items-center gap-1.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#9CA3AF] transition group-hover:text-[#FF6B6B]">
-                        <span>View deliverables</span>
-                        <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                       </div>
                     </Link>
                   );
@@ -305,7 +311,7 @@ export function Navbar({
             </div>
             <div className="mt-3 border border-white/[0.08] bg-[#111318] p-3">
               <div className="mb-2 font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-[#FF6B6B]">
-                Services · 4 Core Systems
+                Services · 7 Core Systems
               </div>
               <div className="grid grid-cols-2 gap-1.5">
                 {SERVICES_DISCIPLINES.map((discipline) => (

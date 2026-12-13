@@ -630,7 +630,7 @@ export function WorkShowcase({
               href="/services"
               className="inline-flex items-center gap-2 text-xs font-semibold text-ns-accent-soft transition hover:text-white"
             >
-              <span>Explore all 4 service disciplines</span>
+              <span>Explore all 7 service disciplines</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

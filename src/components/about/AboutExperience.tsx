@@ -24,6 +24,7 @@ import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { KineticCounter } from "@/components/motion/KineticCounter";
 import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
+import { BrandLogo } from "@/components/layout/BrandLogo";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
 const PILLAR_ICONS = [Sparkles, Flame, Target];
@@ -75,31 +76,24 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
               </div>
             </div>
 
-            {/* Right: PDF Page 02 Burgundy Stage + @nextstepblr Phone Mockup */}
-            <div className="lg:col-span-5">
-              <div className="ns-burgundy-stage relative mx-auto grid max-w-[490px] grid-cols-12 items-center gap-4 rounded-[26px] p-5 sm:p-6">
-                <div className="col-span-6 overflow-hidden rounded-[22px] border border-white/20 bg-black shadow-[0_24px_48px_-12px_rgba(0,0,0,0.8)]">
-                  <img
-                    src="/images/catalogue/ig-profile-nextstepblr.webp"
-                    alt="@nextstepblr studio Instagram showcase from Bengaluru catalogue"
-                    width={437}
-                    height={896}
-                    decoding="async"
-                    fetchPriority="high"
-                    className="block h-auto w-full object-contain"
-                  />
-                </div>
-                <div className="col-span-6 space-y-3 text-left">
-                  <div className="font-mono-tabular text-[10px] font-bold uppercase tracking-[0.2em] text-[#FFD1D1]">
-                    @nextstepblr · Bengaluru
-                  </div>
-                  <p className="text-sm font-semibold leading-snug text-white">
-                    Built by people who have won in their own fields.
-                  </p>
-                  <p className="text-xs leading-relaxed text-[#E8DCDF]">
-                    We partner with founders who want a team that thinks like an owner — adapting to your pace, pressure, and goals.
-                  </p>
-                </div>
+            {/* Right: Seamless Medium Brand Logo Blended Into Dark Background */}
+            <div className="relative flex flex-col items-center justify-center py-6 text-center lg:col-span-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(189,22,34,0.2),transparent_62%)]"
+              />
+              <div className="relative z-10 flex flex-col items-center">
+                <BrandLogo
+                  agencyName="NextStep"
+                  width={320}
+                  height={146}
+                  priority
+                  surface="dark"
+                  className="h-auto w-[230px] max-w-full object-contain sm:w-[280px]"
+                />
+                <p className="mt-5 max-w-[34ch] text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
+                  Strategy, design, production &amp; engineering united under one founder-led studio.
+                </p>
               </div>
             </div>
           </div>

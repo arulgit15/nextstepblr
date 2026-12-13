@@ -364,93 +364,43 @@ export function Footer({
           </div>
         </div>
 
-        {/* Tier 3: Running-Light Outline Architectural Wordmark + Bottom Strip */}
-        <div className="pt-8">
-          <svg
+        {/* Tier 3: Seamless Brand Logo Blended Into Dark Footer */}
+        <div className="relative pt-10">
+          <div
             aria-hidden="true"
-            role="presentation"
-            viewBox="0 0 1200 170"
-            className="pointer-events-none h-auto w-full select-none"
-          >
-            <defs>
-              <linearGradient id="ns-footer-wordmark-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="rgb(var(--ns-accent-rgb))" />
-                <stop offset="50%" stopColor="#FFFFFF" />
-                <stop offset="100%" stopColor="#FE0000" />
-              </linearGradient>
-            </defs>
+            className="pointer-events-none absolute -top-6 inset-x-0 bottom-0 bg-[radial-gradient(ellipse_380px_110px_at_120px_55%,rgba(189,22,34,0.22),transparent_72%)]"
+          />
+          <div className="relative z-10 flex flex-col items-start justify-between gap-6 py-4 md:flex-row md:items-center">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+              <Link href="/" aria-label={`${config.brand.agencyName} Home`}>
+                <BrandLogo
+                  logoUrl={config.brand.logoUrl}
+                  agencyName={config.brand.agencyName}
+                  width={260}
+                  height={119}
+                  surface="dark"
+                  className="h-14 w-auto object-contain sm:h-16 md:h-20"
+                />
+              </Link>
+              <div className="hidden h-12 w-px bg-white/15 sm:block" />
+              <div>
+                <div className="font-mono-tabular text-[10px] font-bold uppercase tracking-[0.22em] text-[#FF858D]">
+                  {config.brand.agencyName} Studio
+                </div>
+                <p className="mt-1 max-w-[38ch] text-xs leading-relaxed text-[#B5BAC2]">
+                  Strategy, creative production, content &amp; web engineering united under one Bengaluru roof.
+                </p>
+              </div>
+            </div>
 
-            {/* Base etched letter skeleton */}
-            <text
-              x="50%"
-              y="138"
-              textAnchor="middle"
-              fill="rgba(255,255,255,0.02)"
-              stroke="rgba(255,255,255,0.12)"
-              strokeWidth="1.25"
-              fontSize="158"
-              fontWeight="700"
-              letterSpacing="-5"
+            <Link
+              href="/contact"
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-ns-accent bg-ns-accent px-5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:border-white hover:bg-white hover:text-[#090A0E]"
             >
-              {config.footer.watermarkText}
-            </text>
-
-            {/* Mobile: Static crisp illuminated outline (keeps Mobile Lighthouse TBT fast) */}
-            <text
-              x="50%"
-              y="138"
-              textAnchor="middle"
-              fill="none"
-              stroke="url(#ns-footer-wordmark-grad)"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fontSize="158"
-              fontWeight="700"
-              letterSpacing="-5"
-              opacity="0.7"
-              className="md:hidden"
-            >
-              {config.footer.watermarkText}
-            </text>
-
-            {/* Desktop: Soft crimson running glow aura + crisp red/white running outline beam */}
-            <g className="hidden md:block">
-              <text
-                x="50%"
-                y="138"
-                textAnchor="middle"
-                fill="none"
-                stroke="rgba(var(--ns-accent-rgb), 0.36)"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fontSize="158"
-                fontWeight="700"
-                letterSpacing="-5"
-                className="ns-wordmark-outline-halo"
-              >
-                {config.footer.watermarkText}
-              </text>
-
-              <text
-                x="50%"
-                y="138"
-                textAnchor="middle"
-                fill="none"
-                stroke="url(#ns-footer-wordmark-grad)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                fontSize="158"
-                fontWeight="700"
-                letterSpacing="-5"
-                className="ns-wordmark-outline-run"
-              >
-                {config.footer.watermarkText}
-              </text>
-            </g>
-          </svg>
+              <span>Start a project</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
 
           <div className="mt-6 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
             <p className="text-xs text-[#9CA3AF]">

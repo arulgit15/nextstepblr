@@ -1097,10 +1097,33 @@ export async function deleteTeamMember(id: string) {
 // ============================================================================
 // Pricing Plans
 // ============================================================================
+function inferBillingType(id: string, rawType: string): PricingPlan["billingType"] {
+  if (id.startsWith("plan-web-")) return "website";
+  if (id.startsWith("plan-crt-")) return "creative";
+  if (id.startsWith("plan-vid-")) return "videography";
+  if (id.startsWith("plan-pkg-")) return "monthly";
+  return (rawType || "monthly") as PricingPlan["billingType"];
+}
+
+function toDbBillingType(t: PricingPlan["billingType"]): string {
+  if (t === "website" || t === "creative" || t === "videography") return "bundle";
+  return t;
+}
+
+function generatePricingPlanId(billingType: PricingPlan["billingType"]): string {
+  const short = crypto.randomUUID().slice(0, 8);
+  if (billingType === "website") return `plan-web-${short}`;
+  if (billingType === "creative") return `plan-crt-${short}`;
+  if (billingType === "videography") return `plan-vid-${short}`;
+  if (billingType === "monthly") return `plan-pkg-${short}`;
+  return `plan-${short}`;
+}
+
 function mapPricingRow(r: Record<string, unknown>): PricingPlan {
+  const id = String(r.id);
   return {
-    id: String(r.id),
-    billingType: r.billing_type as PricingPlan["billingType"],
+    id,
+    billingType: inferBillingType(id, String(r.billing_type || "monthly")),
     name: String(r.name),
     subtitle: String(r.subtitle || ""),
     priceLabel: String(r.price_label),
@@ -1146,28 +1169,31 @@ async function listPricingPlansDirect(includeHidden: boolean): Promise<PricingPl
 export async function upsertPricingPlan(
   input: Omit<PricingPlan, "id"> & { id?: string }
 ): Promise<PricingPlan> {
-  const id = input.id || `plan-${crypto.randomUUID().slice(0, 8)}`;
+  const id = input.id || generatePricingPlanId(input.billingType);
   const sb = await getReadySupabase();
   if (sb) {
-    const { error } = await sb.from("pricing_plans").upsert(
-      {
-        id,
-        billing_type: input.billingType,
-        name: input.name,
-        subtitle: input.subtitle,
-        price_label: input.priceLabel,
-        price_period: input.pricePeriod,
-        billing_note: input.billingNote,
-        badge: input.badge,
-        cta_label: input.ctaLabel,
-        cta_href: input.ctaHref,
-        features: input.features,
-        is_highlighted: Boolean(input.isHighlighted),
-        is_visible: Boolean(input.isVisible),
-        sort_order: input.sortOrder,
-      },
-      { onConflict: "id" }
-    );
+    const payload = {
+      id,
+      billing_type: input.billingType,
+      name: input.name,
+      subtitle: input.subtitle,
+      price_label: input.priceLabel,
+      price_period: input.pricePeriod,
+      billing_note: input.billingNote,
+      badge: input.badge,
+      cta_label: input.ctaLabel,
+      cta_href: input.ctaHref,
+      features: input.features,
+      is_highlighted: Boolean(input.isHighlighted),
+      is_visible: Boolean(input.isVisible),
+      sort_order: input.sortOrder,
+    };
+    let { error } = await sb.from("pricing_plans").upsert(payload, { onConflict: "id" });
+    if (error && error.message.includes("billing_type")) {
+      ({ error } = await sb
+        .from("pricing_plans")
+        .upsert({ ...payload, billing_type: toDbBillingType(input.billingType) }, { onConflict: "id" }));
+    }
     if (error) throw new Error(error.message);
     return { ...input, id };
   }
@@ -1217,6 +1243,73 @@ export async function deletePricingPlan(id: string) {
   }
   const db = getDb();
   db.prepare(`DELETE FROM pricing_plans WHERE id = ?`).run(id);
+}
+
+export async function syncDefaultPricingCatalogue(): Promise<PricingPlan[]> {
+  const { DEFAULT_PRICING_PLANS } = await import("@/lib/default-seed");
+  const sb = await getReadySupabase();
+  if (sb) {
+    const { error: delErr } = await sb.from("pricing_plans").delete().neq("id", "");
+    if (delErr) throw new Error(delErr.message);
+    const rows = DEFAULT_PRICING_PLANS.map((p) => ({
+      id: p.id,
+      billing_type: p.billingType,
+      name: p.name,
+      subtitle: p.subtitle,
+      price_label: p.priceLabel,
+      price_period: p.pricePeriod,
+      billing_note: p.billingNote,
+      badge: p.badge,
+      cta_label: p.ctaLabel,
+      cta_href: p.ctaHref,
+      features: p.features,
+      is_highlighted: p.isHighlighted,
+      is_visible: p.isVisible,
+      sort_order: p.sortOrder,
+    }));
+    let { error: insErr } = await sb.from("pricing_plans").upsert(rows, { onConflict: "id" });
+    if (insErr && insErr.message.includes("billing_type")) {
+      ({ error: insErr } = await sb
+        .from("pricing_plans")
+        .upsert(
+          rows.map((r) => ({
+            ...r,
+            billing_type: toDbBillingType(r.billing_type as PricingPlan["billingType"]),
+          })),
+          { onConflict: "id" }
+        ));
+    }
+    if (insErr) throw new Error(insErr.message);
+    return DEFAULT_PRICING_PLANS;
+  }
+
+  const db = getDb();
+  db.prepare("DELETE FROM pricing_plans").run();
+  const stmt = db.prepare(
+    `INSERT INTO pricing_plans (
+      id, billing_type, name, subtitle, price_label, price_period, billing_note,
+      badge, cta_label, cta_href, features, is_highlighted, is_visible, sort_order
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+  for (const p of DEFAULT_PRICING_PLANS) {
+    stmt.run(
+      p.id,
+      p.billingType,
+      p.name,
+      p.subtitle,
+      p.priceLabel,
+      p.pricePeriod,
+      p.billingNote,
+      p.badge,
+      p.ctaLabel,
+      p.ctaHref,
+      JSON.stringify(p.features),
+      p.isHighlighted ? 1 : 0,
+      p.isVisible ? 1 : 0,
+      p.sortOrder
+    );
+  }
+  return DEFAULT_PRICING_PLANS;
 }
 
 // ============================================================================

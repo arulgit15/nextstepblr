@@ -148,34 +148,6 @@ export function LaunchTimeline({
             />
           </div>
         </div>
-
-        {/* PDF Page 04 Showcase: 5 Departments Under One Roof */}
-        <Reveal className="ns-burgundy-stage mt-12 rounded-[24px] p-6 sm:p-10">
-          <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 lg:flex-row lg:items-end">
-            <div>
-              <span className="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.26em] text-[#FFD1D1]">
-                03 · Our Departments
-              </span>
-              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-4xl">
-                5 Departments. Crafting Your Business.
-              </h3>
-            </div>
-            <p className="font-display-pdf text-lg uppercase tracking-[0.08em] text-[#FF858D] sm:text-xl">
-              Why five teams when one can do it all?
-            </p>
-          </div>
-
-          <div className="mt-7 overflow-hidden rounded-2xl border border-white/15 bg-black/50 p-3 sm:p-5">
-            <img
-              src="/images/catalogue/departments-5-cards.webp"
-              alt="Five NextStep departments: Business Strategy, Content Creation, Digital Marketing, Creative Design, and Video Production"
-              width={1254}
-              height={563}
-              decoding="async"
-              className="mx-auto h-auto w-full max-w-[1060px] object-contain"
-            />
-          </div>
-        </Reveal>
       </div>
     </section>
   );

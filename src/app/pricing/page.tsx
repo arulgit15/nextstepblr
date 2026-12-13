@@ -10,9 +10,9 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/pricing", {
-    title: "Pricing & Retainers",
+    title: "Pricing & Packages",
     description:
-      "Transparent hourly retainers, monthly growth plans, Brand + Web launch sprints, and itemized service packages by NextStep Digital Agency.",
+      "Transparent growth packages (₹18k–₹55k), website build levels (₹13,999–₹59,999), creative rate card, and videography production tiers by NextStep Digital Agency.",
   });
 }
 

@@ -13,6 +13,7 @@ import {
   DEFAULT_PORTFOLIO_CATEGORIES,
   DEFAULT_PORTFOLIO_PROJECTS,
   DEFAULT_PRICING_PLANS,
+  LEGACY_PRICING_IDS,
   DEFAULT_SEO_ENTRIES,
   DEFAULT_SERVICE_CATEGORIES,
   DEFAULT_SERVICES,
@@ -577,13 +578,19 @@ function seedIfEmpty(db: DatabaseSyncType) {
     }
   }
 
-  // Seed pricing plans
+  // Clean legacy pricing plans and ensure new 4-section catalogue is seeded
+  if (LEGACY_PRICING_IDS.length > 0) {
+    const placeholders = LEGACY_PRICING_IDS.map(() => "?").join(", ");
+    db.prepare(`DELETE FROM pricing_plans WHERE id IN (${placeholders})`).run(
+      ...LEGACY_PRICING_IDS
+    );
+  }
   const pricingCount = db
     .prepare("SELECT COUNT(*) as c FROM pricing_plans")
     .get() as { c: number };
   if (pricingCount.c === 0) {
     const stmt = db.prepare(
-      `INSERT INTO pricing_plans (
+      `INSERT OR IGNORE INTO pricing_plans (
         id, billing_type, name, subtitle, price_label, price_period, billing_note,
         badge, cta_label, cta_href, features, is_highlighted, is_visible, sort_order
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`

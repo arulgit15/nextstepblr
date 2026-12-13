@@ -11,6 +11,7 @@ import {
   DEFAULT_PORTFOLIO_CATEGORIES,
   DEFAULT_PORTFOLIO_PROJECTS,
   DEFAULT_PRICING_PLANS,
+  LEGACY_PRICING_IDS,
   DEFAULT_SEO_ENTRIES,
   DEFAULT_SERVICE_CATEGORIES,
   DEFAULT_SERVICES,
@@ -217,30 +218,45 @@ async function seedSupabaseIfEmpty(sb: SupabaseClient) {
     );
   }
 
-  // 7. Pricing Plans
+  // 7. Pricing Plans (purge legacy plans if any, seed new 4-section catalogue if empty)
+  await sb.from("pricing_plans").delete().in("id", LEGACY_PRICING_IDS);
   const { count: plCount } = await sb
     .from("pricing_plans")
     .select("id", { count: "exact", head: true });
   if ((plCount ?? 0) === 0) {
-    await sb.from("pricing_plans").upsert(
-      DEFAULT_PRICING_PLANS.map((p) => ({
-        id: p.id,
-        billing_type: p.billingType,
-        name: p.name,
-        subtitle: p.subtitle,
-        price_label: p.priceLabel,
-        price_period: p.pricePeriod,
-        billing_note: p.billingNote,
-        badge: p.badge,
-        cta_label: p.ctaLabel,
-        cta_href: p.ctaHref,
-        features: p.features,
-        is_highlighted: p.isHighlighted,
-        is_visible: p.isVisible,
-        sort_order: p.sortOrder,
-      })),
-      { onConflict: "id", ignoreDuplicates: true }
-    );
+    const rows = DEFAULT_PRICING_PLANS.map((p) => ({
+      id: p.id,
+      billing_type: p.billingType,
+      name: p.name,
+      subtitle: p.subtitle,
+      price_label: p.priceLabel,
+      price_period: p.pricePeriod,
+      billing_note: p.billingNote,
+      badge: p.badge,
+      cta_label: p.ctaLabel,
+      cta_href: p.ctaHref,
+      features: p.features,
+      is_highlighted: p.isHighlighted,
+      is_visible: p.isVisible,
+      sort_order: p.sortOrder,
+    }));
+    const { error: upsertErr } = await sb
+      .from("pricing_plans")
+      .upsert(rows, { onConflict: "id", ignoreDuplicates: true });
+    if (upsertErr && upsertErr.message.includes("billing_type")) {
+      await sb.from("pricing_plans").upsert(
+        rows.map((r) => ({
+          ...r,
+          billing_type:
+            r.billing_type === "website" ||
+            r.billing_type === "creative" ||
+            r.billing_type === "videography"
+              ? "bundle"
+              : r.billing_type,
+        })),
+        { onConflict: "id", ignoreDuplicates: true }
+      );
+    }
   }
 
   // 8. Industries & Locations

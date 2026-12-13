@@ -4,14 +4,19 @@ import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   Bot,
+  Camera,
   CheckCircle2,
   Compass,
+  FileText,
+  Film,
   Layers,
   MessageCircle,
   Palette,
+  PenTool,
   Play,
   Share2,
   Sparkles,
+  UserCheck,
   Zap,
 } from "lucide-react";
 import type { DisciplineId } from "@/lib/services-formula-data";
@@ -230,6 +235,155 @@ export function DisciplineMotionVisual({ id }: { id: DisciplineId }) {
           <span className="font-mono-tabular shrink-0 font-semibold text-[#25D366]">
             Enquiries ↑
           </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "content-writing") {
+    return (
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--ns-border-strong)] bg-[var(--ns-surface)] p-5 shadow-[0_24px_56px_-24px_rgba(0,0,0,0.45)] sm:p-6">
+        <div className="flex items-center justify-between border-b border-[var(--ns-border)] pb-3.5">
+          <span className="flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-ns-accent-soft">
+            <PenTool className="h-3.5 w-3.5" />
+            Persuasive Copy Architecture
+          </span>
+          <span className="rounded bg-[#BD1622] px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-white">
+            Voice + SEO
+          </span>
+        </div>
+
+        <div className="mt-5 space-y-2.5">
+          {[
+            { label: "Brand Story & Tone", status: "Distinct Voice", icon: FileText },
+            { label: "Website & Ad Copy", status: "Conversion-Ready", icon: Sparkles },
+            { label: "Search & Social Content", status: "High Retention", icon: Share2 },
+          ].map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: prefersReduced ? 1 : 0.6, x: prefersReduced ? 0 : -6 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                className="flex items-center justify-between rounded-xl border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] p-3.5"
+              >
+                <span className="flex items-center gap-2.5 text-xs font-semibold text-[var(--ns-text-primary)]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#BD1622]/15 text-ns-accent-soft">
+                    <Icon className="h-3.5 w-3.5" />
+                  </span>
+                  {item.label}
+                </span>
+                <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
+                  {item.status}
+                </span>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        <div className="mt-4 rounded-xl border border-ns-accent/30 bg-[#090A0E] p-3.5 text-xs text-[#E2E5EA]">
+          Words engineered to move readers from scrolling to trust and action.
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "videography-photography") {
+    return (
+      <div className="relative overflow-hidden rounded-2xl border border-black/15 bg-[#090A0E] p-5 text-white shadow-[0_24px_56px_-24px_rgba(9,10,14,0.45)] sm:p-6">
+        <div className="flex items-center justify-between border-b border-white/12 pb-3.5">
+          <span className="flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FF6B6B]">
+            <Camera className="h-3.5 w-3.5" />
+            Cinema &amp; Product Pipeline
+          </span>
+          <span className="rounded bg-[#E00000] px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-white">
+            Shot-Listed
+          </span>
+        </div>
+
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
+          {[
+            { icon: Camera, title: "Product Shoots", tag: "Detail & Craft" },
+            { icon: Film, title: "Brand Films", tag: "Story First" },
+            { icon: Play, title: "Social Reels", tag: "Retention Cuts" },
+            { icon: Palette, title: "Color & Grade", tag: "Campaign Ready" },
+          ].map((tile, idx) => {
+            const Icon = tile.icon;
+            return (
+              <motion.div
+                key={tile.title}
+                animate={
+                  prefersReduced
+                    ? undefined
+                    : { y: idx % 2 === 0 ? [0, -3, 0] : [0, 3, 0] }
+                }
+                transition={{ duration: 4 + idx * 0.3, repeat: Infinity, ease: "easeInOut" }}
+                className="rounded-xl border border-white/12 bg-white/[0.04] p-3.5"
+              >
+                <div className="flex items-center justify-between">
+                  <Icon className="h-4 w-4 text-[#FF6B6B]" />
+                  <span className="font-mono-tabular text-[9px] uppercase tracking-wider text-[#9CA3AF]">
+                    {tile.tag}
+                  </span>
+                </div>
+                <div className="mt-2.5 text-xs font-semibold text-white">
+                  {tile.title}
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3.5 text-[11px] text-[#D4D6DA]">
+          <span>Multi-channel cutdowns &amp; masters</span>
+          <span className="font-mono-tabular font-semibold text-[#FF858D]">Web + Ads + Reels</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (id === "personal-branding") {
+    return (
+      <div className="relative overflow-hidden rounded-2xl border border-[var(--ns-border-strong)] bg-[var(--ns-surface)] p-5 shadow-[0_24px_56px_-24px_rgba(0,0,0,0.45)] sm:p-6">
+        <div className="flex items-center justify-between border-b border-[var(--ns-border)] pb-3.5">
+          <span className="flex items-center gap-2 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.16em] text-ns-accent-soft">
+            <UserCheck className="h-3.5 w-3.5" />
+            Founder Authority Engine
+          </span>
+          <span className="rounded bg-[#BD1622] px-2.5 py-0.5 font-mono-tabular text-[10px] font-semibold text-white">
+            Trust → Leads
+          </span>
+        </div>
+
+        <div className="mt-5 space-y-2.5">
+          {[
+            { title: "Positioning & Expertise", metric: "Unique Angle" },
+            { title: "Founder Stories & Reels", metric: "Authentic Voice" },
+            { title: "Inbound Opportunity Flow", metric: "Clients & Partners" },
+          ].map((row, idx) => (
+            <motion.div
+              key={row.title}
+              initial={{ opacity: prefersReduced ? 1 : 0.7, y: prefersReduced ? 0 : 4 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.1 }}
+              className="rounded-xl border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] p-3.5"
+            >
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-[var(--ns-text-primary)]">{row.title}</span>
+                <span className="font-mono-tabular text-[10px] font-semibold text-ns-accent-soft">
+                  {row.metric}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-[#090A0E] px-3.5 py-3 text-xs text-[#E2E5EA]">
+          <span>Turn founder expertise into inbound demand</span>
+          <span className="font-mono-tabular font-semibold text-[#25D366]">Authority ↑</span>
         </div>
       </div>
     );
