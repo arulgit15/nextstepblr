@@ -522,10 +522,29 @@ body {
   animation: ns-blink 4s ease-in-out infinite;
 }
 
+@keyframes ns-marquee-cards-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.ns-marquee-cards-left {
+  animation: ns-marquee-cards-scroll 42s linear infinite;
+}
+
+.ns-marquee-pause:hover .ns-marquee-cards-left,
+.ns-marquee-pause:focus-within .ns-marquee-cards-left {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ns-glow-travel::before,
   .ns-ticker-left,
   .ns-ticker-right,
+  .ns-marquee-cards-left,
   .ns-wordmark-outline-run,
   .ns-wordmark-outline-halo,
   .animate-ns-orbit,

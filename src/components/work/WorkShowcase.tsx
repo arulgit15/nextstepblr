@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowLeft,
@@ -10,9 +10,12 @@ import {
   Check,
   ExternalLink,
   Layers,
+  Package,
   Quote,
   Target,
+  TrendingUp,
   Wrench,
+  X,
 } from "lucide-react";
 import type { PortfolioCategory, PortfolioProject } from "@/types/cms";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
@@ -77,6 +80,167 @@ const DELIVERY_STEPS = [
   },
 ];
 
+interface AdCampaignResult {
+  id: string;
+  num: string;
+  sector: string;
+  location: string;
+  title: string;
+  heroMetric: string;
+  heroSub: string;
+  summary: string;
+  metrics: { label: string; value: string }[];
+  image: string;
+  imageAlt: string;
+}
+
+const AD_CAMPAIGN_RESULTS: AdCampaignResult[] = [
+  {
+    id: "ad-real-estate-revenue",
+    num: "01",
+    sector: "Real Estate",
+    location: "Namakkal",
+    title: "Real Estate · Lead & Revenue ROI",
+    heroMetric: "₹6,00,000",
+    heroSub: "Approx. Revenue on ₹12,000 Ad Spend",
+    summary:
+      "Namakkal real estate Meta lead generation: ₹12,000 spend (incl. GST), ~150 leads, CPL ₹15–₹53, ~₹6,00,000 revenue.",
+    metrics: [
+      { label: "Ad Spend (incl. GST)", value: "₹12,000" },
+      { label: "Leads", value: "~150 Leads" },
+      { label: "CPL Range", value: "₹15 – ₹53" },
+      { label: "Revenue", value: "₹6,00,000" },
+    ],
+    image: "/images/work/ads-real-estate-revenue.jpg",
+    imageAlt: "Meta Ads Manager report showing Namakkal real estate lead campaigns",
+  },
+  {
+    id: "ad-real-estate-cpl",
+    num: "02",
+    sector: "Real Estate Scale",
+    location: "Namakkal",
+    title: "Real Estate · CPL Drop & Bookings",
+    heroMetric: "4 × ₹40L",
+    heroSub: "Bookings Secured · CPL Below ₹10",
+    summary:
+      "Reduced CPL from ₹35–₹45 to under ₹10, generating 300+ quality leads in 20 days and 4 bookings at ₹40 lakhs each.",
+    metrics: [
+      { label: "CPL Drop", value: "₹35–45 → < ₹10" },
+      { label: "Volume", value: "300+ (20 Days)" },
+      { label: "Lead Quality", value: "High Intent" },
+      { label: "Bookings", value: "4 × ₹40 Lakhs" },
+    ],
+    image: "/images/work/ads-real-estate-cpl.jpg",
+    imageAlt: "Meta Ads Manager report showing CPL reduced to ₹10.21 on real estate campaigns",
+  },
+  {
+    id: "ad-drone-namakkal",
+    num: "03",
+    sector: "Drone Licensing",
+    location: "Namakkal",
+    title: "Drone Service · High-Volume Leads",
+    heroMetric: "~1,400",
+    heroSub: "Leads Generated · ₹4,40,000 Revenue",
+    summary:
+      "Namakkal drone licensing service: ₹63,000 spend (incl. GST), ~1,400 leads, CPL ₹5–₹150, ~₹4,40,000 revenue.",
+    metrics: [
+      { label: "Ad Spend (incl. GST)", value: "₹63,000" },
+      { label: "Leads", value: "~1,400 Leads" },
+      { label: "CPL Range", value: "₹5 – ₹150" },
+      { label: "Revenue", value: "₹4,40,000" },
+    ],
+    image: "/images/work/ads-drone-namakkal.jpg",
+    imageAlt: "Meta Ads Manager report showing drone licensing campaign spend and reach",
+  },
+  {
+    id: "ad-messaging-store",
+    num: "04",
+    sector: "Store Messaging Ads",
+    location: "Meta Engagement",
+    title: "Store Ads · Messaging Scale",
+    heroMetric: "343",
+    heroSub: "Conversations · ₹6,976.55 Total Spend",
+    summary:
+      "Message Ad 3: 72 @ ₹13.57 (lowest). Store Promo 2: 147 @ ₹20.41 (highest). Store Promo: 49,575 reach (124 conv). Avg: ₹20.34.",
+    metrics: [
+      { label: "Message Ad 3", value: "72 @ ₹13.57" },
+      { label: "Store Promo 2", value: "147 @ ₹20.41" },
+      { label: "Top Reach", value: "49,575 (124)" },
+      { label: "Avg Cost / Conv", value: "₹20.34" },
+    ],
+    image: "/images/work/ads-messaging-store.jpg",
+    imageAlt: "Meta Ads Manager report showing 343 messaging conversations across 4 campaigns",
+  },
+];
+
+interface PackagingSku {
+  id: string;
+  num: string;
+  name: string;
+  format: string;
+  formula: string;
+  image: string;
+}
+
+const SEVEN_MILES_SKUS: PackagingSku[] = [
+  {
+    id: "sku-clay",
+    num: "01",
+    name: "Red Sandal Clay",
+    format: "Mask Jar",
+    formula: "Niacinamide & French Red Clay",
+    image: "/images/work/7miles/red-sandal-clay.webp",
+  },
+  {
+    id: "sku-serum",
+    num: "02",
+    name: "Kojic Acid Serum",
+    format: "30ml Dropper",
+    formula: "Alpha Arbutin & L-Glutathione",
+    image: "/images/work/7miles/kojic-serum.webp",
+  },
+  {
+    id: "sku-nila",
+    num: "03",
+    name: "Nila Powder",
+    format: "Glow Mask Jar",
+    formula: "Niacinamide & Alpha Arbutin",
+    image: "/images/work/7miles/nila-powder.webp",
+  },
+  {
+    id: "sku-hairdye",
+    num: "04",
+    name: "Herbal Hair Dye",
+    format: "100g Kraft Pouch",
+    formula: "Henna, Indigo & Pure Botanicals",
+    image: "/images/work/7miles/hair-dye.webp",
+  },
+  {
+    id: "sku-shampoo",
+    num: "05",
+    name: "Anti-Dandruff Shampoo",
+    format: "200ml Bottle",
+    formula: "Green Tea, Bhringaraj & Neem",
+    image: "/images/work/7miles/shampoo.webp",
+  },
+  {
+    id: "sku-coffee",
+    num: "06",
+    name: "Coffee Lip Scrub",
+    format: "Lip Scrub Jar",
+    formula: "Exfoliating Roasted Coffee",
+    image: "/images/work/7miles/coffee-scrub.webp",
+  },
+  {
+    id: "sku-shikakai",
+    num: "07",
+    name: "Shikakai Arapu",
+    format: "200ml Cleanser",
+    formula: "100% Plant-Based Hair Formula",
+    image: "/images/work/7miles/shikakai-cleanser.webp",
+  },
+];
+
 export function WorkShowcase({
   categories,
   projects,
@@ -97,6 +261,20 @@ export function WorkShowcase({
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [slideIndex, setSlideIndex] = useState(0);
+  const [zoomProof, setZoomProof] = useState<AdCampaignResult | null>(null);
+  const [activeSkuIdx, setActiveSkuIdx] = useState(0);
+  const [skuPaused, setSkuPaused] = useState(false);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (prefersReduced || skuPaused) return;
+    const t = window.setInterval(() => {
+      setActiveSkuIdx((prev) => (prev + 1) % SEVEN_MILES_SKUS.length);
+    }, 3500);
+    return () => window.clearInterval(t);
+  }, [prefersReduced, skuPaused]);
+
+  const activeSku = SEVEN_MILES_SKUS[activeSkuIdx];
 
   const filtered = useMemo(() => {
     if (selectedCat === "all") return projects;
@@ -611,6 +789,348 @@ export function WorkShowcase({
               No projects published in this category yet.
             </div>
           )}
+        </div>
+      </section>
+
+      {/* Paid Ads & Lead Generation Results — Right-to-Left Animated Proof Marquee */}
+      <section
+        id="ad-results"
+        className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] py-16 sm:py-24"
+      >
+        <SectionAtmosphere texture="grid" glow="bottom-left" horizonTop intensity="medium" />
+        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-8">
+          <Reveal className="flex flex-col justify-between gap-4 border-b border-[var(--ns-border)] pb-8 lg:flex-row lg:items-end">
+            <div>
+              <span className="inline-flex items-center gap-2 border border-ns-accent/45 bg-[#090A0E] px-3.5 py-1 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF858D]">
+                <TrendingUp className="h-3.5 w-3.5" />
+                <span>Verified Meta Ads &amp; Lead Results</span>
+              </span>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
+                Real ad spend. Measurable leads &amp; revenue.
+              </h2>
+            </div>
+            <p className="max-w-[44ch] text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
+              Hover any card to pause the stream and click the Ads Manager proof to inspect full campaign numbers.
+            </p>
+          </Reveal>
+        </div>
+
+        {/* Right-to-left continuous marquee with obsidian edge fades */}
+        <div className="ns-marquee-pause relative mt-10 overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-16 bg-gradient-to-r from-[var(--ns-bg)] to-transparent sm:block"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-16 bg-gradient-to-l from-[var(--ns-bg)] to-transparent sm:block"
+          />
+
+          <div className="ns-marquee-cards-left flex w-max gap-5 px-4 will-change-transform sm:px-8">
+            {[...AD_CAMPAIGN_RESULTS, ...AD_CAMPAIGN_RESULTS].map((item, idx) => (
+              <article
+                key={`${item.id}-${idx}`}
+                className="flex w-[330px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-[var(--ns-border)] bg-[var(--ns-surface)] transition hover:border-ns-accent/70 sm:w-[400px]"
+              >
+                <div>
+                  {/* Meta Ads Proof Screenshot */}
+                  <button
+                    type="button"
+                    onClick={() => setZoomProof(item)}
+                    className="group relative block w-full overflow-hidden border-b border-[var(--ns-border)] bg-[#090A0E] text-left"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      className="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-3.5 pt-8 pb-2.5">
+                      <span className="truncate rounded border border-white/15 bg-[#090A0E]/95 px-2.5 py-1 font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
+                        <span className="text-[#FF6B6B]">{item.num}</span> · {item.sector} · {item.location}
+                      </span>
+                      <span className="shrink-0 rounded border border-ns-accent/50 bg-[#090A0E]/95 px-2.5 py-1 font-mono-tabular text-[9px] font-semibold uppercase tracking-wider text-white shadow-sm">
+                        Inspect proof
+                      </span>
+                    </div>
+                  </button>
+
+                  <div className="p-4 sm:p-5">
+                    <div className="border-b border-[var(--ns-border)] pb-3">
+                      <div className="font-mono-tabular text-2xl font-bold leading-none text-white sm:text-[1.75rem]">
+                        {item.heroMetric}
+                      </div>
+                      <div className="mt-1.5 truncate text-xs font-medium text-ns-accent-soft">
+                        {item.heroSub}
+                      </div>
+                    </div>
+
+                    <h3 className="mt-3 truncate text-sm font-semibold text-white">
+                      {item.title}
+                    </h3>
+
+                    <div className="mt-3 grid grid-cols-2 gap-2">
+                      {item.metrics.map((m) => (
+                        <div
+                          key={m.label}
+                          className="rounded-lg border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-2.5 py-2"
+                        >
+                          <div className="truncate font-mono-tabular text-[9px] uppercase tracking-wider text-[var(--ns-text-muted)]">
+                            {m.label}
+                          </div>
+                          <div className="mt-0.5 truncate font-mono-tabular text-xs font-semibold text-white">
+                            {m.value}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-[var(--ns-border)] px-5 py-3">
+                  <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[var(--ns-text-muted)]">
+                    Meta Ads Manager Verified
+                  </span>
+                  <Link
+                    href={`/contact?project=${encodeURIComponent(item.title)}`}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-ns-accent-soft transition hover:text-white"
+                  >
+                    <span>Scale my ads</span>
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Proof Lightbox Modal */}
+      {zoomProof && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomProof.title}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setZoomProof(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-ns-accent/50 bg-[#090A0E] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
+              <div>
+                <div className="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#FF858D]">
+                  {zoomProof.num} · {zoomProof.sector} · {zoomProof.location}
+                </div>
+                <div className="text-sm font-semibold text-white">
+                  {zoomProof.title}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomProof(null)}
+                aria-label="Close proof modal"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-white hover:border-ns-accent hover:bg-ns-accent"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <img
+              src={zoomProof.image}
+              alt={zoomProof.imageAlt}
+              className="max-h-[70vh] w-full bg-black object-contain"
+            />
+            <div className="border-t border-white/12 px-5 py-3 text-xs leading-relaxed text-[#D4D6DA]">
+              {zoomProof.summary}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 7MILES™ Brand Packaging & Product Lineup — Option C Interactive Studio Pedestal */}
+      <section
+        id="brand-packaging"
+        className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-4 py-16 sm:px-8 sm:py-24"
+        onMouseEnter={() => setSkuPaused(true)}
+        onMouseLeave={() => setSkuPaused(false)}
+      >
+        <SectionAtmosphere texture="carbon" glow="top-right" horizonTop intensity="medium" />
+        <div className="relative z-10 mx-auto max-w-[1360px]">
+          <Reveal className="flex flex-col justify-between gap-4 border-b border-[var(--ns-border)] pb-8 lg:flex-row lg:items-end">
+            <div>
+              <span className="inline-flex items-center gap-2 border border-ns-accent/45 bg-[#090A0E] px-3.5 py-1 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF858D]">
+                <Package className="h-3.5 w-3.5" />
+                <span>D2C Brand &amp; Packaging Craft · 7MILES™</span>
+              </span>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
+                7-SKU packaging system built for shelf &amp; scroll.
+              </h2>
+            </div>
+            <p className="max-w-[44ch] text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
+              Complete label architecture, print-ready dielines, and studio product visuals for 7MILES personal care range.
+            </p>
+          </Reveal>
+
+          {/* Pedestal Spotlight + Brief */}
+          <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-2xl border border-[var(--ns-border)] bg-[var(--ns-surface)] p-6 sm:p-8 lg:grid-cols-12">
+            {/* Left: Crimson-Lit Studio Pedestal with Floating Cutout */}
+            <div className="relative flex h-[340px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#090A0E] p-6 sm:h-[400px] lg:col-span-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(189,22,34,0.28),transparent_65%)]"
+              />
+              {/* Pedestal Ground Ring */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-10 h-10 w-56 rounded-[100%] border border-ns-accent/35 bg-gradient-to-b from-ns-accent/15 to-transparent blur-[1px]"
+              />
+
+              <motion.div
+                animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
+                transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+                className="relative z-10 flex h-full w-full items-center justify-center"
+              >
+                {SEVEN_MILES_SKUS.map((sku, idx) => {
+                  const isActive = idx === activeSkuIdx;
+                  return (
+                    <img
+                      key={sku.id}
+                      src={sku.image}
+                      alt={`7MILES ${sku.name} packaging design`}
+                      decoding="sync"
+                      className={`absolute max-h-[260px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out sm:max-h-[300px] ${
+                        isActive
+                          ? "scale-100 opacity-100"
+                          : "pointer-events-none scale-95 opacity-0"
+                      }`}
+                    />
+                  );
+                })}
+              </motion.div>
+
+              <div className="absolute top-4 left-4 rounded border border-white/15 bg-black/80 px-2.5 py-1 font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-white">
+                <span className="text-[#FF6B6B]">{activeSku.num}</span> / 07 · {activeSku.format}
+              </div>
+            </div>
+
+            {/* Right: Brand Brief & Active SKU Spec */}
+            <div className="flex flex-col justify-between lg:col-span-6">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="border border-ns-accent/40 bg-ns-accent/10 px-3 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
+                    7MILES™ Personal Care
+                  </span>
+                  <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[var(--ns-text-muted)]">
+                    D2C Packaging System
+                  </span>
+                </div>
+
+                <h3 className="mt-4 text-2xl font-semibold text-white sm:text-4xl">
+                  {activeSku.name}
+                </h3>
+                <p className="mt-1.5 font-mono-tabular text-xs font-medium text-ns-accent-soft">
+                  {activeSku.formula}
+                </p>
+
+                <p className="mt-4 text-sm leading-relaxed text-[var(--ns-text-secondary)]">
+                  We crafted a unified yet category-distinct visual system across 7MILES jars, dropper bottles, and kraft pouches — balancing ingredient clarity, shelf appeal, and e-commerce readiness.
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {[
+                    "Packaging & Label Design",
+                    "7-SKU Brand Consistency",
+                    "Print-Ready Dielines",
+                    "E-Commerce Product Visuals",
+                  ].map((del) => (
+                    <span
+                      key={del}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-3 py-1.5 text-xs font-medium text-[var(--ns-text-secondary)]"
+                    >
+                      <Check className="h-3.5 w-3.5 text-ns-accent-soft" />
+                      <span>{del}</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ns-border)] pt-5">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveSkuIdx(
+                        (prev) => (prev - 1 + SEVEN_MILES_SKUS.length) % SEVEN_MILES_SKUS.length
+                      )
+                    }
+                    aria-label="Previous product"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-white hover:border-ns-accent"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveSkuIdx((prev) => (prev + 1) % SEVEN_MILES_SKUS.length)
+                    }
+                    aria-label="Next product"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-white hover:border-ns-accent"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+
+                <Link
+                  href="/contact?project=Brand+Packaging+Design"
+                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-ns-accent px-5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-white hover:text-[#090A0E]"
+                >
+                  <span>Design my packaging</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* 7-SKU Interactive Pedestal Shelf Strip */}
+          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+            {SEVEN_MILES_SKUS.map((sku, idx) => {
+              const selected = idx === activeSkuIdx;
+              return (
+                <button
+                  key={sku.id}
+                  type="button"
+                  onClick={() => setActiveSkuIdx(idx)}
+                  className={`group flex flex-col items-center rounded-xl border p-3 text-center transition duration-300 ${
+                    selected
+                      ? "ns-crimson-glass -translate-y-1 border-ns-accent shadow-[0_14px_30px_-14px_rgba(189,22,34,0.65)]"
+                      : "border-[var(--ns-border)] bg-[var(--ns-surface)] hover:-translate-y-1 hover:border-ns-accent/55"
+                  }`}
+                >
+                  <div className="flex h-20 w-full items-center justify-center">
+                    <img
+                      src={sku.image}
+                      alt={sku.name}
+                      decoding="sync"
+                      className="max-h-16 w-auto object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)] transition duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="mt-2 w-full">
+                    <div
+                      className={`font-mono-tabular text-[9px] font-bold uppercase tracking-wider ${
+                        selected ? "text-[#FFD1D1]" : "text-ns-accent-soft"
+                      }`}
+                    >
+                      {sku.num} · {sku.format}
+                    </div>
+                    <div className="mt-0.5 truncate text-[11px] font-semibold text-white">
+                      {sku.name}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
