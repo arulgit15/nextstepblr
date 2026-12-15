@@ -180,6 +180,7 @@ interface PackagingSku {
   format: string;
   formula: string;
   image: string;
+  labelImage?: string;
 }
 
 const SEVEN_MILES_SKUS: PackagingSku[] = [
@@ -190,6 +191,7 @@ const SEVEN_MILES_SKUS: PackagingSku[] = [
     format: "Mask Jar",
     formula: "Niacinamide & French Red Clay",
     image: "/images/work/7miles/red-sandal-clay.webp",
+    labelImage: "/images/work/7miles/labels/red-sandal-clay-label.jpg",
   },
   {
     id: "sku-serum",
@@ -198,6 +200,7 @@ const SEVEN_MILES_SKUS: PackagingSku[] = [
     format: "30ml Dropper",
     formula: "Alpha Arbutin & L-Glutathione",
     image: "/images/work/7miles/kojic-serum.webp",
+    labelImage: "/images/work/7miles/labels/kojic-serum-label.jpg",
   },
   {
     id: "sku-nila",
@@ -206,6 +209,7 @@ const SEVEN_MILES_SKUS: PackagingSku[] = [
     format: "Glow Mask Jar",
     formula: "Niacinamide & Alpha Arbutin",
     image: "/images/work/7miles/nila-powder.webp",
+    labelImage: "/images/work/7miles/labels/nila-powder-label.jpg",
   },
   {
     id: "sku-hairdye",
@@ -214,6 +218,7 @@ const SEVEN_MILES_SKUS: PackagingSku[] = [
     format: "100g Kraft Pouch",
     formula: "Henna, Indigo & Pure Botanicals",
     image: "/images/work/7miles/hair-dye.webp",
+    labelImage: "/images/work/7miles/labels/hair-dye-label.jpg",
   },
   {
     id: "sku-shampoo",
@@ -238,6 +243,7 @@ const SEVEN_MILES_SKUS: PackagingSku[] = [
     format: "200ml Cleanser",
     formula: "100% Plant-Based Hair Formula",
     image: "/images/work/7miles/shikakai-cleanser.webp",
+    labelImage: "/images/work/7miles/labels/shikakai-cleanser-label.jpg",
   },
 ];
 
@@ -263,18 +269,21 @@ export function WorkShowcase({
   const [slideIndex, setSlideIndex] = useState(0);
   const [zoomProof, setZoomProof] = useState<AdCampaignResult | null>(null);
   const [activeSkuIdx, setActiveSkuIdx] = useState(0);
+  const [pedestalView, setPedestalView] = useState<"product" | "label">("product");
+  const [zoomLabel, setZoomLabel] = useState<PackagingSku | null>(null);
   const [skuPaused, setSkuPaused] = useState(false);
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
-    if (prefersReduced || skuPaused) return;
+    if (prefersReduced || skuPaused || pedestalView === "label") return;
     const t = window.setInterval(() => {
       setActiveSkuIdx((prev) => (prev + 1) % SEVEN_MILES_SKUS.length);
     }, 3500);
     return () => window.clearInterval(t);
-  }, [prefersReduced, skuPaused]);
+  }, [prefersReduced, skuPaused, pedestalView]);
 
   const activeSku = SEVEN_MILES_SKUS[activeSkuIdx];
+  const showingLabel = pedestalView === "label" && Boolean(activeSku.labelImage);
 
   const filtered = useMemo(() => {
     if (selectedCat === "all") return projects;
@@ -980,26 +989,28 @@ export function WorkShowcase({
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(189,22,34,0.28),transparent_65%)]"
               />
-              {/* Pedestal Ground Ring */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-10 h-10 w-56 rounded-[100%] border border-ns-accent/35 bg-gradient-to-b from-ns-accent/15 to-transparent blur-[1px]"
-              />
+              {/* Pedestal Ground Ring (hidden in flat label view) */}
+              {!showingLabel && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-10 h-10 w-56 rounded-[100%] border border-ns-accent/35 bg-gradient-to-b from-ns-accent/15 to-transparent blur-[1px]"
+                />
+              )}
 
               <motion.div
-                animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
+                animate={prefersReduced || showingLabel ? undefined : { y: [0, -7, 0] }}
                 transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-                className="relative z-10 flex h-full w-full items-center justify-center"
+                className="relative z-10 flex h-full w-full items-center justify-center pt-8"
               >
                 {SEVEN_MILES_SKUS.map((sku, idx) => {
-                  const isActive = idx === activeSkuIdx;
+                  const isActive = idx === activeSkuIdx && !showingLabel;
                   return (
                     <img
                       key={sku.id}
                       src={sku.image}
                       alt={`7MILES ${sku.name} packaging design`}
                       decoding="sync"
-                      className={`absolute max-h-[260px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out sm:max-h-[300px] ${
+                      className={`absolute max-h-[250px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out sm:max-h-[290px] ${
                         isActive
                           ? "scale-100 opacity-100"
                           : "pointer-events-none scale-95 opacity-0"
@@ -1007,11 +1018,62 @@ export function WorkShowcase({
                     />
                   );
                 })}
+
+                {SEVEN_MILES_SKUS.filter((s) => s.labelImage).map((sku) => {
+                  const isActiveLabel = sku.id === activeSku.id && showingLabel;
+                  return (
+                    <button
+                      key={`${sku.id}-label`}
+                      type="button"
+                      onClick={() => isActiveLabel && setZoomLabel(sku)}
+                      aria-label={`Inspect ${sku.name} print wrap label`}
+                      className={`absolute flex max-h-[270px] max-w-[92%] items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white/95 p-2 shadow-2xl transition-all duration-200 ease-out ${
+                        isActiveLabel
+                          ? "scale-100 opacity-100 cursor-zoom-in"
+                          : "pointer-events-none scale-95 opacity-0"
+                      }`}
+                    >
+                      <img
+                        src={sku.labelImage}
+                        alt={`7MILES ${sku.name} flat print wrap label`}
+                        decoding="sync"
+                        className="max-h-[250px] w-auto object-contain"
+                      />
+                    </button>
+                  );
+                })}
               </motion.div>
 
-              <div className="absolute top-4 left-4 rounded border border-white/15 bg-black/80 px-2.5 py-1 font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-white">
+              <div className="absolute top-4 left-4 z-20 rounded border border-white/15 bg-black/85 px-2.5 py-1 font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-white">
                 <span className="text-[#FF6B6B]">{activeSku.num}</span> / 07 · {activeSku.format}
               </div>
+
+              {activeSku.labelImage && (
+                <div className="absolute top-4 right-4 z-20 inline-flex rounded-lg border border-white/15 bg-black/85 p-0.5 font-mono-tabular text-[10px] font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setPedestalView("product")}
+                    className={`rounded-md px-2.5 py-1 transition ${
+                      !showingLabel
+                        ? "bg-ns-accent text-white"
+                        : "text-[#D4D6DA] hover:text-white"
+                    }`}
+                  >
+                    3D Bottle
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPedestalView("label")}
+                    className={`rounded-md px-2.5 py-1 transition ${
+                      showingLabel
+                        ? "bg-ns-accent text-white"
+                        : "text-[#D4D6DA] hover:text-white"
+                    }`}
+                  >
+                    Print Label
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Right: Brand Brief & Active SKU Spec */}
@@ -1133,6 +1195,48 @@ export function WorkShowcase({
           </div>
         </div>
       </section>
+
+      {/* Flat Print Label Lightbox Modal */}
+      {zoomLabel?.labelImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${zoomLabel.name} print wrap label`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          onClick={() => setZoomLabel(null)}
+        >
+          <div
+            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-ns-accent/50 bg-[#090A0E] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
+              <div>
+                <div className="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#FF858D]">
+                  {zoomLabel.num} · 7MILES™ Print-Ready Wrap Label
+                </div>
+                <div className="text-sm font-semibold text-white">
+                  {zoomLabel.name} — {zoomLabel.format}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomLabel(null)}
+                aria-label="Close label preview"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-white hover:border-ns-accent hover:bg-ns-accent"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="bg-white p-4">
+              <img
+                src={zoomLabel.labelImage}
+                alt={`7MILES ${zoomLabel.name} wrap label artwork`}
+                className="max-h-[75vh] w-full object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* How We Deliver Client Launches */}
       <section className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] px-4 py-16 sm:px-8 sm:py-20">
