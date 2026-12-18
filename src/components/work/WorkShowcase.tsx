@@ -51,15 +51,6 @@ const PROJECT_CASE_DETAILS: Record<string, CaseStudyNarrative> = {
     fallbackImpact:
       "DTCP layout showcase & direct buyer enquiry funnel across Namakkal",
   },
-  "vizhitn-civic-platform": {
-    sector: "Civic Technology",
-    challenge:
-      "Give Tamil Nadu citizens an accessible, dependable web platform to report local civic issues, follow alerts, and track updates across languages.",
-    solution:
-      "Built a full-stack bilingual Tamil and English platform with structured complaint flows, live local alert feeds, and responsive citizen dashboards.",
-    fallbackImpact:
-      "Bilingual Tamil & English civic reporting & live alert platform",
-  },
 };
 
 const DELIVERY_STEPS = [
@@ -331,8 +322,8 @@ export function WorkShowcase({
                 </span>
               </h1>
               <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
-                Explore live client launches across e-commerce, real estate, and
-                civic technology engineered by NextStep.
+                Explore live client launches across e-commerce, real estate, D2C
+                packaging, and performance marketing engineered by NextStep.
               </p>
               <a
                 href="#case-studies"

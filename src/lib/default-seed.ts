@@ -30,7 +30,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   contact: {
     email: "nextstepblr@gmail.com",
     phone: "+91 79 7572 5630",
-    address: "Bengaluru, Karnataka 560018",
+    address: "Bengaluru, Karnataka",
     workingHours: "Mon – Sat · 9:30 AM – 7:00 PM IST",
     replySlaText: "We reply within one business day.",
   },
@@ -49,7 +49,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
     ctaHref: "/contact",
     megaMenuTitle: "The Revenue Formula",
     megaMenuSubtitle:
-      "Seven integrated growth systems — Web, Design, Social, Content, Video, Personal Branding & Brand Strategy — aligned by our Bengaluru studio.",
+      "Seven integrated growth systems — Web, Design, Social, Content, Video, Personal Branding & Brand Strategy — aligned by our Bengaluru team.",
   },
   leadModal: {
     enabled: true,
@@ -80,16 +80,16 @@ export const DEFAULT_SITE_CONFIG: SiteConfigData = {
   seoDefaults: {
     siteTitleSuffix: " | NextStep Digital Agency",
     defaultDescription:
-      "NextStep is a Bengaluru-based digital studio building websites, e-commerce platforms, branding, SEO, paid ads, and CRM workflows for businesses in India and worldwide.",
+      "NextStep is a Bengaluru-based digital agency building websites, e-commerce platforms, branding, SEO, paid ads, and CRM workflows for businesses in India and worldwide.",
     defaultOgImage: "/images/og-nextstep.png",
     googleAnalyticsId: "",
     metaPixelId: "",
   },
   maintenanceMode: {
     enabled: false,
-    title: "NextStep Studio Update in Progress",
+    title: "NextStep Update in Progress",
     message:
-      "We are updating our digital studio showcase. Contact us at nextstepblr@gmail.com.",
+      "We are updating our digital showcase. Contact us at nextstepblr@gmail.com.",
   },
 };
 
@@ -243,7 +243,7 @@ export const DEFAULT_HOMEPAGE: HomepageData = {
   bottomCta: {
     headline: "Have a website, brand, or marketing project in mind?",
     subheadline:
-      "Tell us what you are planning — our Bengaluru studio will review your goals and get back within one business day.",
+      "Tell us what you are planning — our Bengaluru team will review your goals and get back within one business day.",
     ctaLabel: "Let's talk",
     ctaHref: "/contact",
   },
@@ -357,7 +357,7 @@ export const DEFAULT_ABOUT_PAGE: AboutPageData = {
   comparison: {
     headline: "Separate freelancers vs. one accountable team.",
     leftTab: "Separate Vendors",
-    rightTab: "NextStep Studio",
+    rightTab: "NextStep",
     fragmentedAgencies: [
       { name: "Logo Freelancer", problem: "Sends static files with no web design system" },
       { name: "Web Developer", problem: "Builds pages without SEO or tracking setup" },
@@ -477,7 +477,7 @@ export const DEFAULT_ABOUT_PAGE: AboutPageData = {
     quote:
       "We started NextStep so business owners don't have to manage five disconnected agencies just to get a strong brand, fast website, and reliable leads.",
     highlightPhrase: "Everything works better together.",
-    attribution: "NextStep Studio · Bengaluru, Karnataka 560018",
+    attribution: "NextStep · Bengaluru, Karnataka",
   },
   bottomCta: {
     headline: "Let's discuss what your business needs next",
@@ -604,7 +604,7 @@ export const DEFAULT_CONTACT_PAGE: ContactPageData = {
         number: "01",
         question: "Which cities and countries do you work with?",
         answer:
-          "Our studio is based in Bengaluru, Karnataka 560018. We work directly with businesses across Tamil Nadu, Karnataka, Maharashtra, Delhi NCR, and pan-India — as well as international clients in Dubai, Singapore, UK, US, and remote markets worldwide.",
+          "We are based in Bengaluru, Karnataka. We work directly with businesses across Tamil Nadu, Karnataka, Maharashtra, Delhi NCR, and pan-India — as well as international clients in Dubai, Singapore, UK, US, and remote markets worldwide.",
       },
       {
         number: "02",
@@ -634,7 +634,7 @@ export const DEFAULT_CONTACT_PAGE: ContactPageData = {
         number: "06",
         question: "Can we see live websites built for recent clients?",
         answer:
-          "Yes — visit our Work page to explore live builds across e-commerce (velaash.in), real estate (yourchoiceproperties.in), and civic platforms (vizhitn.in).",
+          "Yes — visit our Work page to explore live builds across e-commerce (velaash.in) and real estate (yourchoiceproperties.in).",
       },
       {
         number: "07",
@@ -1203,26 +1203,6 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     isFeatured: true,
     status: "published",
     sortOrder: 2,
-  },
-  {
-    id: "proj-vizhitn",
-    categoryId: "pcat-web",
-    slug: "vizhitn-civic-platform",
-    title: "VizhiTN",
-    clientName: "VizhiTN",
-    summary:
-      "Bilingual Tamil and English civic web platform built for Tamil Nadu citizens to report civic issues, follow live local alerts, track complaints, and view official updates.",
-    deliverables: ["Full-Stack Web Platform", "Bilingual English & Tamil UI", "Alert & Complaint Flow"],
-    metricsHighlight: "Bilingual Tamil & English civic reporting & live alert platform",
-    images: ["/images/client-vizhitn.webp"],
-    videoUrl: null,
-    testimonialQuote: "",
-    testimonialAuthor: "",
-    testimonialRole: "",
-    liveUrl: "https://vizhitn.in/",
-    isFeatured: true,
-    status: "published",
-    sortOrder: 3,
   },
 ];
 
@@ -1929,16 +1909,6 @@ export const DEFAULT_MEDIA_ASSETS: MediaAsset[] = [
     createdAt: "2026-12-04T02:30:00.000Z",
   },
   {
-    id: "med-client-vizhitn",
-    fileName: "client-vizhitn.webp",
-    url: "/images/client-vizhitn.webp",
-    mimeType: "image/webp",
-    sizeBytes: 120284,
-    folder: "portfolio",
-    altText: "VizhiTN Tamil Nadu civic reporting platform preview",
-    createdAt: "2026-12-04T02:30:00.000Z",
-  },
-  {
     id: "med-1",
     fileName: "work-saas.webp",
     url: "/images/work-saas.webp",
@@ -2033,7 +2003,7 @@ export const DEFAULT_MEDIA_ASSETS: MediaAsset[] = [
 export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
   {
     path: "/",
-    title: "NextStep — Websites, Branding, SEO & Digital Marketing Studio | Bengaluru",
+    title: "NextStep — Websites, Branding, SEO & Digital Marketing Agency | Bengaluru",
     description:
       "NextStep helps businesses in India and worldwide grow with clean brand identity, fast websites, technical & local SEO, paid ads, and CRM automation under one team.",
     ogImage: "/images/og-nextstep.png",
@@ -2044,7 +2014,7 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
   },
   {
     path: "/about",
-    title: "About NextStep — Bengaluru Digital Studio Working Across India & Global Markets",
+    title: "About NextStep — Bengaluru Digital Agency Working Across India & Global Markets",
     description:
       "Learn how NextStep brings design, website engineering, SEO, paid campaigns, and CRM tools together under one transparent Bengaluru team.",
     ogImage: "/images/og-nextstep.png",
@@ -2066,9 +2036,9 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
   },
   {
     path: "/work",
-    title: "Client Work — Velaash, Your Choice Properties & VizhiTN | NextStep",
+    title: "Client Work — Velaash & Your Choice Properties | NextStep",
     description:
-      "Explore live client websites and web platforms engineered by NextStep across e-commerce, real estate, and civic technology.",
+      "Explore live client websites, Meta Ads case studies, and D2C packaging systems engineered by NextStep.",
     ogImage: "/images/og-nextstep.png",
     canonicalUrl: "/work",
     robots: "index, follow",
@@ -2077,7 +2047,7 @@ export const DEFAULT_SEO_ENTRIES: SeoEntry[] = [
   },
   {
     path: "/team",
-    title: "Team — NextStep Digital Studio Bengaluru",
+    title: "Team — NextStep Bengaluru",
     description: "Meet the designers, engineers, and digital specialists behind NextStep.",
     ogImage: "/images/og-nextstep.png",
     canonicalUrl: "/team",

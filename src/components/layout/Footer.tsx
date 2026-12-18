@@ -197,7 +197,7 @@ export function Footer({
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-2 lg:col-span-3">
             <div>
               <h3 className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9CA3AF]">
-                Studio
+                Company
               </h3>
               <ul className="mt-4 space-y-2.5 text-xs text-[#D4D6DA]">
                 <li>
@@ -381,20 +381,17 @@ export function Footer({
               <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9CA3AF]">
                 03 · Bengaluru HQ
               </span>
-              <span className="font-mono-tabular text-[10px] text-[#FF6B6B]">
-                560018
-              </span>
             </div>
             <h4 className="mt-2 text-sm font-semibold text-white">
-              Studio Address
+              Location
             </h4>
             <div className="mt-4 flex flex-col gap-3 text-xs text-[#A3A7AD]">
               <div className="flex items-start gap-2">
                 <span className="mt-1.5 h-1 w-1 shrink-0 bg-ns-accent" />
                 <div>
-                  <p className="font-medium text-white">NextStep Digital Studio</p>
+                  <p className="font-medium text-white">NextStep Digital Agency</p>
                   <p className="mt-0.5 leading-relaxed text-[#A3A7AD]">
-                    Bengaluru, Karnataka 560018
+                    Bengaluru, Karnataka
                   </p>
                 </div>
               </div>

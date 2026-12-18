@@ -65,14 +65,14 @@ const DISCIPLINE_SCENES: Record<
     title: "Commercial product shoots, brand films & retention reels",
   },
   "personal-branding": {
-    src: "/images/catalogue/crew-personal-brand.webp",
-    alt: "Founder personal branding team crafting video, narrative, and social authority assets",
+    src: "/images/services/scene-personal-branding.webp",
+    alt: "Founder in crimson studio key lighting with broadcast microphone and cinema camera optics",
     eyebrow: "06 · Personal Brand Strategy & Growth",
     title: "Founder positioning, thought leadership & inbound trust",
   },
   "brand-strategy": {
-    src: "/images/catalogue/hero-vr-strategist.webp",
-    alt: "Brand strategist mapping market positioning and competitive differentiation",
+    src: "/images/services/scene-brand-strategy.webp",
+    alt: "Brand strategist minimalist obsidian desk with glowing crimson positioning prism and texture swatches",
     eyebrow: "07 · Brand Strategy & Positioning",
     title: "Positioning, editorial messaging & market launch systems",
   },
@@ -482,10 +482,10 @@ export function ServicesCatalog({
 
             <div className="lg:col-span-5">
               <HeroIllustrationStage
-                src="/images/catalogue/crew-personal-brand.webp"
-                alt="NextStep crimson-lit creative production, camera, and strategy crew"
-                width={1200}
-                height={777}
+                src="/images/services/hero-revenue-engine.webp"
+                alt="NextStep strategist at an obsidian command desk with glowing crimson growth curves and UI panels"
+                width={1152}
+                height={864}
                 maxWidthClass="max-w-[380px] sm:max-w-[440px]"
                 topBadge={{
                   icon: "sparkles",

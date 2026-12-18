@@ -519,6 +519,13 @@ function seedIfEmpty(db: DatabaseSyncType) {
     }
   }
 
+  db.prepare(
+    `DELETE FROM portfolio_projects WHERE id = 'proj-vizhitn' OR slug = 'vizhitn-civic-platform'`
+  ).run();
+  db.prepare(
+    `DELETE FROM media_assets WHERE id = 'med-client-vizhitn' OR file_name = 'client-vizhitn.webp'`
+  ).run();
+
   const projCount = db
     .prepare("SELECT COUNT(*) as c FROM portfolio_projects")
     .get() as { c: number };

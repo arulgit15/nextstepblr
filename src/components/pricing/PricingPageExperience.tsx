@@ -620,7 +620,7 @@ export function PricingPageExperience({
 
       <CosmicCtaSection
         headline="Need a custom combination of website, creatives &amp; video?"
-        subheadline="Tell us what you're launching — our Bengaluru studio will prepare a clear, transparent quote within one business day."
+        subheadline="Tell us what you're launching — our Bengaluru team will prepare a clear, transparent quote within one business day."
         ctaLabel="Request custom quote"
         ctaHref="/contact"
       />

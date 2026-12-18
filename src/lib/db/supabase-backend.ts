@@ -168,6 +168,15 @@ async function seedSupabaseIfEmpty(sb: SupabaseClient) {
     );
   }
 
+  await sb
+    .from("portfolio_projects")
+    .delete()
+    .in("id", ["proj-vizhitn"]);
+  await sb
+    .from("media_assets")
+    .delete()
+    .in("id", ["med-client-vizhitn"]);
+
   const { count: projCount } = await sb
     .from("portfolio_projects")
     .select("id", { count: "exact", head: true });

@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
 import { Reveal } from "@/components/motion/MotionPrimitives";
-import { KineticCounter } from "@/components/motion/KineticCounter";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 
 const PILLAR_ICONS = [Compass, Map, Rocket, LineChart];
@@ -55,7 +54,7 @@ export function CoreSection({ data }: { data: HomepageData["coreSection"] }) {
             </div>
             <div className="min-w-0 flex-1 font-mono-tabular text-[11px] text-[var(--ns-text-muted)]">
               <div className="font-semibold text-[var(--ns-text-primary)]">
-                01 — 0<KineticCounter value={`${data.pillars.length}`} /> Step Cadence
+                4-Step Execution Cadence
               </div>
               <div className="mt-0.5 truncate">
                 Live dashboard &amp; weekly plain-English updates

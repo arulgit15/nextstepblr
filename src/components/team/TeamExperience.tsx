@@ -67,7 +67,7 @@ export function TeamExperience({
                     Team Members
                   </>
                 ) : (
-                  "NextStep Studio"
+                  "NextStep Team"
                 )}
               </div>
               <p className="mt-2 text-xs leading-relaxed text-[#E8DCDF] sm:text-sm">

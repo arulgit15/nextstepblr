@@ -38,6 +38,7 @@ interface HeroIllustrationStageProps {
   bottomBadge?: {
     label: string;
   };
+  blendEdge?: boolean;
   priority?: boolean;
 }
 
@@ -49,6 +50,7 @@ export function HeroIllustrationStage({
   maxWidthClass = "max-w-[270px] sm:max-w-[300px]",
   topBadge,
   bottomBadge,
+  blendEdge = false,
   priority = true,
 }: HeroIllustrationStageProps) {
   const prefersReduced = useReducedMotion();
@@ -117,7 +119,11 @@ export function HeroIllustrationStage({
           height={height}
           decoding="async"
           fetchPriority={priority ? "high" : "auto"}
-          className="block h-auto w-full object-contain"
+          className={`block h-auto w-full object-contain ${
+            blendEdge
+              ? "mix-blend-lighten [mask-image:radial-gradient(ellipse_74%_78%_at_50%_52%,#000_50%,transparent_96%)]"
+              : ""
+          }`}
         />
       </motion.div>
 

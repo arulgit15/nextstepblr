@@ -22,7 +22,6 @@ import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
-import { KineticCounter } from "@/components/motion/KineticCounter";
 import { HeroIllustrationStage } from "@/components/motion/HeroIllustrationStage";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
@@ -92,26 +91,10 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
                   className="h-auto w-[230px] max-w-full object-contain sm:w-[280px]"
                 />
                 <p className="mt-5 max-w-[34ch] text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
-                  Strategy, design, production &amp; engineering united under one founder-led studio.
+                  Strategy, design, production &amp; engineering united under one founder-led team.
                 </p>
               </div>
             </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 divide-x divide-y divide-[var(--ns-border)] rounded-xl border border-[var(--ns-border)] bg-[var(--ns-surface)] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)] md:grid-cols-4 md:divide-y-0">
-            {data.stats.map((st, idx) => (
-              <div key={st.label} className="p-6">
-                <div className="font-mono-tabular text-[10px] uppercase tracking-[0.18em] text-[var(--ns-text-muted)]">
-                  0{idx + 1} · Metric
-                </div>
-                <div className="font-mono-tabular mt-2 text-3xl font-semibold text-[var(--ns-text-primary)] sm:text-4xl">
-                  <KineticCounter value={st.value} />
-                </div>
-                <div className="mt-1.5 text-xs font-medium text-ns-accent-soft">
-                  {st.label}
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -234,20 +217,16 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
               </h2>
 
               <div className="mt-8">
-                <HeroIllustrationStage
-                  src="/images/catalogue/lounger-creative.webp"
-                  alt="NextStep creative director lounging in armchair reviewing editorial lookbook"
-                  width={862}
-                  height={884}
-                  maxWidthClass="max-w-[290px] sm:max-w-[330px]"
-                  topBadge={{
-                    icon: "flame",
-                    eyebrow: "Rule 04",
-                    label: "Curiosity Over Comfort",
-                  }}
-                  bottomBadge={{ label: "4 Core Rules" }}
-                  priority={false}
-                />
+                <div className="relative w-full max-w-[540px] mx-auto">
+                  <img
+                    src="/images/about-rulebook-spotlight.webp"
+                    alt="Two figures straining to push heavy cubes while one figure effortlessly rolls a crimson sphere forward — We Move Your Brand Forward"
+                    width={1152}
+                    height={864}
+                    decoding="async"
+                    className="block h-auto w-full object-contain mix-blend-lighten [mask-image:radial-gradient(ellipse_96%_92%_at_50%_50%,#000_78%,transparent_100%)]"
+                  />
+                </div>
               </div>
             </Reveal>
 

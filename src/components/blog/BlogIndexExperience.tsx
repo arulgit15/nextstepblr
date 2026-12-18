@@ -72,7 +72,7 @@ export function BlogIndexExperience({ posts }: { posts: BlogPost[] }) {
                 </span>
               </h1>
               <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
-                Plain-English guides written by our Bengaluru studio covering website performance, Google SEO, branding, and online lead systems.
+                Plain-English guides written by our Bengaluru team covering website performance, Google SEO, branding, and online lead systems.
               </p>
               <a
                 href="/blog/rss.xml"
@@ -120,7 +120,7 @@ export function BlogIndexExperience({ posts }: { posts: BlogPost[] }) {
                   href="/contact"
                   className="inline-flex h-11 items-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] px-6 text-xs font-semibold text-[var(--ns-text-primary)] transition hover:border-ns-accent"
                 >
-                  Contact studio
+                  Contact us
                 </Link>
               </div>
             </div>

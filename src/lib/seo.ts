@@ -106,8 +106,7 @@ export function buildBaseStructuredData(
         "@type": "PostalAddress",
         streetAddress: config.contact.address,
         addressLocality: "Bengaluru",
-        addressRegion: "KA",
-        postalCode: "560018",
+        addressRegion: "Karnataka",
         addressCountry: "IN",
       },
       areaServed: [
