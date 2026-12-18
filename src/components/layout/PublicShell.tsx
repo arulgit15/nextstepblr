@@ -12,6 +12,8 @@ import type {
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloatingWidget } from "@/components/layout/WhatsAppFloatingWidget";
+import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
+import { PageTransition } from "@/components/motion/PageTransition";
 import { hexToRgbTuple, normalizeHex } from "@/lib/color-utils";
 
 const LeadModal = dynamic(
@@ -232,7 +234,10 @@ export function PublicShell({
       />
       <SignalCursor />
       <FilmGrainOverlay />
-      <main className="min-h-screen">{children}</main>
+      <ScrollProgressBar />
+      <main className="min-h-screen">
+        <PageTransition>{children}</PageTransition>
+      </main>
       <Footer
         config={config}
         services={services}

@@ -20,6 +20,15 @@ import {
   CornerDiagonalHatch,
   PerspectiveFloorGrid,
 } from "@/components/cosmic/CatalogueDecorators";
+import { AmbientShaderCanvas } from "@/components/motion/AmbientShaderCanvas";
+import {
+  KineticHeadline,
+  MagneticButton,
+  NS_EASE,
+  ParallaxLayer,
+  StaggerGroup,
+  StaggerItem,
+} from "@/components/motion/MotionPrimitives";
 
 const HERO_HIGHLIGHTS = [
   { icon: Rocket, title: "Conversion-Focused", subtitle: "Marketing" },
@@ -32,7 +41,8 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
 
   return (
     <section className="relative flex items-center overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] px-4 pt-24 pb-10 sm:px-8 lg:pt-24 lg:pb-12">
-      {/* PDF Cover Backdrop: Deep crimson radial glow behind strategist + corner diagonal hatch + perspective grid */}
+      {/* PDF Cover Backdrop: Living shader + crimson radial glow + corner diagonal hatch + perspective grid */}
+      <AmbientShaderCanvas intensity={0.24} />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_46%,rgba(var(--ns-accent-rgb),0.26),rgba(var(--ns-accent-rgb),0.06)_40%,transparent_72%)]"
@@ -59,7 +69,13 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
           </div>
 
           <h1 className="mt-6 text-[clamp(2.5rem,5.2vw,4.35rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-[var(--ns-text-primary)]">
-            {data.headline}{" "}
+            <KineticHeadline
+              text={data.headline}
+              as="p"
+              immediate
+              stagger={0.045}
+              className="inline"
+            />{" "}
             <span className="relative inline-block font-editorial font-normal italic text-ns-accent-soft">
               {data.headlineAccent}
               <svg
@@ -69,21 +85,34 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
                 preserveAspectRatio="none"
                 className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full"
               >
-                <path
+                <motion.path
                   d="M3 11.5C68 3.5 184 2.5 257 9.5"
                   stroke="rgb(var(--ns-accent-rgb))"
                   strokeWidth="3.2"
                   strokeLinecap="round"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.75, delay: 0.35, ease: NS_EASE }}
                 />
               </svg>
             </span>
           </h1>
 
-          <p className="mt-6 max-w-[54ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.22, ease: NS_EASE }}
+            className="mt-6 max-w-[54ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base"
+          >
             {data.subheadline}
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.3, ease: NS_EASE }}
+            className="mt-8 flex flex-wrap items-center gap-3.5"
+          >
             <Link
               href={data.ctaHref || "/work"}
               className="group inline-flex h-12 items-center gap-2 rounded-lg bg-gradient-to-r from-[#981D24] to-ns-accent px-7 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(var(--ns-accent-rgb),0.55)] transition hover:from-white hover:to-white hover:text-[#090A0E] active:scale-[0.98]"
@@ -92,22 +121,26 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
 
-            <button
+            <MagneticButton
               type="button"
               onClick={() => openLeadModal("homepage_hero")}
               className="group inline-flex h-12 items-center gap-2.5 rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface)] px-6 text-sm font-semibold text-[var(--ns-text-primary)] shadow-xs transition hover:border-ns-accent hover:text-ns-accent-soft"
             >
               <Calendar className="h-4 w-4 text-[var(--ns-text-muted)] transition group-hover:text-ns-accent-soft" />
               <span>Book a Strategy Call</span>
-            </button>
-          </div>
+            </MagneticButton>
+          </motion.div>
 
           {/* 3 Clean Horizontal Capability Highlights */}
-          <div className="mt-10 grid grid-cols-1 gap-4 border-t border-[var(--ns-border)] pt-6 sm:grid-cols-3">
+          <StaggerGroup
+            delay={0.36}
+            stagger={0.07}
+            className="mt-10 grid grid-cols-1 gap-4 border-t border-[var(--ns-border)] pt-6 sm:grid-cols-3"
+          >
             {HERO_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.title} className="flex items-center gap-3">
+                <StaggerItem key={item.title} className="flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--ns-badge-bg)] text-ns-accent-soft">
                     <Icon className="h-4 w-4" />
                   </span>
@@ -119,10 +152,10 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
                       {item.subtitle}
                     </div>
                   </div>
-                </div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGroup>
         </div>
 
         {/* Right: PDF Cover VR Strategist + Crimson Beams + Floating Metric Cards */}
@@ -146,8 +179,8 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
               <line x1="410" y1="138" x2="540" y2="138" stroke="rgba(var(--ns-accent-rgb),0.3)" strokeWidth="1" />
             </svg>
 
-            {/* Transparent VR Visor Strategist from PDF Cover Page 1 */}
-            <div className="relative z-10 mx-auto max-w-[300px] sm:max-w-[350px]">
+            {/* Transparent VR Visor Strategist from PDF Cover Page 1 with subtle parallax depth */}
+            <ParallaxLayer offset={18} className="relative z-10 mx-auto max-w-[300px] sm:max-w-[350px]">
               <img
                 src="/images/catalogue/hero-vr-strategist.webp"
                 alt="NextStep strategist wearing red futuristic visor inscribed Strategy Creativity Results with crimson vertical beams"
@@ -157,7 +190,7 @@ export function HeroSection({ data }: { data: HomepageData["hero"] }) {
                 fetchPriority="high"
                 className="block h-auto w-full object-contain drop-shadow-[0_26px_48px_rgba(189,22,34,0.42)]"
               />
-            </div>
+            </ParallaxLayer>
 
             {/* Floating Card 1: +312% Conversion Rate */}
             <motion.div

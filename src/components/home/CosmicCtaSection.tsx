@@ -5,7 +5,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { CrimsonWaveDivider } from "@/components/cosmic/CatalogueDecorators";
-import { MagneticButton, Reveal } from "@/components/motion/MotionPrimitives";
+import { AmbientShaderCanvas } from "@/components/motion/AmbientShaderCanvas";
+import {
+  KineticHeadline,
+  MagneticButton,
+  Reveal,
+} from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { useLeadModal } from "@/components/layout/PublicShell";
 
@@ -24,6 +29,7 @@ export function CosmicCtaSection({
 
   return (
     <section className="relative overflow-hidden bg-[var(--ns-bg-alt)] px-4 py-24 sm:px-8 sm:py-28">
+      <AmbientShaderCanvas intensity={0.22} />
       <SignalGridBackdrop variant="diagonal" perspectiveFloor />
       <CrimsonWaveDivider placement="bottom" className="opacity-45" />
 
@@ -66,9 +72,11 @@ export function CosmicCtaSection({
             <span className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF858D]">
               Next Step · Start Here
             </span>
-            <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
-              {headline}
-            </h2>
+            <KineticHeadline
+              text={headline}
+              as="h2"
+              className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-5xl"
+            />
             <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[#E8DCDF] sm:text-base">
               {subheadline}
             </p>

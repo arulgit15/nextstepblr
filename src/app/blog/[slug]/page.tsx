@@ -8,7 +8,7 @@ import { renderArticleMarkdown } from "@/lib/markdown";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { BlogPostExperience } from "@/components/blog/BlogPostExperience";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,

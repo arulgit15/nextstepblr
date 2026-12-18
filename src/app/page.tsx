@@ -25,7 +25,7 @@ const CosmicCtaSection = dynamicImport(() =>
   import("@/components/home/CosmicCtaSection").then((m) => m.CosmicCtaSection)
 );
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/", {

@@ -223,8 +223,9 @@ export function AboutExperience({ data }: { data: AboutPageData }) {
                     alt="Two figures straining to push heavy cubes while one figure effortlessly rolls a crimson sphere forward — We Move Your Brand Forward"
                     width={1152}
                     height={864}
+                    loading="lazy"
                     decoding="async"
-                    className="block h-auto w-full object-contain mix-blend-lighten [mask-image:radial-gradient(ellipse_96%_92%_at_50%_50%,#000_78%,transparent_100%)]"
+                    className="block h-auto w-full object-contain"
                   />
                 </div>
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
 /**
@@ -10,6 +10,9 @@ export function SignalCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [hoveringInteractive, setHoveringInteractive] = useState(false);
+
+  const visibleRef = useRef(false);
+  const interactiveRef = useRef(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -26,15 +29,26 @@ export function SignalCursor() {
     const onMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!visible) setVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
       const target = e.target as HTMLElement | null;
       const interactive = Boolean(
         target?.closest("a, button, [role='tab'], input, select, textarea")
       );
-      setHoveringInteractive(interactive);
+      if (interactive !== interactiveRef.current) {
+        interactiveRef.current = interactive;
+        setHoveringInteractive(interactive);
+      }
     };
 
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
+    };
 
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseleave", onLeave);
@@ -42,7 +56,7 @@ export function SignalCursor() {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
     };
-  }, [mouseX, mouseY, visible]);
+  }, [mouseX, mouseY]);
 
   if (!enabled || !visible) return null;
 

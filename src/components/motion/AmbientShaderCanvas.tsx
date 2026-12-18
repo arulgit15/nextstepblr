@@ -88,7 +88,7 @@ export function AmbientShaderCanvas({
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const isDesktopFine = window.matchMedia(
-      "(min-width: 768px) and (pointer: fine)"
+      "(min-width: 1024px) and (pointer: fine)"
     ).matches;
     if (prefersReduced || !isDesktopFine) return;
 
@@ -134,10 +134,9 @@ export function AmbientShaderCanvas({
 
     function resize() {
       if (!canvas || !gl) return;
-      const isMobile = window.innerWidth < 768;
-      const dpr = isMobile ? 0.65 : Math.min(window.devicePixelRatio || 1, 1.25);
-      const w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      const scale = 0.5;
+      const w = Math.max(1, Math.floor(canvas.clientWidth * scale));
+      const h = Math.max(1, Math.floor(canvas.clientHeight * scale));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -214,7 +213,7 @@ export function AmbientShaderCanvas({
     }
 
     function onMove(e: PointerEvent) {
-      if (!wrap) return;
+      if (!isVisible || !wrap) return;
       const rect = wrap.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       mouse.tx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));

@@ -21,62 +21,6 @@ import type {
 } from "@/types/cms";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 
-function FooterHorizontalLogo({ label }: { label: string }) {
-  return (
-    <svg
-      viewBox="0 0 456 54"
-      fill="none"
-      role="img"
-      aria-label={label}
-      className="h-9 w-auto max-w-full sm:h-11 md:h-12"
-    >
-      {/* N */}
-      <path
-        d="M4 48V6H12L34 36V6H42V48H34L12 18V48H4Z"
-        fill="#FFFFFF"
-      />
-      {/* E (C-bracket + red >> fast-forward triangles) */}
-      <path
-        d="M54 14C54 9.58 57.58 6 62 6H92V13.5H62.5V40.5H92V48H62C57.58 48 54 44.42 54 40V14Z"
-        fill="#FFFFFF"
-      />
-      <path d="M65 18L78 27L65 36V18Z" fill="#E00000" />
-      <path d="M77 18L90 27L77 36V18Z" fill="#E00000" />
-      {/* X */}
-      <path
-        d="M100 6H110L121 21L132 6H142L126.5 27L143 48H133L121 32.5L109 48H99L115.5 27L100 6Z"
-        fill="#FFFFFF"
-      />
-      {/* T */}
-      <path
-        d="M148 6H188V13.5H172V48H164V13.5H148V6Z"
-        fill="#FFFFFF"
-      />
-
-      {/* S */}
-      <path
-        d="M214 14C214 9.58 217.58 6 222 6H252V13.5H222.5V23H246C250.42 23 254 26.58 254 31V40C254 44.42 250.42 48 246 48H214V40.5H245.5V30.5H222C217.58 30.5 214 26.92 214 22.5V14Z"
-        fill="#FFFFFF"
-      />
-      {/* T */}
-      <path
-        d="M262 6H302V13.5H286V48H278V13.5H262V6Z"
-        fill="#FFFFFF"
-      />
-      {/* E (Signature red stepped E) */}
-      <path
-        d="M312 14C312 9.58 315.58 6 320 6H342V13.5H320.5V23H348V30.5H320.5V40.5H354V48H320C315.58 48 312 44.42 312 40V14Z"
-        fill="#E00000"
-      />
-      {/* P */}
-      <path
-        d="M364 6H396C400.42 6 404 9.58 404 14V24C404 28.42 400.42 32 396 32H372V48H364V6ZM372 13.5V24.5H395.5V13.5H372Z"
-        fill="#FFFFFF"
-      />
-    </svg>
-  );
-}
-
 function SocialIcon({ platform }: { platform: string }) {
   const key = platform.toLowerCase();
   if (key.includes("insta")) return <Instagram className="h-3.5 w-3.5" />;
@@ -425,7 +369,14 @@ export function Footer({
           />
           <div className="relative z-10 flex items-center justify-center py-6">
             <Link href="/" aria-label={`${config.brand.agencyName} Home`}>
-              <FooterHorizontalLogo label={config.brand.agencyName} />
+              <BrandLogo
+                logoUrl={config.brand.logoUrl}
+                agencyName={config.brand.agencyName}
+                width={220}
+                height={100}
+                surface="dark"
+                className="h-14 w-auto object-contain sm:h-16"
+              />
             </Link>
           </div>
 

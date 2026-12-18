@@ -6,7 +6,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { LegalView } from "@/components/layout/LegalView";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/terms", { title: "Terms & Conditions" });
 }

@@ -96,7 +96,7 @@ body {
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
     0 18px 42px -22px rgba(9, 10, 14, 0.14);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
 }
 
 [data-theme="dark"] .ns-glass {
@@ -121,7 +121,7 @@ body {
     inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
     0 14px 36px -18px rgba(var(--ns-accent-rgb), 0.16),
     0 18px 40px -22px rgba(9, 10, 14, 0.14);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
 }
 
 [data-theme="dark"] .ns-glass-accent {
@@ -149,7 +149,7 @@ body {
     inset 0 1px 0 0 rgba(255, 209, 209, 0.26),
     inset 0 -1px 0 0 rgba(var(--ns-accent-rgb), 0.35),
     0 24px 52px -22px rgba(var(--ns-accent-rgb), 0.36);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(8px);
   color: #ffffff;
 }
 

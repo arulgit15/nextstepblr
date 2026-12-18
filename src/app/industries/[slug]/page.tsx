@@ -10,7 +10,7 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,

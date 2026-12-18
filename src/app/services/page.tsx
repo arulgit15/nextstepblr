@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { ServicesCatalog } from "@/components/services/ServicesCatalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/services", { title: "Services" });

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
   Clapperboard,
@@ -10,7 +11,11 @@ import {
   Target,
 } from "lucide-react";
 import type { HomepageData } from "@/types/cms";
-import { Reveal } from "@/components/motion/MotionPrimitives";
+import {
+  KineticHeadline,
+  NS_EASE,
+  Reveal,
+} from "@/components/motion/MotionPrimitives";
 import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { OrbitalIconCluster } from "@/components/motion/OrbitalIconCluster";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
@@ -46,9 +51,11 @@ export function LaunchTimeline({
               <span className="h-2 w-2 bg-ns-accent" />
               <span>{data.badge}</span>
             </span>
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[var(--ns-text-primary)] sm:text-5xl">
-              {data.headline}
-            </h2>
+            <KineticHeadline
+              text={data.headline}
+              as="h2"
+              className="mt-4 text-3xl font-semibold tracking-[-0.03em] text-[var(--ns-text-primary)] sm:text-5xl"
+            />
             <p className="mt-3.5 max-w-[58ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
               {data.description}
             </p>
@@ -63,81 +70,96 @@ export function LaunchTimeline({
           </Link>
         </Reveal>
 
-        {/* Interactive 2-Column Connected System Stage */}
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+        {/* Sticky Scroll Storytelling: Scrollable Pillars + Sticky Active Stage */}
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7">
             {stages.map((stage, idx) => {
               const Icon = STAGE_ICONS[idx % STAGE_ICONS.length];
               const isSelected = activeIdx === idx;
               return (
-                <TiltSpotlightCard
+                <motion.div
                   key={stage.id}
-                  accentGlow={isSelected || stage.highlight}
-                  className={`flex flex-col justify-between rounded-xl border p-6 transition-colors ${
-                    isSelected
-                      ? "ns-panel-accent"
-                      : "border-[var(--ns-border)] bg-[var(--ns-surface)] hover:border-ns-accent/45"
-                  }`}
+                  onViewportEnter={() => setActiveIdx(idx)}
+                  viewport={{ amount: 0.65 }}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setActiveIdx(idx)}
-                    onMouseEnter={() => setActiveIdx(idx)}
-                    className="flex h-full w-full flex-col justify-between text-left"
+                  <TiltSpotlightCard
+                    accentGlow={isSelected || stage.highlight}
+                    className={`flex h-full flex-col justify-between rounded-xl border p-6 transition-colors ${
+                      isSelected
+                        ? "ns-panel-accent"
+                        : "border-[var(--ns-border)] bg-[var(--ns-surface)] hover:border-ns-accent/45"
+                    }`}
                   >
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`flex h-10 w-10 items-center justify-center border transition ${
-                            isSelected
-                              ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
-                              : "border-[var(--ns-border)] bg-[var(--ns-surface-elevated)] text-ns-accent-soft"
-                          }`}
-                        >
-                          <Icon className="h-4 w-4" />
-                        </span>
-                        <span className="font-mono-tabular text-[11px] font-semibold text-[var(--ns-text-muted)]">
-                          0{idx + 1}
-                        </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveIdx(idx)}
+                      onMouseEnter={() => setActiveIdx(idx)}
+                      className="flex h-full w-full flex-col justify-between text-left"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between">
+                          <span
+                            className={`flex h-10 w-10 items-center justify-center border transition ${
+                              isSelected
+                                ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
+                                : "border-[var(--ns-border)] bg-[var(--ns-surface-elevated)] text-ns-accent-soft"
+                            }`}
+                          >
+                            <Icon className="h-4 w-4" />
+                          </span>
+                          <span className="font-mono-tabular text-[11px] font-semibold text-[var(--ns-text-muted)]">
+                            0{idx + 1}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-4 text-lg font-semibold leading-snug text-[var(--ns-text-primary)]">
+                          {stage.title}
+                        </h3>
+                        <p className="mt-2 text-xs leading-relaxed text-[var(--ns-text-secondary)]">
+                          {stage.caption}
+                        </p>
                       </div>
 
-                      <h3 className="mt-4 text-lg font-semibold leading-snug text-[var(--ns-text-primary)]">
-                        {stage.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[var(--ns-text-secondary)]">
-                        {stage.caption}
-                      </p>
-                    </div>
-
-                    <div className="mt-5 flex items-center gap-2 font-mono-tabular text-[11px] font-semibold text-ns-accent-soft">
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          isSelected ? "bg-ns-accent" : "bg-[var(--ns-border-strong)]"
-                        }`}
-                      />
-                      <span>{stage.highlight ? "Conversion engine" : "Growth pillar"}</span>
-                    </div>
-                  </button>
-                </TiltSpotlightCard>
+                      <div className="mt-5 flex items-center gap-2 font-mono-tabular text-[11px] font-semibold text-ns-accent-soft">
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            isSelected ? "bg-ns-accent" : "bg-[var(--ns-border-strong)]"
+                          }`}
+                        />
+                        <span>{stage.highlight ? "Conversion engine" : "Growth pillar"}</span>
+                      </div>
+                    </button>
+                  </TiltSpotlightCard>
+                </motion.div>
               );
             })}
           </div>
 
-          <div className="flex flex-col justify-between gap-4 lg:col-span-5">
+          <div className="flex flex-col justify-between gap-4 lg:sticky lg:top-28 lg:col-span-5">
             {activeStage && (
               <TiltSpotlightCard accentGlow className="ns-panel-accent rounded-xl p-6">
-                <div className="flex items-center justify-between border-b border-[var(--ns-border)] pb-3.5">
-                  <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
-                    Active Pillar · 0{activeIdx + 1}
-                  </span>
-                  <ActiveIcon className="h-4 w-4 text-ns-accent-soft" />
-                </div>
-                <h3 className="mt-4 text-xl font-semibold text-[var(--ns-text-primary)] sm:text-2xl">
-                  {activeStage.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--ns-text-secondary)]">
-                  {activeStage.caption}
-                </p>
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeStage.id}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.24, ease: NS_EASE }}
+                  >
+                    <div className="flex items-center justify-between border-b border-[var(--ns-border)] pb-3.5">
+                      <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.18em] text-ns-accent-soft">
+                        Active Pillar · 0{activeIdx + 1}
+                      </span>
+                      <ActiveIcon className="h-4 w-4 text-ns-accent-soft" />
+                    </div>
+                    <h3 className="mt-4 text-xl font-semibold text-[var(--ns-text-primary)] sm:text-2xl">
+                      {activeStage.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[var(--ns-text-secondary)]">
+                      {activeStage.caption}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
               </TiltSpotlightCard>
             )}
 

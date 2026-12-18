@@ -6,7 +6,7 @@ import { buildBaseStructuredData, buildPageMetadata, getSiteBaseUrl } from "@/li
 import { PublicShell } from "@/components/layout/PublicShell";
 import { WorkShowcase } from "@/components/work/WorkShowcase";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/work", { title: "Work" });

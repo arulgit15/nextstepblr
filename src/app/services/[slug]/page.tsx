@@ -7,7 +7,7 @@ import { buildBaseStructuredData, buildPageMetadata, getSiteBaseUrl } from "@/li
 import { PublicShell } from "@/components/layout/PublicShell";
 import { ServiceDetailExperience } from "@/components/services/ServiceDetailExperience";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,
