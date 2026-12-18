@@ -64,7 +64,7 @@ export function WhatsAppFloatingWidget({
         }),
       });
       const json = await res.json();
-      if (!res.ok || !json.success) {
+      if (!res.ok || (!json.ok && !json.success)) {
         setError(json.error || "Please check your details and try again.");
         setSubmitting(false);
         return;
