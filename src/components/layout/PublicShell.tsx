@@ -24,13 +24,6 @@ const SignalCursor = dynamic(
   () => import("@/components/motion/SignalCursor").then((m) => m.SignalCursor),
   { ssr: false }
 );
-const FilmGrainOverlay = dynamic(
-  () =>
-    import("@/components/motion/FilmGrainOverlay").then(
-      (m) => m.FilmGrainOverlay
-    ),
-  { ssr: false }
-);
 
 interface ModalCtx {
   openLeadModal: (source?: string) => void;
@@ -233,7 +226,6 @@ export function PublicShell({
         }}
       />
       <SignalCursor />
-      <FilmGrainOverlay />
       <ScrollProgressBar />
       <main className="min-h-screen">
         <PageTransition>{children}</PageTransition>
