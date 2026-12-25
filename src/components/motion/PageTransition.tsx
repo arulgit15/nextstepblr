@@ -7,7 +7,8 @@ import { NS_EASE } from "@/components/motion/MotionPrimitives";
 
 /**
  * Lightweight GPU-composited route enter crossfade.
- * Keeps DOM structure identical across SSR and reduced-motion clients.
+ * Uses opacity-only fade (no persistent transform/will-change-transform) so
+ * position: fixed modals inside pages always center relative to the viewport.
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -16,10 +17,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <motion.div
       key={pathname}
-      initial={prefersReduced ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={prefersReduced ? { duration: 0 } : { duration: 0.34, ease: NS_EASE }}
-      className="will-change-transform"
+      initial={prefersReduced ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={prefersReduced ? { duration: 0 } : { duration: 0.28, ease: NS_EASE }}
     >
       {children}
     </motion.div>

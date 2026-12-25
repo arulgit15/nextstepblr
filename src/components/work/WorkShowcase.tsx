@@ -1,20 +1,15 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowRight,
-  Check,
   ExternalLink,
   Layers,
-  Package,
-  Quote,
-  Target,
-  TrendingUp,
-  Wrench,
+  Play,
   X,
 } from "lucide-react";
 import type { PortfolioCategory, PortfolioProject } from "@/types/cms";
@@ -22,288 +17,544 @@ import { SignalGridBackdrop } from "@/components/cosmic/SignalGridBackdrop";
 import { SectionAtmosphere } from "@/components/cosmic/SectionAtmosphere";
 import { CornerDiagonalHatch } from "@/components/cosmic/CatalogueDecorators";
 import { NS_EASE, Reveal } from "@/components/motion/MotionPrimitives";
-import { TiltSpotlightCard } from "@/components/motion/TiltSpotlightCard";
 import { CosmicCtaSection } from "@/components/home/CosmicCtaSection";
 
-interface CaseStudyNarrative {
-  sector: string;
-  challenge: string;
-  solution: string;
-  fallbackImpact: string;
+type WorkTabId =
+  | "websites"
+  | "reels"
+  | "posters"
+  | "packaging"
+  | "ads";
+
+interface DeckSlide {
+  image: string;
+  label: string;
+  caption?: string;
+  labelImage?: string;
 }
 
-const PROJECT_CASE_DETAILS: Record<string, CaseStudyNarrative> = {
-  "velaash-ecommerce": {
-    sector: "D2C E-Commerce",
-    challenge:
-      "Unify two distinct product lines — contemporary men's & women's apparel alongside traditional pooja and brass essentials — in one fast, trustworthy mobile storefront.",
-    solution:
-      "Engineered a clean e-commerce storefront with structured collection navigation, scannable product cards, and SEO-ready category architecture.",
-    fallbackImpact:
-      "Mobile-first D2C storefront uniting apparel & traditional pooja essentials",
+interface AccordionProject {
+  id: string;
+  num: string;
+  spineLabel: string;
+  title: string;
+  client: string;
+  quoteOrSummary: string;
+  authorInitial: string;
+  authorName: string;
+  authorRole: string;
+  whatWeDid: string[];
+  liveUrl?: string;
+  spineGradient: string;
+  kind: "website" | "reel" | "gallery" | "packaging";
+  videoUrl?: string;
+  posterUrl?: string;
+  slides: DeckSlide[];
+}
+
+const WORK_TABS: { id: WorkTabId; label: string }[] = [
+  { id: "websites", label: "Websites" },
+  { id: "reels", label: "Reels & Video" },
+  { id: "posters", label: "Posters & Creatives" },
+  { id: "packaging", label: "Packaging" },
+  { id: "ads", label: "Paid Ads Proof" },
+];
+
+const FALLBACK_WEBSITES: AccordionProject[] = [
+  {
+    id: "web-7miles",
+    num: "01",
+    spineLabel: "Project 7MILES",
+    title: "D2C Skincare Storefront",
+    client: "7MILES",
+    quoteOrSummary:
+      "Full D2C e-commerce experience for 7MILES Namakkal — pairing clean botanical storytelling with fast mobile product discovery and direct checkout.",
+    authorInitial: "7",
+    authorName: "7MILES Team",
+    authorRole: "Skincare & Cosmetics · Namakkal",
+    whatWeDid: ["D2C E-Commerce", "Product Visuals", "Conversion UX"],
+    liveUrl: "https://www.7miles.co.in/",
+    spineGradient: "from-[#17060A] via-[#0B0709] to-[#060608]",
+    kind: "website",
+    slides: [
+      { image: "/images/client-7miles-web.webp", label: "7miles.co.in Storefront" },
+    ],
   },
-  "your-choice-properties": {
-    sector: "Real Estate",
-    challenge:
-      "Present multiple DTCP-approved residential plots, gated communities, and custom villas across Namakkal and Paramathi Velur so buyers can compare options quickly.",
-    solution:
-      "Designed a high-trust real estate portal with clear project cards, local SEO foundations, and friction-free buyer enquiry flows.",
-    fallbackImpact:
-      "DTCP layout showcase & direct buyer enquiry funnel across Namakkal",
+  {
+    id: "web-velaash",
+    num: "02",
+    spineLabel: "Project Velaash",
+    title: "Apparel & Pooja E-Commerce",
+    client: "Velaash",
+    quoteOrSummary:
+      "Mobile-first shopping storefront uniting contemporary men's & women's clothing alongside traditional pooja and brass essentials in one clear catalog.",
+    authorInitial: "V",
+    authorName: "Velaash",
+    authorRole: "D2C E-Commerce · velaash.in",
+    whatWeDid: ["Website Design", "Storefront UI", "SEO Structure"],
+    liveUrl: "https://velaash.in/",
+    spineGradient: "from-[#1C070B] via-[#0D0709] to-[#060608]",
+    kind: "website",
+    slides: [
+      { image: "/images/client-velaash.webp", label: "velaash.in Storefront" },
+    ],
   },
-};
+  {
+    id: "web-yourchoice",
+    num: "03",
+    spineLabel: "Project Your Choice",
+    title: "Real Estate & Plot Portal",
+    client: "Your Choice Properties",
+    quoteOrSummary:
+      "Structured property portal showcasing DTCP-approved residential plots, gated layouts, and custom villas across Namakkal with direct buyer enquiry flows.",
+    authorInitial: "Y",
+    authorName: "Your Choice Properties",
+    authorRole: "Real Estate · Namakkal",
+    whatWeDid: ["Property Portal", "Local SEO", "Lead Capture"],
+    liveUrl: "https://yourchoiceproperties.in/",
+    spineGradient: "from-[#140609] via-[#0A0709] to-[#060608]",
+    kind: "website",
+    slides: [
+      { image: "/images/client-yourchoice.webp", label: "yourchoiceproperties.in" },
+    ],
+  },
+];
+
+const REELS_PROJECTS: AccordionProject[] = [
+  {
+    id: "reel-krishna-vilas",
+    num: "01",
+    spineLabel: "Hotel Sri Krishna Vilas",
+    title: "People & Brand Culture Reel",
+    client: "Hotel Sri Krishna Vilas",
+    quoteOrSummary:
+      "Celebrating the hospitality team behind every plate — filmed, paced, and edited for Instagram Reels to build human trust.",
+    authorInitial: "K",
+    authorName: "Hotel Sri Krishna Vilas",
+    authorRole: "Hospitality · Veg Restaurant",
+    whatWeDid: ["Reel Direction", "Cinematography", "Sound & Edit"],
+    spineGradient: "from-[#160609] via-[#0B0709] to-[#060608]",
+    kind: "reel",
+    videoUrl: "/videos/work/krishna-vilas-reel.mp4",
+    posterUrl: "/videos/work/krishna-vilas-poster.webp",
+    slides: [
+      { image: "/videos/work/krishna-vilas-poster.webp", label: "Krishna Vilas Reel" },
+    ],
+  },
+  {
+    id: "reel-culinary-spices",
+    num: "02",
+    spineLabel: "Culinary Spice Craft",
+    title: "Sensory Kitchen Storytelling",
+    client: "Hospitality Production",
+    quoteOrSummary:
+      "Close-up macro pacing capturing the crackle of fresh spices and rich culinary aroma in every frame.",
+    authorInitial: "C",
+    authorName: "F&B Production",
+    authorRole: "Sensory Food Reel · 9:16",
+    whatWeDid: ["Food Videography", "Macro Pacing", "Color Grade"],
+    spineGradient: "from-[#1C070B] via-[#0D0709] to-[#060608]",
+    kind: "reel",
+    videoUrl: "/videos/work/culinary-spices-reel.mp4",
+    posterUrl: "/videos/work/culinary-spices-poster.webp",
+    slides: [
+      { image: "/videos/work/culinary-spices-poster.webp", label: "Spice Craft Reel" },
+    ],
+  },
+  {
+    id: "reel-saffron-cj",
+    num: "03",
+    spineLabel: "Saffron · CJ Pallazzio",
+    title: "Kitchen Craft & Quality Reel",
+    client: "Saffron Restaurant · CJ Pallazzio",
+    quoteOrSummary:
+      "Highlighting fresh ingredient selection, prep discipline, and kitchen hygiene standards in crisp vertical 9:16 storytelling.",
+    authorInitial: "S",
+    authorName: "Saffron · CJ Pallazzio",
+    authorRole: "Fine Dining · Hospitality",
+    whatWeDid: ["Brand Storytelling", "Kitchen Shoot", "Vertical Edit"],
+    spineGradient: "from-[#140609] via-[#0A0709] to-[#060608]",
+    kind: "reel",
+    videoUrl: "/videos/work/saffron-cj-reel.mp4",
+    posterUrl: "/videos/work/saffron-cj-poster.webp",
+    slides: [
+      { image: "/videos/work/saffron-cj-poster.webp", label: "Saffron CJ Reel" },
+    ],
+  },
+];
+
+const POSTER_PROJECTS: AccordionProject[] = [
+  {
+    id: "posters-7miles",
+    num: "01",
+    spineLabel: "7MILES Campaigns",
+    title: "D2C Skincare Poster Series",
+    client: "7MILES",
+    quoteOrSummary:
+      "High-impact social & launch creatives spanning Protein Shampoo spotlight concepts, Amla Powder storytelling, and festive Janmashtami visuals.",
+    authorInitial: "7",
+    authorName: "7MILES",
+    authorRole: "5 Campaign Posters · Social & Ads",
+    whatWeDid: ["Concept Art", "Ad Creatives", "Festive Campaigns"],
+    liveUrl: "https://www.7miles.co.in/",
+    spineGradient: "from-[#1A070B] via-[#0C0709] to-[#060608]",
+    kind: "gallery",
+    slides: [
+      { image: "/images/work/posters/7miles-wanted.webp", label: "Most Wanted Shampoo" },
+      { image: "/images/work/posters/7miles-parachute.webp", label: "Time to Lift It Up" },
+      { image: "/images/work/posters/7miles-dandruff.webp", label: "Anti-Dandruff Teaser" },
+      { image: "/images/work/posters/7miles-amla.webp", label: "Green Goodness Amla" },
+      { image: "/images/work/posters/7miles-janmashtami.webp", label: "Janmashtami Festive" },
+    ],
+  },
+  {
+    id: "posters-agniva",
+    num: "02",
+    spineLabel: "Agniva Kitchen",
+    title: "Regional & Trend Food Posters",
+    client: "Agniva",
+    quoteOrSummary:
+      "From authentic banana-leaf storytelling and regional Kannada copywriting to pop-culture GTA trendjacking creatives built to drive direct WhatsApp orders.",
+    authorInitial: "A",
+    authorName: "Agniva",
+    authorRole: "3 Brand Posters · Bengaluru",
+    whatWeDid: ["Food Art Direction", "Kannada Copy", "Trend Creatives"],
+    spineGradient: "from-[#140609] via-[#0A0709] to-[#060608]",
+    kind: "gallery",
+    slides: [
+      { image: "/images/work/posters/agniva-flavours.webp", label: "Authentic Flavours" },
+      { image: "/images/work/posters/agniva-biryani.webp", label: "Kannada Biryani Tiffin" },
+      { image: "/images/work/posters/agniva-gta.webp", label: "GTA Tasted Agnivaa" },
+    ],
+  },
+  {
+    id: "posters-cibo",
+    num: "03",
+    spineLabel: "Cibo Fine Dining",
+    title: "Fine Dining Menu Creatives",
+    client: "Cibo",
+    quoteOrSummary:
+      "Moody emerald-and-gold culinary posters crafted for Cibo's signature tacos and kebabs to elevate dining perception on Instagram.",
+    authorInitial: "C",
+    authorName: "Cibo",
+    authorRole: "2 Menu Posters · Fine Dining",
+    whatWeDid: ["Menu Spotlight", "Visual Direction", "Social Design"],
+    spineGradient: "from-[#1E080C] via-[#0D0709] to-[#060608]",
+    kind: "gallery",
+    slides: [
+      { image: "/images/work/posters/cibo-tacos.webp", label: "Every Bite Tacos" },
+      { image: "/images/work/posters/cibo-kebab.webp", label: "Cheesy Chicken Kebab" },
+    ],
+  },
+  {
+    id: "posters-stryk",
+    num: "04",
+    spineLabel: "STRYK Apparel",
+    title: "Streetwear Editorial Posters",
+    client: "STRYK",
+    quoteOrSummary:
+      "Bold surrealist apparel key visuals — turning oversized tees into thumb-stopping lifestyle narratives for Gen-Z streetwear drops.",
+    authorInitial: "S",
+    authorName: "STRYK",
+    authorRole: "2 Apparel Posters · Streetwear",
+    whatWeDid: ["Apparel Key Visuals", "Photo Manipulation", "Drop Creatives"],
+    spineGradient: "from-[#120608] via-[#090708] to-[#060608]",
+    kind: "gallery",
+    slides: [
+      { image: "/images/work/posters/stryk-iconic.webp", label: "Iconic Mode" },
+      { image: "/images/work/posters/stryk-beyond.webp", label: "Beyond Limits" },
+    ],
+  },
+];
+
+const PACKAGING_PROJECTS: AccordionProject[] = [
+  {
+    id: "pack-7miles-skincare",
+    num: "01",
+    spineLabel: "7MILES Skincare Jars",
+    title: "Skincare & Serum Packaging",
+    client: "7MILES™",
+    quoteOrSummary:
+      "Unified jar, dropper, and pouch architecture across Red Sandal Clay, Kojic Acid Serum, Nila Powder, and Coffee Lip Scrub — balancing ingredient clarity with shelf appeal.",
+    authorInitial: "7",
+    authorName: "7MILES™",
+    authorRole: "D2C Packaging System · 7 SKUs",
+    whatWeDid: ["Label Architecture", "Print Dielines", "3D Product Visuals"],
+    liveUrl: "https://www.7miles.co.in/",
+    spineGradient: "from-[#1B070B] via-[#0C0709] to-[#060608]",
+    kind: "packaging",
+    slides: [
+      {
+        image: "/images/work/7miles/red-sandal-clay.webp",
+        label: "01 · Red Sandal Clay",
+        labelImage: "/images/work/7miles/labels/red-sandal-clay-label.jpg",
+      },
+      {
+        image: "/images/work/7miles/kojic-serum.webp",
+        label: "02 · Kojic Acid Serum",
+        labelImage: "/images/work/7miles/labels/kojic-serum-label.jpg",
+      },
+      {
+        image: "/images/work/7miles/nila-powder.webp",
+        label: "03 · Nila Powder",
+        labelImage: "/images/work/7miles/labels/nila-powder-label.jpg",
+      },
+      {
+        image: "/images/work/7miles/coffee-scrub.webp",
+        label: "04 · Coffee Lip Scrub",
+      },
+    ],
+  },
+  {
+    id: "pack-7miles-haircare",
+    num: "02",
+    spineLabel: "7MILES Haircare",
+    title: "Haircare Bottles & Kraft Pouch",
+    client: "7MILES™",
+    quoteOrSummary:
+      "Print-ready cylindrical bottle & kraft pouch labels for Herbal Hair Dye, Anti-Dandruff Shampoo, and Shikakai Arapu Cleanser — flip any SKU to inspect its flat wrap label.",
+    authorInitial: "H",
+    authorName: "7MILES™ Haircare",
+    authorRole: "Bottles, Pouches & Wrap Labels",
+    whatWeDid: ["Kraft Pouch Design", "Bottle Labels", "Ingredient Hierarchy"],
+    liveUrl: "https://www.7miles.co.in/",
+    spineGradient: "from-[#140609] via-[#0A0709] to-[#060608]",
+    kind: "packaging",
+    slides: [
+      {
+        image: "/images/work/7miles/herbal-hair-dye.webp",
+        label: "Herbal Hair Dye",
+        labelImage: "/images/work/7miles/labels/hair-dye-label.jpg",
+      },
+      {
+        image: "/images/work/7miles/anti-dandruff-shampoo.webp",
+        label: "Anti-Dandruff Shampoo",
+      },
+      {
+        image: "/images/work/7miles/shikakai-cleanser.webp",
+        label: "Shikakai Arapu",
+        labelImage: "/images/work/7miles/labels/shikakai-cleanser-label.jpg",
+      },
+    ],
+  },
+];
+
+const ADS_PROJECTS: AccordionProject[] = [
+  {
+    id: "ads-re-rev",
+    num: "01",
+    spineLabel: "Real Estate ₹6L Rev",
+    title: "₹12k Ad Spend → ₹6,00,000 Revenue",
+    client: "Namakkal Real Estate",
+    quoteOrSummary:
+      "Spent ₹12,000 (incl. GST) on Meta Ads and generated ~150 qualified property leads at ₹15–₹53 CPL, driving ₹6,00,000 in revenue.",
+    authorInitial: "R",
+    authorName: "Real Estate · Namakkal",
+    authorRole: "50x Ad-Spend Return",
+    whatWeDid: ["Meta Lead Ads", "Geo-Targeting", "Creative Testing"],
+    spineGradient: "from-[#1C070B] via-[#0C0709] to-[#060608]",
+    kind: "gallery",
+    slides: [
+      { image: "/images/work/ads-real-estate-revenue.jpg", label: "Ads Manager Proof" },
+    ],
+  },
+  {
+    id: "ads-re-cpl",
+    num: "02",
+    spineLabel: "Real Estate < ₹10 CPL",
+    title: "300+ Leads Under ₹10 CPL in 20 Days",
+    client: "Namakkal Real Estate",
+    quoteOrSummary:
+      "Cut Cost Per Lead from ₹35–₹45 down below ₹10, generating 300+ quality leads in 20 days and helping secure 4 bookings valued at ₹40L each.",
+    authorInitial: "4",
+    authorName: "4 × ₹40L Bookings",
+    authorRole: "Sub-₹10 CPL Optimization",
+    whatWeDid: ["Funnel Restructuring", "Hook Optimization", "Lead Qualification"],
+    spineGradient: "from-[#150609] via-[#0A0709] to-[#060608]",
+    kind: "gallery",
+    slides: [
+      { image: "/images/work/ads-real-estate-cpl.jpg", label: "CPL Reduction Proof" },
+    ],
+  },
+  {
+    id: "ads-drone",
+    num: "03",
+    spineLabel: "Drone Licensing 1,400 Leads",
+    title: "1,400 Leads & ₹4.4L Revenue",
+    client: "Drone Licensing · Namakkal",
+    quoteOrSummary:
+      "Scaled high-intent enquiries from ₹5 minimum CPL across ₹63,000 ad spend, delivering ~1,400 leads and ₹4,40,000 in revenue.",
+    authorInitial: "D",
+    authorName: "Drone Licensing",
+    authorRole: "1,400 Leads Generated",
+    whatWeDid: ["Lead Gen Scaling", "Audience Segmentation", "Ad Copy"],
+    spineGradient: "from-[#1E080C] via-[#0D0709] to-[#060608]",
+    kind: "gallery",
+    slides: [
+      { image: "/images/work/ads-drone-namakkal.jpg", label: "Drone Campaign Proof" },
+    ],
+  },
+  {
+    id: "ads-store",
+    num: "04",
+    spineLabel: "Store Promo 343 Chats",
+    title: "343 Conversations at ₹20.34 Avg Cost",
+    client: "Retail Store Promotion",
+    quoteOrSummary:
+      "49,575 reach and 343 direct messaging conversations from just ₹6,976.55 ad spend — lowest cost ₹13.57 per conversation.",
+    authorInitial: "S",
+    authorName: "Store Promotion",
+    authorRole: "₹13.57 Lowest Cost/Chat",
+    whatWeDid: ["WhatsApp/IG Ads", "Store Footfall", "Message Funnels"],
+    spineGradient: "from-[#120608] via-[#090708] to-[#060608]",
+    kind: "gallery",
+    slides: [
+      { image: "/images/work/ads-store-promo.jpg", label: "Messaging Ad Proof" },
+    ],
+  },
+];
 
 const DELIVERY_STEPS = [
   {
     step: "01",
-    title: "Discovery & Architecture",
-    desc: "We audit your audience, user journey, and conversion bottlenecks before writing a line of code.",
+    title: "Audit & Positioning",
+    desc: "We inspect your current conversion flow, competitors, and buyer triggers before designing a single pixel.",
   },
   {
     step: "02",
-    title: "Custom Design & Build",
-    desc: "Bespoke UI, fast full-stack engineering, and mobile-first responsiveness tailored to your brand.",
+    title: "Build & Ship Fast",
+    desc: "Websites, reels, posters, and packaging built together by one integrated team — zero agency handoff lag.",
   },
   {
     step: "03",
-    title: "Launch & Growth Support",
-    desc: "Technical SEO, analytics tracking, and ongoing creative or performance retainers to scale results.",
-  },
-];
-
-interface AdCampaignResult {
-  id: string;
-  num: string;
-  sector: string;
-  location: string;
-  title: string;
-  heroMetric: string;
-  heroSub: string;
-  summary: string;
-  metrics: { label: string; value: string }[];
-  image: string;
-  imageAlt: string;
-}
-
-const AD_CAMPAIGN_RESULTS: AdCampaignResult[] = [
-  {
-    id: "ad-real-estate-revenue",
-    num: "01",
-    sector: "Real Estate",
-    location: "Namakkal",
-    title: "Real Estate · Lead & Revenue ROI",
-    heroMetric: "₹6,00,000",
-    heroSub: "Approx. Revenue on ₹12,000 Ad Spend",
-    summary:
-      "Namakkal real estate Meta lead generation: ₹12,000 spend (incl. GST), ~150 leads, CPL ₹15–₹53, ~₹6,00,000 revenue.",
-    metrics: [
-      { label: "Ad Spend (incl. GST)", value: "₹12,000" },
-      { label: "Leads", value: "~150 Leads" },
-      { label: "CPL Range", value: "₹15 – ₹53" },
-      { label: "Revenue", value: "₹6,00,000" },
-    ],
-    image: "/images/work/ads-real-estate-revenue.jpg",
-    imageAlt: "Meta Ads Manager report showing Namakkal real estate lead campaigns",
-  },
-  {
-    id: "ad-real-estate-cpl",
-    num: "02",
-    sector: "Real Estate Scale",
-    location: "Namakkal",
-    title: "Real Estate · CPL Drop & Bookings",
-    heroMetric: "4 × ₹40L",
-    heroSub: "Bookings Secured · CPL Below ₹10",
-    summary:
-      "Reduced CPL from ₹35–₹45 to under ₹10, generating 300+ quality leads in 20 days and 4 bookings at ₹40 lakhs each.",
-    metrics: [
-      { label: "CPL Drop", value: "₹35–45 → < ₹10" },
-      { label: "Volume", value: "300+ (20 Days)" },
-      { label: "Lead Quality", value: "High Intent" },
-      { label: "Bookings", value: "4 × ₹40 Lakhs" },
-    ],
-    image: "/images/work/ads-real-estate-cpl.jpg",
-    imageAlt: "Meta Ads Manager report showing CPL reduced to ₹10.21 on real estate campaigns",
-  },
-  {
-    id: "ad-drone-namakkal",
-    num: "03",
-    sector: "Drone Licensing",
-    location: "Namakkal",
-    title: "Drone Service · High-Volume Leads",
-    heroMetric: "~1,400",
-    heroSub: "Leads Generated · ₹4,40,000 Revenue",
-    summary:
-      "Namakkal drone licensing service: ₹63,000 spend (incl. GST), ~1,400 leads, CPL ₹5–₹150, ~₹4,40,000 revenue.",
-    metrics: [
-      { label: "Ad Spend (incl. GST)", value: "₹63,000" },
-      { label: "Leads", value: "~1,400 Leads" },
-      { label: "CPL Range", value: "₹5 – ₹150" },
-      { label: "Revenue", value: "₹4,40,000" },
-    ],
-    image: "/images/work/ads-drone-namakkal.jpg",
-    imageAlt: "Meta Ads Manager report showing drone licensing campaign spend and reach",
-  },
-  {
-    id: "ad-messaging-store",
-    num: "04",
-    sector: "Store Messaging Ads",
-    location: "Meta Engagement",
-    title: "Store Ads · Messaging Scale",
-    heroMetric: "343",
-    heroSub: "Conversations · ₹6,976.55 Total Spend",
-    summary:
-      "Message Ad 3: 72 @ ₹13.57 (lowest). Store Promo 2: 147 @ ₹20.41 (highest). Store Promo: 49,575 reach (124 conv). Avg: ₹20.34.",
-    metrics: [
-      { label: "Message Ad 3", value: "72 @ ₹13.57" },
-      { label: "Store Promo 2", value: "147 @ ₹20.41" },
-      { label: "Top Reach", value: "49,575 (124)" },
-      { label: "Avg Cost / Conv", value: "₹20.34" },
-    ],
-    image: "/images/work/ads-messaging-store.jpg",
-    imageAlt: "Meta Ads Manager report showing 343 messaging conversations across 4 campaigns",
-  },
-];
-
-interface PackagingSku {
-  id: string;
-  num: string;
-  name: string;
-  format: string;
-  formula: string;
-  image: string;
-  labelImage?: string;
-}
-
-const SEVEN_MILES_SKUS: PackagingSku[] = [
-  {
-    id: "sku-clay",
-    num: "01",
-    name: "Red Sandal Clay",
-    format: "Mask Jar",
-    formula: "Niacinamide & French Red Clay",
-    image: "/images/work/7miles/red-sandal-clay.webp",
-    labelImage: "/images/work/7miles/labels/red-sandal-clay-label.jpg",
-  },
-  {
-    id: "sku-serum",
-    num: "02",
-    name: "Kojic Acid Serum",
-    format: "30ml Dropper",
-    formula: "Alpha Arbutin & L-Glutathione",
-    image: "/images/work/7miles/kojic-serum.webp",
-    labelImage: "/images/work/7miles/labels/kojic-serum-label.jpg",
-  },
-  {
-    id: "sku-nila",
-    num: "03",
-    name: "Nila Powder",
-    format: "Glow Mask Jar",
-    formula: "Niacinamide & Alpha Arbutin",
-    image: "/images/work/7miles/nila-powder.webp",
-    labelImage: "/images/work/7miles/labels/nila-powder-label.jpg",
-  },
-  {
-    id: "sku-hairdye",
-    num: "04",
-    name: "Herbal Hair Dye",
-    format: "100g Kraft Pouch",
-    formula: "Henna, Indigo & Pure Botanicals",
-    image: "/images/work/7miles/hair-dye.webp",
-    labelImage: "/images/work/7miles/labels/hair-dye-label.jpg",
-  },
-  {
-    id: "sku-shampoo",
-    num: "05",
-    name: "Anti-Dandruff Shampoo",
-    format: "200ml Bottle",
-    formula: "Green Tea, Bhringaraj & Neem",
-    image: "/images/work/7miles/shampoo.webp",
-  },
-  {
-    id: "sku-coffee",
-    num: "06",
-    name: "Coffee Lip Scrub",
-    format: "Lip Scrub Jar",
-    formula: "Exfoliating Roasted Coffee",
-    image: "/images/work/7miles/coffee-scrub.webp",
-  },
-  {
-    id: "sku-shikakai",
-    num: "07",
-    name: "Shikakai Arapu",
-    format: "200ml Cleanser",
-    formula: "100% Plant-Based Hair Formula",
-    image: "/images/work/7miles/shikakai-cleanser.webp",
-    labelImage: "/images/work/7miles/labels/shikakai-cleanser-label.jpg",
+    title: "Measure & Scale",
+    desc: "Every launch is wired to real enquiries, CPL tracking, and conversion analytics so winners scale immediately.",
   },
 ];
 
 export function WorkShowcase({
-  categories,
   projects,
 }: {
   categories: PortfolioCategory[];
   projects: PortfolioProject[];
 }) {
-  const clientLogos = useMemo(
-    () => Array.from(new Set(projects.map((p) => p.clientName).filter(Boolean))),
-    [projects]
-  );
-  const visibleCategories = useMemo(
-    () =>
-      categories.filter((c) => projects.some((p) => p.categoryId === c.id)),
-    [categories, projects]
-  );
-  const [selectedCat, setSelectedCat] = useState<string>("all");
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [zoomProof, setZoomProof] = useState<AdCampaignResult | null>(null);
-  const [activeSkuIdx, setActiveSkuIdx] = useState(0);
-  const [pedestalView, setPedestalView] = useState<"product" | "label">("product");
-  const [zoomLabel, setZoomLabel] = useState<PackagingSku | null>(null);
-  const [skuPaused, setSkuPaused] = useState(false);
-  const prefersReduced = useReducedMotion();
+  const [activeTab, setActiveTab] = useState<WorkTabId>("websites");
+  const [activeSpineIdx, setActiveSpineIdx] = useState(0);
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [packagingView, setPackagingView] = useState<"product" | "label">("product");
+  const [modalProject, setModalProject] = useState<AccordionProject | null>(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (prefersReduced || skuPaused || pedestalView === "label") return;
-    const t = window.setInterval(() => {
-      setActiveSkuIdx((prev) => (prev + 1) % SEVEN_MILES_SKUS.length);
-    }, 3500);
-    return () => window.clearInterval(t);
-  }, [prefersReduced, skuPaused, pedestalView]);
+    setMounted(true);
+  }, []);
 
-  const activeSku = SEVEN_MILES_SKUS[activeSkuIdx];
-  const showingLabel = pedestalView === "label" && Boolean(activeSku.labelImage);
+  useEffect(() => {
+    if (!modalProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalProject(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [modalProject]);
 
-  const filtered = useMemo(() => {
-    if (selectedCat === "all") return projects;
-    return projects.filter((p) => p.categoryId === selectedCat);
-  }, [projects, selectedCat]);
+  // Merge CMS websites with 7MILES website so 7miles.co.in is always featured
+  const websiteProjects: AccordionProject[] = useMemo(() => {
+    const has7Miles = projects.some((p) =>
+      (p.liveUrl || "").includes("7miles.co.in") || p.slug.includes("7miles")
+    );
+    const mapped: AccordionProject[] = projects.map((p, idx) => ({
+      id: p.id,
+      num: `0${idx + 1}`,
+      spineLabel: `Project ${p.clientName || p.title}`,
+      title: p.title,
+      client: p.clientName || p.title,
+      quoteOrSummary: p.summary || p.metricsHighlight || "",
+      authorInitial: (p.clientName || p.title || "N").slice(0, 1).toUpperCase(),
+      authorName: p.clientName || p.title,
+      authorRole: p.metricsHighlight || "Live Website Build",
+      whatWeDid: p.deliverables.slice(0, 3),
+      liveUrl: p.liveUrl || undefined,
+      spineGradient:
+        idx % 3 === 0
+          ? "from-[#1A070B] via-[#0C0709] to-[#060608]"
+          : idx % 3 === 1
+            ? "from-[#140609] via-[#0A0709] to-[#060608]"
+            : "from-[#1F080C] via-[#0D0709] to-[#060608]",
+      kind: "website",
+      slides: (p.images.length > 0 ? p.images : ["/images/client-velaash.webp"]).map(
+        (img, i) => ({
+          image: img,
+          label: `${p.title} Screen ${i + 1}`,
+        })
+      ),
+    }));
 
-  const safeIndex = activeIndex >= filtered.length ? 0 : activeIndex;
-  const activeProject = filtered[safeIndex];
-  const activeNarrative = activeProject
-    ? PROJECT_CASE_DETAILS[activeProject.slug]
-    : undefined;
+    if (!has7Miles) {
+      const sevenMiles = FALLBACK_WEBSITES[0];
+      return [
+        sevenMiles,
+        ...mapped.map((m, i) => ({ ...m, num: `0${i + 2}` })),
+      ];
+    }
+    return mapped.length > 0 ? mapped : FALLBACK_WEBSITES;
+  }, [projects]);
 
-  function selectCategory(catId: string) {
-    setSelectedCat(catId);
-    setDirection(1);
-    setActiveIndex(0);
-    setSlideIndex(0);
+  const deckItems: AccordionProject[] = useMemo(() => {
+    switch (activeTab) {
+      case "websites":
+        return websiteProjects;
+      case "reels":
+        return REELS_PROJECTS;
+      case "posters":
+        return POSTER_PROJECTS;
+      case "packaging":
+        return PACKAGING_PROJECTS;
+      case "ads":
+        return ADS_PROJECTS;
+    }
+  }, [activeTab, websiteProjects]);
+
+  const safeSpineIdx = activeSpineIdx >= deckItems.length ? 0 : activeSpineIdx;
+  const activeItem = deckItems[safeSpineIdx] || deckItems[0];
+  const safeSlideIdx =
+    activeItem && slideIdx >= activeItem.slides.length ? 0 : slideIdx;
+  const currentSlide = activeItem?.slides[safeSlideIdx];
+  const hasLabel = Boolean(currentSlide?.labelImage);
+  const effectiveView = hasLabel ? packagingView : "product";
+  const displayedSlideImage =
+    effectiveView === "label" && currentSlide?.labelImage
+      ? currentSlide.labelImage
+      : currentSlide?.image;
+
+  function handleTabChange(tab: WorkTabId) {
+    setActiveTab(tab);
+    setActiveSpineIdx(0);
+    setSlideIdx(0);
+    setPackagingView("product");
   }
 
-  function stepProject(delta: number) {
-    if (filtered.length === 0) return;
-    setDirection(delta >= 0 ? 1 : -1);
-    setSlideIndex(0);
-    setActiveIndex((prev) => (prev + delta + filtered.length) % filtered.length);
+  function handleSelectSpine(idx: number) {
+    setActiveSpineIdx(idx);
+    setSlideIdx(0);
+    setPackagingView("product");
+  }
+
+  function handleSelectSlide(idx: number) {
+    setSlideIdx(idx);
+    if (!activeItem?.slides[idx]?.labelImage) {
+      setPackagingView("product");
+    }
   }
 
   return (
     <div className="bg-[var(--ns-bg)]">
-      {/* PDF Page 14 Portfolio Showcase Hero + Mascot Squad */}
+      {/* Compact Editorial Hero */}
       <section className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] px-4 pt-24 pb-10 sm:px-8 lg:pt-28 lg:pb-12">
         <SignalGridBackdrop variant="grid" perspectiveFloor cornerHatch />
         <CornerDiagonalHatch position="bottom-left" className="opacity-55" />
@@ -313,31 +564,30 @@ export function WorkShowcase({
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-2 border border-ns-accent/45 bg-[#090A0E] px-3.5 py-1 font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.24em] text-[#FF858D]">
                 <span className="h-2 w-2 bg-ns-accent" />
-                <span>Our Portfolio · Recent Client Work</span>
+                <span>Our Portfolio · Selected Brand Work</span>
               </span>
-              <h1 className="mt-4 text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-[var(--ns-text-primary)] sm:text-6xl lg:text-[4.35rem]">
-                Live websites and platforms{" "}
+              <h1 className="mt-4 text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-[var(--ns-text-primary)] sm:text-6xl lg:text-[4.15rem]">
+                See the work.{" "}
                 <span className="font-editorial font-normal italic text-ns-accent-soft">
-                  built for real businesses
+                  Built to get brands chosen.
                 </span>
               </h1>
               <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[var(--ns-text-secondary)] sm:text-base">
-                Explore live client launches across e-commerce, real estate, D2C
-                packaging, and performance marketing engineered by NextStep.
+                Explore live D2C websites, brand reels, campaign posters, 7-SKU packaging systems, and verified Meta Ads results engineered by NextStep.
               </p>
               <a
-                href="#case-studies"
+                href="#work-deck"
                 className="mt-7 inline-flex h-11 items-center gap-2 rounded-lg border border-ns-accent bg-ns-accent px-6 text-xs font-semibold uppercase tracking-[0.08em] text-ns-accent-ink transition hover:border-white hover:bg-white hover:text-[#090A0E]"
               >
-                <span>Browse client launches</span>
+                <span>Explore the work deck</span>
                 <ArrowDown className="h-3.5 w-3.5" />
               </a>
             </div>
             <div className="relative lg:col-span-5">
-              <div className="relative mx-auto flex max-w-[440px] flex-col items-center justify-end">
+              <div className="relative mx-auto flex max-w-[420px] flex-col items-center justify-end">
                 <div
                   aria-hidden="true"
-                  className="font-display-pdf pointer-events-none select-none text-center text-[4.5rem] leading-none tracking-[0.16em] text-[var(--ns-text-primary)]/16 sm:text-[6.25rem]"
+                  className="font-display-pdf pointer-events-none select-none text-center text-[4.5rem] leading-none tracking-[0.16em] text-[var(--ns-text-primary)]/16 sm:text-[6rem]"
                 >
                   PORTFOLIO
                 </div>
@@ -348,886 +598,574 @@ export function WorkShowcase({
                   height={1078}
                   decoding="async"
                   fetchPriority="high"
-                  className="relative z-10 -mt-10 h-auto w-[78%] max-w-[330px] object-contain drop-shadow-[0_24px_40px_rgba(189,22,34,0.34)] sm:-mt-14"
+                  className="relative z-10 -mt-10 h-auto w-[76%] max-w-[320px] object-contain drop-shadow-[0_24px_40px_rgba(189,22,34,0.34)] sm:-mt-14"
                 />
               </div>
             </div>
           </div>
-
-          {clientLogos.length > 0 && (
-            <div className="mt-9 border-t border-[var(--ns-border)] pt-5">
-              <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
-                <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-[var(--ns-text-muted)]">
-                  Partner brands:
-                </span>
-                {clientLogos.map((logo) => (
-                  <span
-                    key={logo}
-                    className="text-xs font-semibold uppercase tracking-wider text-[var(--ns-text-secondary)] transition hover:text-ns-accent-soft"
-                  >
-                    {logo}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
-      {/* All Launches Overview + Deep-Dive Case Study Stage */}
+      {/* Signature Interactive Horizontal Expanding Accordion Deck (Single-Screen Fitted) */}
       <section
-        id="case-studies"
-        className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-4 py-16 sm:px-8 sm:py-24"
+        id="work-deck"
+        className="relative scroll-mt-16 overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-4 py-8 sm:px-8 lg:flex lg:min-h-[calc(100svh-64px)] lg:flex-col lg:justify-center lg:py-9"
       >
         <SectionAtmosphere texture="carbon" glow="top-right" horizonTop intensity="medium" />
-        <div className="relative z-10 mx-auto max-w-[1360px]">
-          <Reveal className="flex flex-col justify-between gap-6 border-b border-[var(--ns-border)] pb-8 lg:flex-row lg:items-end">
+
+        <div className="relative z-10 mx-auto w-full max-w-[1360px]">
+          <Reveal className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <div className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.22em] text-ns-accent-soft">
-                Selected Client Launches
-              </div>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
-                Live launches built by our studio.
+              <h2 className="text-2xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-4xl">
+                See the work. Hear it from the client.
               </h2>
-              <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[var(--ns-text-secondary)]">
-                Click any client launch below to inspect the problem we solved, what we engineered, and the live website.
-              </p>
             </div>
 
-            {/* Category Filters (only show categories with published projects) */}
-            {visibleCategories.length > 1 && (
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => selectCategory("all")}
-                  className={`h-9 rounded-lg border px-4 text-xs font-semibold transition ${
-                    selectedCat === "all"
-                      ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
-                      : "border-[var(--ns-border)] bg-[var(--ns-surface)] text-[var(--ns-text-secondary)] hover:border-ns-accent/55 hover:text-[var(--ns-text-primary)]"
-                  }`}
-                >
-                  All work ({projects.length})
-                </button>
-                {visibleCategories.map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => selectCategory(c.id)}
-                    className={`h-9 rounded-lg border px-4 text-xs font-semibold transition ${
-                      selectedCat === c.id
-                        ? "border-ns-accent bg-ns-accent text-ns-accent-ink"
-                        : "border-[var(--ns-border)] bg-[var(--ns-surface)] text-[var(--ns-text-secondary)] hover:border-ns-accent/55 hover:text-[var(--ns-text-primary)]"
-                    }`}
-                  >
-                    {c.name}
-                  </button>
-                ))}
-              </div>
-            )}
-          </Reveal>
-
-          {/* 3-Column Scannable Client Grid */}
-          {filtered.length > 0 && (
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-              {filtered.map((p, idx) => {
-                const narrative = PROJECT_CASE_DETAILS[p.slug];
-                const isSelected = idx === safeIndex;
+            {/* Category Filter Pills (NextStep Obsidian + Crimson active ring) */}
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              {WORK_TABS.map((tab) => {
+                const isActive = activeTab === tab.id;
                 return (
-                  <div
-                    key={p.id}
-                    className={`group flex flex-col justify-between overflow-hidden rounded-2xl border transition ${
-                      isSelected
-                        ? "border-ns-accent bg-[var(--ns-surface)] shadow-[0_18px_40px_-20px_rgba(189,22,34,0.65)]"
-                        : "border-[var(--ns-border)] bg-[var(--ns-surface)]/80 hover:border-ns-accent/55"
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleTabChange(tab.id)}
+                    className={`relative rounded-full px-4 py-1.5 text-xs font-semibold transition sm:px-4.5 sm:text-[13px] ${
+                      isActive
+                        ? "text-white"
+                        : "border border-white/10 bg-[#09090C]/70 text-[var(--ns-text-secondary)] hover:border-ns-accent/45 hover:text-white"
                     }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDirection(idx >= safeIndex ? 1 : -1);
-                        setActiveIndex(idx);
-                        setSlideIndex(0);
-                      }}
-                      className="block w-full text-left"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--ns-border)] bg-[#090A0E]">
-                        <img
-                          src={p.images[0] || "/images/client-velaash.webp"}
-                          alt={`${p.title} website preview`}
-                          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                        />
-                        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/90 via-black/45 to-transparent px-4 py-2.5">
-                          <span className="font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[#FF858D]">
-                            0{idx + 1} · {narrative?.sector || p.categoryName || "Web Launch"}
-                          </span>
-                          <span
-                            className={`rounded-full px-2 py-0.5 font-mono-tabular text-[9px] font-semibold uppercase tracking-wider ${
-                              isSelected
-                                ? "bg-ns-accent text-white"
-                                : "bg-black/75 text-[#D4D6DA]"
-                            }`}
-                          >
-                            {isSelected ? "Inspecting" : "View brief"}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="p-5">
-                        <h3 className="text-lg font-semibold text-[var(--ns-text-primary)]">
-                          {p.title}
-                        </h3>
-                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--ns-text-secondary)]">
-                          {p.metricsHighlight || narrative?.fallbackImpact || p.summary}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {p.deliverables.slice(0, 3).map((del) => (
-                            <span
-                              key={del}
-                              className="rounded border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-2 py-0.5 text-[10px] font-medium text-[var(--ns-text-muted)]"
-                            >
-                              {del}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </button>
-
-                    <div className="flex items-center justify-between border-t border-[var(--ns-border)] px-5 py-3 text-xs">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setDirection(idx >= safeIndex ? 1 : -1);
-                          setActiveIndex(idx);
-                          setSlideIndex(0);
-                          document
-                            .getElementById("project-deep-dive")
-                            ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-                        }}
-                        className="inline-flex items-center gap-1.5 font-semibold text-ns-accent-soft transition hover:text-white"
-                      >
-                        <span>Read case brief</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
-                      {p.liveUrl && (
-                        <a
-                          href={p.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono-tabular text-[11px] text-[var(--ns-text-muted)] transition hover:text-white"
-                        >
-                          <span>Live site</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                    {isActive && (
+                      <motion.span
+                        layoutId="work-tab-ring"
+                        transition={{ duration: 0.25, ease: NS_EASE }}
+                        className="absolute inset-0 rounded-full border border-ns-accent bg-ns-accent/18 shadow-[0_0_20px_-4px_rgba(var(--ns-accent-rgb),0.6)]"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
                 );
               })}
             </div>
-          )}
+          </Reveal>
 
-          {activeProject ? (
-            <div id="project-deep-dive" className="mt-10 scroll-mt-28">
-              <AnimatePresence mode="wait">
+          {/* Desktop Horizontal Expanding Accordion Deck (lg+) — Fits One Laptop Screen */}
+          <div className="hidden gap-3 lg:flex lg:h-[500px] xl:h-[540px]">
+            {deckItems.map((item, idx) => {
+              const isExpanded = idx === safeSpineIdx;
+
+              if (!isExpanded) {
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectSpine(idx)}
+                    className="group relative flex w-14 shrink-0 flex-col items-center justify-between overflow-hidden rounded-[20px] border border-white/12 bg-gradient-to-b from-[#14070A] via-[#0B090B] to-[#060608] py-5 transition-all duration-300 hover:w-[72px] hover:border-ns-accent/70 hover:from-[#2A080E] xl:w-16"
+                  >
+                    <span className="font-mono-tabular text-xs font-semibold text-[#FF858D]/85 group-hover:text-[#FF858D]">
+                      {item.num}
+                    </span>
+                    <span className="whitespace-nowrap text-[13px] font-medium tracking-wide text-white/80 [writing-mode:vertical-rl] rotate-180 group-hover:text-white">
+                      {item.spineLabel}
+                    </span>
+                  </button>
+                );
+              }
+
+              return (
                 <motion.div
-                  key={activeProject.id}
-                  initial={{ opacity: 0, x: direction * 24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -direction * 24 }}
-                  transition={{ duration: 0.34, ease: NS_EASE }}
+                  key={item.id}
+                  layout
+                  transition={{ duration: 0.36, ease: NS_EASE }}
+                  className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[24px] border border-ns-accent/35 bg-gradient-to-br from-[#1C060A] via-[#0B0709] to-[#050507] p-5 shadow-[0_28px_70px_-28px_rgba(0,0,0,0.9)] xl:p-6"
                 >
-                  <TiltSpotlightCard accentGlow className="ns-panel grid grid-cols-1 rounded-2xl lg:grid-cols-12">
-                  {/* Left: Crisp Dark Gallery Browser Viewport */}
-                  <div className="border-b border-[var(--ns-border)] bg-[#090A0E] p-4 sm:p-6 lg:col-span-7 lg:border-r lg:border-b-0">
-                    <div className="mb-3 flex items-center justify-between font-mono-tabular text-[11px] text-[#9CA3AF]">
-                      <span>CLIENT · {activeProject.clientName}</span>
-                      <span>
-                        {String(safeIndex + 1).padStart(2, "0")} /{" "}
-                        {String(filtered.length).padStart(2, "0")}
+                  {/* Subtle Crimson Ambient Glow Behind Visual Stage */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-20 -left-16 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(189,22,34,0.22),transparent_70%)]"
+                  />
+
+                  {/* Top Bar */}
+                  <div className="relative z-10 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <span className="text-sm font-medium text-white/95">
+                        {item.spineLabel}
+                      </span>
+                      <span className="font-mono-tabular text-xs font-semibold text-[#FF858D]">
+                        {item.num}
                       </span>
                     </div>
+                    <span className="font-mono-tabular text-[10px] uppercase tracking-[0.2em] text-white/60">
+                      {item.client}
+                    </span>
+                  </div>
 
-                    <div className="overflow-hidden border border-white/12 bg-[#0A0C0E]">
-                      <div className="flex items-center justify-between border-b border-white/10 bg-[#111319] px-3 py-2">
-                        <div className="flex items-center gap-1.5" aria-hidden="true">
-                          <span className="h-2 w-2 rounded-full bg-white/25" />
-                          <span className="h-2 w-2 rounded-full bg-white/25" />
-                          <span className="h-2 w-2 rounded-full bg-ns-accent" />
+                  {/* Main 2-Column Expanded Stage */}
+                  <div className="relative z-10 mt-3 grid min-h-0 flex-1 grid-cols-12 items-center gap-5">
+                    {/* Left: Visual / Browser / Reel / Poster Stage */}
+                    <div className="col-span-7 flex h-full min-h-0 flex-col items-center justify-center">
+                      {item.kind === "website" && currentSlide && (
+                        <div className="w-full max-w-[640px] overflow-hidden rounded-xl border border-white/15 bg-[#090A0E] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]">
+                          <div className="flex items-center justify-between border-b border-white/10 bg-[#121318] px-3.5 py-1.5">
+                            <div className="flex items-center gap-1.5">
+                              <span className="h-2.5 w-2.5 rounded-full bg-ns-accent/70" />
+                              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                              <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
+                            </div>
+                            <span className="font-mono-tabular text-[10px] text-white/65">
+                              {item.liveUrl?.replace(/^https?:\/\//, "").replace(/\/$/, "") || "nextstepblr.in"}
+                            </span>
+                            <span className="w-8" />
+                          </div>
+                          <div className="aspect-[16/10] max-h-[340px] w-full overflow-hidden bg-[#090A0E] xl:max-h-[375px]">
+                            <img
+                              src={currentSlide.image}
+                              alt={currentSlide.label}
+                              className={`h-full w-full ${
+                                currentSlide.image.includes("7miles-web")
+                                  ? "bg-white object-contain"
+                                  : "object-cover object-top"
+                              }`}
+                            />
+                          </div>
                         </div>
-                        <span className="truncate font-mono-tabular text-[10px] text-[#D4D6DA]">
-                          {activeProject.liveUrl
-                            ? activeProject.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")
-                            : activeProject.slug}
-                        </span>
-                        <span className="font-mono-tabular text-[9px] uppercase tracking-wider text-[#FF6B6B]">
-                          LIVE
-                        </span>
-                      </div>
-
-                      {activeProject.videoUrl ? (
-                        <video
-                          src={activeProject.videoUrl}
-                          poster={activeProject.images[0] || "/images/client-velaash.webp"}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          controls
-                          preload="metadata"
-                          className="aspect-[16/10] w-full object-cover object-top"
-                        />
-                      ) : (
-                        <img
-                          src={
-                            activeProject.images[slideIndex] ||
-                            activeProject.images[0] ||
-                            "/images/client-velaash.webp"
-                          }
-                          alt={`${activeProject.title} website preview`}
-                          className="aspect-[16/10] w-full object-cover object-top transition duration-700 hover:scale-[1.02]"
-                        />
                       )}
-                    </div>
 
-                    {activeProject.images.length > 1 && (
-                      <div className="mt-3 flex items-center gap-2">
-                        {activeProject.images.map((imgUrl, sIdx) => (
-                          <button
-                            key={imgUrl + sIdx}
-                            type="button"
-                            onClick={() => setSlideIndex(sIdx)}
-                            aria-label={`View slide ${sIdx + 1}`}
-                            className={`h-9 w-14 overflow-hidden border transition ${
-                              slideIndex === sIdx
-                                ? "border-ns-accent opacity-100"
-                                : "border-white/15 opacity-60 hover:opacity-90"
+                      {item.kind === "reel" && item.videoUrl && (
+                        <div className="relative flex h-full items-center justify-center">
+                          <div className="relative h-[395px] overflow-hidden rounded-[24px] border border-ns-accent/40 bg-black shadow-[0_20px_50px_-20px_rgba(189,22,34,0.45)] xl:h-[430px]">
+                            <video
+                              key={item.videoUrl}
+                              src={item.videoUrl}
+                              poster={item.posterUrl}
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="h-full aspect-[9/16] object-cover"
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {(item.kind === "gallery" || item.kind === "packaging") && currentSlide && (
+                        <div className="flex h-full w-full flex-col items-center justify-center">
+                          <div
+                            className={`relative flex min-h-0 flex-1 w-full items-center justify-center overflow-hidden rounded-2xl border border-white/12 p-3 ${
+                              item.kind === "packaging" ? "bg-white" : "bg-black/50"
                             }`}
                           >
-                            <img
-                              src={imgUrl}
-                              alt=""
-                              className="h-full w-full object-cover"
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                            {/* Option B: Product ⇄ Label Toggle Pill */}
+                            {item.kind === "packaging" && hasLabel && (
+                              <div className="absolute top-3 right-3 z-20 inline-flex items-center rounded-full border border-black/15 bg-[#090A0E]/90 p-0.5 shadow-md backdrop-blur-sm">
+                                <button
+                                  type="button"
+                                  onClick={() => setPackagingView("product")}
+                                  className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider transition ${
+                                    effectiveView === "product"
+                                      ? "bg-ns-accent text-white"
+                                      : "text-white/75 hover:text-white"
+                                  }`}
+                                >
+                                  Product
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setPackagingView("label")}
+                                  className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-wider transition ${
+                                    effectiveView === "label"
+                                      ? "bg-ns-accent text-white"
+                                      : "text-white/75 hover:text-white"
+                                  }`}
+                                >
+                                  Label
+                                </button>
+                              </div>
+                            )}
 
-                  {/* Right: Structured Case Study Brief & Testimonial */}
-                  <div className="flex flex-col justify-between bg-[var(--ns-surface)] p-6 sm:p-8 lg:col-span-5">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="border border-ns-accent/35 bg-ns-accent/10 px-3 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
-                          {activeNarrative?.sector || activeProject.categoryName || "Case Study"}
-                        </span>
-                        <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[var(--ns-text-muted)]">
-                          Case Brief 0{safeIndex + 1}
-                        </span>
-                      </div>
-
-                      <h3 className="mt-3 text-2xl font-semibold text-[var(--ns-text-primary)] sm:text-3xl">
-                        {activeProject.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
-                        {activeProject.summary}
-                      </p>
-
-                      {activeNarrative && (
-                        <div className="mt-5 space-y-3">
-                          <div className="rounded-xl border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] p-3.5">
-                            <div className="flex items-center gap-1.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
-                              <Target className="h-3 w-3" />
-                              <span>01 · The Challenge</span>
-                            </div>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ns-text-secondary)]">
-                              {activeNarrative.challenge}
-                            </p>
+                            <AnimatePresence mode="wait">
+                              <motion.img
+                                key={displayedSlideImage}
+                                src={displayedSlideImage}
+                                alt={
+                                  effectiveView === "label"
+                                    ? `${currentSlide.label} wrap label`
+                                    : currentSlide.label
+                                }
+                                initial={{ opacity: 0, scale: 0.97 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.98 }}
+                                transition={{ duration: 0.22, ease: NS_EASE }}
+                                className="max-h-full max-w-full rounded-xl object-contain"
+                              />
+                            </AnimatePresence>
                           </div>
 
-                          <div className="rounded-xl border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] p-3.5">
-                            <div className="flex items-center gap-1.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
-                              <Wrench className="h-3 w-3" />
-                              <span>02 · What We Engineered</span>
+                          {/* Bottom Thumbnail Switcher (1/N) */}
+                          {item.slides.length > 1 && (
+                            <div className="mt-3 flex shrink-0 items-center gap-2">
+                              {item.slides.map((sl, sIdx) => (
+                                <button
+                                  key={sl.image}
+                                  type="button"
+                                  onClick={() => handleSelectSlide(sIdx)}
+                                  aria-label={sl.label}
+                                  className={`relative h-10 w-10 overflow-hidden rounded-lg border p-0.5 transition xl:h-11 xl:w-11 ${
+                                    item.kind === "packaging" ? "bg-white" : "bg-black/70"
+                                  } ${
+                                    sIdx === safeSlideIdx
+                                      ? "scale-105 border-ns-accent ring-1 ring-ns-accent"
+                                      : "border-white/15 opacity-55 hover:opacity-100"
+                                  }`}
+                                >
+                                  <img
+                                    src={sl.image}
+                                    alt={sl.label}
+                                    className="h-full w-full rounded object-cover"
+                                  />
+                                  {sl.labelImage && (
+                                    <span
+                                      aria-hidden="true"
+                                      className="absolute right-0.5 bottom-0.5 h-1.5 w-1.5 rounded-full bg-ns-accent"
+                                    />
+                                  )}
+                                </button>
+                              ))}
                             </div>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ns-text-secondary)]">
-                              {activeNarrative.solution}
-                            </p>
-                          </div>
+                          )}
                         </div>
                       )}
+                    </div>
 
-                      {(activeProject.metricsHighlight || activeNarrative?.fallbackImpact) && (
-                        <div className="mt-4 border-l-2 border-ns-accent bg-ns-accent/[0.08] px-4 py-3 text-xs font-semibold text-ns-accent-soft">
-                          <span className="mr-1.5 font-mono-tabular uppercase tracking-wider text-white">
-                            Outcome:
+                    {/* Right: Frosted Obsidian Glass Details Panel */}
+                    <div className="col-span-5 flex h-full flex-col justify-between rounded-2xl border border-white/12 bg-[#070709]/80 p-5 backdrop-blur-md xl:p-6">
+                      <div>
+                        <h3 className="text-xl font-semibold leading-tight text-white xl:text-2xl">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs font-medium text-[#FF858D]">
+                          {item.client}
+                        </p>
+
+                        <p className="mt-4 text-xs leading-relaxed text-[#D4D6DA] xl:text-sm">
+                          {item.quoteOrSummary}
+                        </p>
+
+                        <div className="mt-4 flex items-center gap-3">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ns-accent/40 bg-ns-accent/15 font-mono-tabular text-xs font-bold text-white">
+                            {item.authorInitial}
                           </span>
-                          {activeProject.metricsHighlight || activeNarrative?.fallbackImpact}
-                        </div>
-                      )}
-
-                      {activeProject.testimonialQuote && (
-                        <div className="mt-4 rounded-xl border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] p-4">
-                          <Quote className="h-3.5 w-3.5 text-ns-accent-soft" />
-                          <p className="mt-2 text-xs italic leading-relaxed text-[var(--ns-text-primary)] sm:text-sm">
-                            &ldquo;{activeProject.testimonialQuote}&rdquo;
-                          </p>
-                          <div className="mt-2.5 text-[11px]">
-                            <span className="font-semibold text-[var(--ns-text-primary)]">
-                              {activeProject.testimonialAuthor}
-                            </span>
-                            <span className="text-[var(--ns-text-muted)]">
-                              {" "}
-                              · {activeProject.testimonialRole}
-                            </span>
+                          <div className="leading-tight">
+                            <div className="text-xs font-semibold text-white">
+                              {item.authorName}
+                            </div>
+                            <div className="text-[11px] text-white/60">
+                              {item.authorRole}
+                            </div>
                           </div>
                         </div>
+                      </div>
+
+                      <div className="mt-4 border-t border-white/10 pt-3.5">
+                        <div className="text-[10px] font-medium uppercase tracking-wider text-white/50">
+                          What we did
+                        </div>
+                        <div className="mt-1 text-xs font-medium text-white/90">
+                          {item.whatWeDid.join(" · ")}
+                        </div>
+
+                        <div className="mt-4 flex flex-wrap items-center gap-4">
+                          <button
+                            type="button"
+                            onClick={() => setModalProject(item)}
+                            className="inline-flex h-9 items-center justify-center rounded-full border border-ns-accent bg-[#0D0608] px-5 text-xs font-semibold text-white shadow-[0_0_24px_-4px_rgba(var(--ns-accent-rgb),0.7)] transition hover:bg-ns-accent"
+                          >
+                            Know more
+                          </button>
+
+                          {item.liveUrl && (
+                            <a
+                              href={item.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/85 underline underline-offset-4 transition hover:text-ns-accent-soft"
+                            >
+                              <span>See it live</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
+                        </div>
+
+                        {item.slides.length > 1 && (
+                          <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px] text-white/70">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleSelectSlide(
+                                  (safeSlideIdx - 1 + item.slides.length) %
+                                    item.slides.length
+                                )
+                              }
+                              className="transition hover:text-white"
+                            >
+                              Previous
+                            </button>
+                            <span className="font-mono-tabular">
+                              {safeSlideIdx + 1} / {item.slides.length}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleSelectSlide((safeSlideIdx + 1) % item.slides.length)
+                              }
+                              className="transition hover:text-white"
+                            >
+                              Next
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Mobile / Tablet Vertical Accordion (< 1024px) */}
+          <div className="space-y-3 lg:hidden">
+            {deckItems.map((item, idx) => {
+              const isExpanded = idx === safeSpineIdx;
+              const mobSlide = item.slides[isExpanded ? safeSlideIdx : 0];
+              return (
+                <div
+                  key={`mob-${item.id}`}
+                  className={`overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br ${item.spineGradient}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSpine(idx)}
+                    className="flex w-full items-center justify-between px-5 py-4 text-left"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono-tabular text-xs font-bold text-[#FF858D]">
+                        {item.num}
+                      </span>
+                      <span className="text-sm font-semibold text-white">
+                        {item.spineLabel}
+                      </span>
+                    </div>
+                    <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-white/70">
+                      {isExpanded ? "Open" : "View"}
+                    </span>
+                  </button>
+
+                  {isExpanded && (
+                    <div className="space-y-4 border-t border-white/10 p-4">
+                      {item.kind === "reel" && item.videoUrl ? (
+                        <video
+                          src={item.videoUrl}
+                          poster={item.posterUrl}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="mx-auto aspect-[9/16] max-h-[380px] rounded-xl bg-black"
+                        />
+                      ) : (
+                        mobSlide && (
+                          <div
+                            className={`relative overflow-hidden rounded-xl border border-white/12 p-2 ${
+                              item.kind === "packaging" ? "bg-white" : "bg-black/50"
+                            }`}
+                          >
+                            {item.kind === "packaging" && mobSlide.labelImage && (
+                              <div className="mb-2 flex justify-center">
+                                <div className="inline-flex items-center rounded-full bg-[#090A0E] p-0.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => setPackagingView("product")}
+                                    className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase ${
+                                      effectiveView === "product"
+                                        ? "bg-ns-accent text-white"
+                                        : "text-white/75"
+                                    }`}
+                                  >
+                                    Product
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setPackagingView("label")}
+                                    className={`rounded-full px-3 py-1 text-[10px] font-semibold uppercase ${
+                                      effectiveView === "label"
+                                        ? "bg-ns-accent text-white"
+                                        : "text-white/75"
+                                    }`}
+                                  >
+                                    Label
+                                  </button>
+                                </div>
+                              </div>
+                            )}
+                            <img
+                              src={
+                                effectiveView === "label" && mobSlide.labelImage
+                                  ? mobSlide.labelImage
+                                  : mobSlide.image
+                              }
+                              alt={mobSlide.label}
+                              className="mx-auto max-h-[300px] w-full rounded-lg object-contain"
+                            />
+                          </div>
+                        )
                       )}
 
-                      <div className="mt-5">
-                        <div className="mb-2 flex items-center gap-1.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-[var(--ns-text-muted)]">
-                          <Layers className="h-3 w-3 text-ns-accent-soft" />
-                          <span>Deliverables shipped</span>
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {activeProject.deliverables.map((del) => (
-                            <span
-                              key={del}
-                              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ns-border)] bg-[var(--ns-surface-elevated)] px-2.5 py-1 text-[11px] font-medium text-[var(--ns-text-secondary)]"
+                      {item.slides.length > 1 && (
+                        <div className="flex flex-wrap justify-center gap-2">
+                          {item.slides.map((sl, sIdx) => (
+                            <button
+                              key={sl.image}
+                              type="button"
+                              onClick={() => setSlideIdx(sIdx)}
+                              className={`h-10 w-10 overflow-hidden rounded-md border ${
+                                sIdx === safeSlideIdx
+                                  ? "border-ns-accent"
+                                  : "border-white/15 opacity-60"
+                              }`}
                             >
-                              <Check className="h-3 w-3 text-ns-accent-soft" />
-                              <span>{del}</span>
-                            </span>
+                              <img
+                                src={sl.image}
+                                alt={sl.label}
+                                className="h-full w-full object-cover"
+                              />
+                            </button>
                           ))}
                         </div>
-                      </div>
-                    </div>
+                      )}
 
-                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ns-border)] pt-5">
-                      <div className="flex items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() => stepProject(-1)}
-                          aria-label="Previous project"
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-[var(--ns-text-primary)] hover:border-ns-accent"
-                        >
-                          <ArrowLeft className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => stepProject(1)}
-                          aria-label="Next project"
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-[var(--ns-text-primary)] hover:border-ns-accent"
-                        >
-                          <ArrowRight className="h-4 w-4" />
-                        </button>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        {activeProject.liveUrl && (
-                          <a
-                            href={activeProject.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] px-3.5 text-xs font-medium text-[var(--ns-text-primary)] hover:border-ns-accent"
-                          >
-                            <span>Live site</span>
-                            <ExternalLink className="h-3.5 w-3.5" />
-                          </a>
-                        )}
-                        <Link
-                          href={`/contact?project=${encodeURIComponent(
-                            activeProject.title
-                          )}`}
-                          className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-ns-accent px-4 text-xs font-semibold text-ns-accent-ink transition hover:bg-white hover:text-[#090A0E]"
-                        >
-                          <span>Build similar</span>
-                          <ExternalLink className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                  </TiltSpotlightCard>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Project Directory Index Strip */}
-              {filtered.length > 1 && (
-                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  {filtered.map((p, idx) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => {
-                        setDirection(idx >= safeIndex ? 1 : -1);
-                        setActiveIndex(idx);
-                        setSlideIndex(0);
-                      }}
-                      className={`rounded-xl border p-3 text-left transition ${
-                        idx === safeIndex
-                          ? "ns-crimson-glass text-white"
-                          : "border-[var(--ns-border)] bg-[var(--ns-surface)] text-[var(--ns-text-secondary)] hover:border-ns-accent/55 hover:text-[var(--ns-text-primary)]"
-                      }`}
-                    >
-                      <div
-                        className={`font-mono-tabular text-[10px] font-semibold ${
-                          idx === safeIndex ? "text-[#FFD1D1]" : "text-ns-accent-soft"
-                        }`}
-                      >
-                        0{idx + 1} · {p.clientName}
-                      </div>
-                      <div className="mt-1 truncate text-xs font-semibold">
-                        {p.title}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="mt-10 rounded-2xl border border-[var(--ns-border)] bg-[var(--ns-surface)] p-12 text-center text-sm text-[var(--ns-text-secondary)]">
-              No projects published in this category yet.
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Paid Ads & Lead Generation Results — Right-to-Left Animated Proof Marquee */}
-      <section
-        id="ad-results"
-        className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] py-16 sm:py-24"
-      >
-        <SectionAtmosphere texture="grid" glow="bottom-left" horizonTop intensity="medium" />
-        <div className="relative z-10 mx-auto max-w-[1360px] px-4 sm:px-8">
-          <Reveal className="flex flex-col justify-between gap-4 border-b border-[var(--ns-border)] pb-8 lg:flex-row lg:items-end">
-            <div>
-              <span className="inline-flex items-center gap-2 border border-ns-accent/45 bg-[#090A0E] px-3.5 py-1 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF858D]">
-                <TrendingUp className="h-3.5 w-3.5" />
-                <span>Verified Meta Ads &amp; Lead Results</span>
-              </span>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
-                Real ad spend. Measurable leads &amp; revenue.
-              </h2>
-            </div>
-            <p className="max-w-[44ch] text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
-              Hover any card to pause the stream and click the Ads Manager proof to inspect full campaign numbers.
-            </p>
-          </Reveal>
-        </div>
-
-        {/* Right-to-left continuous marquee with obsidian edge fades */}
-        <div className="ns-marquee-pause relative mt-10 overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-20 hidden w-16 bg-gradient-to-r from-[var(--ns-bg)] to-transparent sm:block"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-16 bg-gradient-to-l from-[var(--ns-bg)] to-transparent sm:block"
-          />
-
-          <div className="ns-marquee-cards-left flex w-max gap-5 px-4 will-change-transform sm:px-8">
-            {[...AD_CAMPAIGN_RESULTS, ...AD_CAMPAIGN_RESULTS].map((item, idx) => (
-              <article
-                key={`${item.id}-${idx}`}
-                className="flex w-[330px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-[var(--ns-border)] bg-[var(--ns-surface)] transition hover:border-ns-accent/70 sm:w-[400px]"
-              >
-                <div>
-                  {/* Meta Ads Proof Screenshot */}
-                  <button
-                    type="button"
-                    onClick={() => setZoomProof(item)}
-                    className="group relative block w-full overflow-hidden border-b border-[var(--ns-border)] bg-[#090A0E] text-left"
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt}
-                      loading="lazy"
-                      className="aspect-[16/9] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/95 via-black/75 to-transparent px-3.5 pt-8 pb-2.5">
-                      <span className="truncate rounded border border-white/15 bg-[#090A0E]/95 px-2.5 py-1 font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">
-                        <span className="text-[#FF6B6B]">{item.num}</span> · {item.sector} · {item.location}
-                      </span>
-                      <span className="shrink-0 rounded border border-ns-accent/50 bg-[#090A0E]/95 px-2.5 py-1 font-mono-tabular text-[9px] font-semibold uppercase tracking-wider text-white shadow-sm">
-                        Inspect proof
-                      </span>
-                    </div>
-                  </button>
-
-                  <div className="p-4 sm:p-5">
-                    <div className="border-b border-[var(--ns-border)] pb-3">
-                      <div className="font-mono-tabular text-2xl font-bold leading-none text-white sm:text-[1.75rem]">
-                        {item.heroMetric}
-                      </div>
-                      <div className="mt-1.5 truncate text-xs font-medium text-ns-accent-soft">
-                        {item.heroSub}
-                      </div>
-                    </div>
-
-                    <h3 className="mt-3 truncate text-sm font-semibold text-white">
-                      {item.title}
-                    </h3>
-
-                    <div className="mt-3 grid grid-cols-2 gap-2">
-                      {item.metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="rounded-lg border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-2.5 py-2"
-                        >
-                          <div className="truncate font-mono-tabular text-[9px] uppercase tracking-wider text-[var(--ns-text-muted)]">
-                            {m.label}
-                          </div>
-                          <div className="mt-0.5 truncate font-mono-tabular text-xs font-semibold text-white">
-                            {m.value}
-                          </div>
+                      <div className="rounded-xl border border-white/12 bg-black/55 p-4">
+                        <h3 className="text-lg font-semibold text-white">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-xs leading-relaxed text-[#E5E7EB]">
+                          {item.quoteOrSummary}
+                        </p>
+                        <div className="mt-3 text-[11px] text-white/70">
+                          {item.whatWeDid.join(" · ")}
                         </div>
-                      ))}
+                        <div className="mt-4 flex flex-wrap items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setModalProject(item)}
+                            className="inline-flex h-9 items-center rounded-full border border-ns-accent bg-ns-accent px-5 text-xs font-semibold text-white"
+                          >
+                            Know more
+                          </button>
+                          {item.liveUrl && (
+                            <a
+                              href={item.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-white underline underline-offset-4"
+                            >
+                              <span>See it live</span>
+                              <ExternalLink className="h-3 w-3" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
-
-                <div className="flex items-center justify-between border-t border-[var(--ns-border)] px-5 py-3">
-                  <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[var(--ns-text-muted)]">
-                    Meta Ads Manager Verified
-                  </span>
-                  <Link
-                    href={`/contact?project=${encodeURIComponent(item.title)}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-ns-accent-soft transition hover:text-white"
-                  >
-                    <span>Scale my ads</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Proof Lightbox Modal */}
-      {zoomProof && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={zoomProof.title}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-          onClick={() => setZoomProof(null)}
-        >
-          <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-ns-accent/50 bg-[#090A0E] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
-              <div>
-                <div className="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#FF858D]">
-                  {zoomProof.num} · {zoomProof.sector} · {zoomProof.location}
-                </div>
-                <div className="text-sm font-semibold text-white">
-                  {zoomProof.title}
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setZoomProof(null)}
-                aria-label="Close proof modal"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-white hover:border-ns-accent hover:bg-ns-accent"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <img
-              src={zoomProof.image}
-              alt={zoomProof.imageAlt}
-              className="max-h-[70vh] w-full bg-black object-contain"
-            />
-            <div className="border-t border-white/12 px-5 py-3 text-xs leading-relaxed text-[#D4D6DA]">
-              {zoomProof.summary}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 7MILES™ Brand Packaging & Product Lineup — Option C Interactive Studio Pedestal */}
-      <section
-        id="brand-packaging"
-        className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-4 py-16 sm:px-8 sm:py-24"
-        onMouseEnter={() => setSkuPaused(true)}
-        onMouseLeave={() => setSkuPaused(false)}
-      >
-        <SectionAtmosphere texture="carbon" glow="top-right" horizonTop intensity="medium" />
-        <div className="relative z-10 mx-auto max-w-[1360px]">
-          <Reveal className="flex flex-col justify-between gap-4 border-b border-[var(--ns-border)] pb-8 lg:flex-row lg:items-end">
-            <div>
-              <span className="inline-flex items-center gap-2 border border-ns-accent/45 bg-[#090A0E] px-3.5 py-1 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.22em] text-[#FF858D]">
-                <Package className="h-3.5 w-3.5" />
-                <span>D2C Brand &amp; Packaging Craft · 7MILES™</span>
-              </span>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--ns-text-primary)] sm:text-5xl">
-                7-SKU packaging system built for shelf &amp; scroll.
-              </h2>
-            </div>
-            <p className="max-w-[44ch] text-xs leading-relaxed text-[var(--ns-text-secondary)] sm:text-sm">
-              Complete label architecture, print-ready dielines, and studio product visuals for 7MILES personal care range.
-            </p>
-          </Reveal>
-
-          {/* Pedestal Spotlight + Brief */}
-          <div className="mt-10 grid grid-cols-1 items-center gap-8 rounded-2xl border border-[var(--ns-border)] bg-[var(--ns-surface)] p-6 sm:p-8 lg:grid-cols-12">
-            {/* Left: Crimson-Lit Studio Pedestal with Floating Cutout */}
-            <div className="relative flex h-[340px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#090A0E] p-6 sm:h-[400px] lg:col-span-6">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(189,22,34,0.28),transparent_65%)]"
-              />
-              {/* Pedestal Ground Ring (hidden in flat label view) */}
-              {!showingLabel && (
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-10 h-10 w-56 rounded-[100%] border border-ns-accent/35 bg-gradient-to-b from-ns-accent/15 to-transparent blur-[1px]"
-                />
-              )}
-
-              <motion.div
-                animate={prefersReduced || showingLabel ? undefined : { y: [0, -7, 0] }}
-                transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-                className="relative z-10 flex h-full w-full items-center justify-center pt-8"
-              >
-                {SEVEN_MILES_SKUS.map((sku, idx) => {
-                  const isActive = idx === activeSkuIdx && !showingLabel;
-                  return (
-                    <img
-                      key={sku.id}
-                      src={sku.image}
-                      alt={`7MILES ${sku.name} packaging design`}
-                      decoding="sync"
-                      className={`absolute max-h-[250px] w-auto object-contain drop-shadow-[0_24px_30px_rgba(0,0,0,0.85)] transition-all duration-200 ease-out sm:max-h-[290px] ${
-                        isActive
-                          ? "scale-100 opacity-100"
-                          : "pointer-events-none scale-95 opacity-0"
-                      }`}
-                    />
-                  );
-                })}
-
-                {SEVEN_MILES_SKUS.filter((s) => s.labelImage).map((sku) => {
-                  const isActiveLabel = sku.id === activeSku.id && showingLabel;
-                  return (
-                    <button
-                      key={`${sku.id}-label`}
-                      type="button"
-                      onClick={() => isActiveLabel && setZoomLabel(sku)}
-                      aria-label={`Inspect ${sku.name} print wrap label`}
-                      className={`absolute flex max-h-[270px] max-w-[92%] items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-white/95 p-2 shadow-2xl transition-all duration-200 ease-out ${
-                        isActiveLabel
-                          ? "scale-100 opacity-100 cursor-zoom-in"
-                          : "pointer-events-none scale-95 opacity-0"
-                      }`}
-                    >
-                      <img
-                        src={sku.labelImage}
-                        alt={`7MILES ${sku.name} flat print wrap label`}
-                        decoding="sync"
-                        className="max-h-[250px] w-auto object-contain"
-                      />
-                    </button>
-                  );
-                })}
-              </motion.div>
-
-              <div className="absolute top-4 left-4 z-20 rounded border border-white/15 bg-black/85 px-2.5 py-1 font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-white">
-                <span className="text-[#FF6B6B]">{activeSku.num}</span> / 07 · {activeSku.format}
-              </div>
-
-              {activeSku.labelImage && (
-                <div className="absolute top-4 right-4 z-20 inline-flex rounded-lg border border-white/15 bg-black/85 p-0.5 font-mono-tabular text-[10px] font-semibold">
-                  <button
-                    type="button"
-                    onClick={() => setPedestalView("product")}
-                    className={`rounded-md px-2.5 py-1 transition ${
-                      !showingLabel
-                        ? "bg-ns-accent text-white"
-                        : "text-[#D4D6DA] hover:text-white"
-                    }`}
-                  >
-                    3D Bottle
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPedestalView("label")}
-                    className={`rounded-md px-2.5 py-1 transition ${
-                      showingLabel
-                        ? "bg-ns-accent text-white"
-                        : "text-[#D4D6DA] hover:text-white"
-                    }`}
-                  >
-                    Print Label
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Right: Brand Brief & Active SKU Spec */}
-            <div className="flex flex-col justify-between lg:col-span-6">
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="border border-ns-accent/40 bg-ns-accent/10 px-3 py-0.5 font-mono-tabular text-[10px] font-semibold uppercase tracking-wider text-ns-accent-soft">
-                    7MILES™ Personal Care
-                  </span>
-                  <span className="font-mono-tabular text-[10px] uppercase tracking-wider text-[var(--ns-text-muted)]">
-                    D2C Packaging System
-                  </span>
-                </div>
-
-                <h3 className="mt-4 text-2xl font-semibold text-white sm:text-4xl">
-                  {activeSku.name}
-                </h3>
-                <p className="mt-1.5 font-mono-tabular text-xs font-medium text-ns-accent-soft">
-                  {activeSku.formula}
-                </p>
-
-                <p className="mt-4 text-sm leading-relaxed text-[var(--ns-text-secondary)]">
-                  We crafted a unified yet category-distinct visual system across 7MILES jars, dropper bottles, and kraft pouches — balancing ingredient clarity, shelf appeal, and e-commerce readiness.
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {[
-                    "Packaging & Label Design",
-                    "7-SKU Brand Consistency",
-                    "Print-Ready Dielines",
-                    "E-Commerce Product Visuals",
-                  ].map((del) => (
-                    <span
-                      key={del}
-                      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ns-border)] bg-[var(--ns-bg-alt)] px-3 py-1.5 text-xs font-medium text-[var(--ns-text-secondary)]"
-                    >
-                      <Check className="h-3.5 w-3.5 text-ns-accent-soft" />
-                      <span>{del}</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ns-border)] pt-5">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveSkuIdx(
-                        (prev) => (prev - 1 + SEVEN_MILES_SKUS.length) % SEVEN_MILES_SKUS.length
-                      )
-                    }
-                    aria-label="Previous product"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-white hover:border-ns-accent"
-                  >
-                    <ArrowLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setActiveSkuIdx((prev) => (prev + 1) % SEVEN_MILES_SKUS.length)
-                    }
-                    aria-label="Next product"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--ns-border-strong)] bg-[var(--ns-surface-elevated)] text-white hover:border-ns-accent"
-                  >
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
-
-                <Link
-                  href="/contact?project=Brand+Packaging+Design"
-                  className="inline-flex h-10 items-center gap-2 rounded-lg bg-ns-accent px-5 text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-white hover:text-[#090A0E]"
-                >
-                  <span>Design my packaging</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* 7-SKU Interactive Pedestal Shelf Strip */}
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {SEVEN_MILES_SKUS.map((sku, idx) => {
-              const selected = idx === activeSkuIdx;
-              return (
-                <button
-                  key={sku.id}
-                  type="button"
-                  onClick={() => setActiveSkuIdx(idx)}
-                  className={`group flex flex-col items-center rounded-xl border p-3 text-center transition duration-300 ${
-                    selected
-                      ? "ns-crimson-glass -translate-y-1 border-ns-accent shadow-[0_14px_30px_-14px_rgba(189,22,34,0.65)]"
-                      : "border-[var(--ns-border)] bg-[var(--ns-surface)] hover:-translate-y-1 hover:border-ns-accent/55"
-                  }`}
-                >
-                  <div className="flex h-20 w-full items-center justify-center">
-                    <img
-                      src={sku.image}
-                      alt={sku.name}
-                      decoding="sync"
-                      className="max-h-16 w-auto object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)] transition duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="mt-2 w-full">
-                    <div
-                      className={`font-mono-tabular text-[9px] font-bold uppercase tracking-wider ${
-                        selected ? "text-[#FFD1D1]" : "text-ns-accent-soft"
-                      }`}
-                    >
-                      {sku.num} · {sku.format}
-                    </div>
-                    <div className="mt-0.5 truncate text-[11px] font-semibold text-white">
-                      {sku.name}
-                    </div>
-                  </div>
-                </button>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* Flat Print Label Lightbox Modal */}
-      {zoomLabel?.labelImage && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${zoomLabel.name} print wrap label`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
-          onClick={() => setZoomLabel(null)}
-        >
+      {/* Lightbox Modal for "Know more" (Portal to document.body for exact viewport centering) */}
+      {mounted &&
+        modalProject &&
+        createPortal(
           <div
-            className="relative w-full max-w-5xl overflow-hidden rounded-2xl border border-ns-accent/50 bg-[#090A0E] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${modalProject.title} preview`}
+            onClick={() => setModalProject(null)}
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-6"
           >
-            <div className="flex items-center justify-between border-b border-white/12 px-5 py-3.5">
-              <div>
-                <div className="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#FF858D]">
-                  {zoomLabel.num} · 7MILES™ Print-Ready Wrap Label
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="flex max-h-[90vh] w-full max-w-[780px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#090A0E] shadow-2xl"
+            >
+              <div className="flex shrink-0 items-center justify-between border-b border-white/12 px-5 py-3.5">
+                <div>
+                  <div className="font-mono-tabular text-[10px] font-bold uppercase tracking-wider text-[#FF858D]">
+                    {modalProject.num} · {modalProject.client}
+                  </div>
+                  <div className="text-sm font-semibold text-white">
+                    {modalProject.title}
+                  </div>
                 </div>
-                <div className="text-sm font-semibold text-white">
-                  {zoomLabel.name} — {zoomLabel.format}
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setModalProject(null)}
+                  aria-label="Close modal"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-white hover:border-ns-accent hover:bg-ns-accent"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setZoomLabel(null)}
-                aria-label="Close label preview"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 text-white hover:border-ns-accent hover:bg-ns-accent"
+              <div
+                className={`flex min-h-0 flex-1 items-center justify-center overflow-auto p-4 ${
+                  modalProject.kind === "packaging" ? "bg-white" : "bg-black"
+                }`}
               >
-                <X className="h-4 w-4" />
-              </button>
+                {modalProject.kind === "reel" && modalProject.videoUrl ? (
+                  <video
+                    src={modalProject.videoUrl}
+                    poster={modalProject.posterUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="mx-auto aspect-[9/16] max-h-[64vh] rounded-xl"
+                  />
+                ) : (
+                  <img
+                    src={(() => {
+                      const slide =
+                        modalProject.slides[
+                          safeSlideIdx < modalProject.slides.length ? safeSlideIdx : 0
+                        ];
+                      if (effectiveView === "label" && slide?.labelImage) {
+                        return slide.labelImage;
+                      }
+                      return slide?.image;
+                    })()}
+                    alt={modalProject.title}
+                    className="mx-auto max-h-[62vh] w-full rounded-xl object-contain"
+                  />
+                )}
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-t border-white/12 px-5 py-4">
+                <p className="max-w-[54ch] text-xs leading-relaxed text-[#D4D6DA]">
+                  {modalProject.quoteOrSummary}
+                </p>
+                {modalProject.liveUrl && (
+                  <a
+                    href={modalProject.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-9 items-center gap-2 rounded-full bg-ns-accent px-5 text-xs font-semibold text-white transition hover:bg-white hover:text-[#090A0E]"
+                  >
+                    <span>Visit Live Site</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
             </div>
-            <div className="bg-white p-4">
-              <img
-                src={zoomLabel.labelImage}
-                alt={`7MILES ${zoomLabel.name} wrap label artwork`}
-                className="max-h-[75vh] w-full object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
       {/* How We Deliver Client Launches */}
       <section className="relative overflow-hidden border-b border-[var(--ns-border)] bg-[var(--ns-bg)] px-4 py-16 sm:px-8 sm:py-20">

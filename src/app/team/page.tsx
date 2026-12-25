@@ -12,16 +12,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/team", { title: "Team" });
 }
 
-export default async function TeamPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ preview?: string }>;
-}) {
-  const sp = await searchParams;
-  const shell = await getPublicShellData(sp, "/team");
-  const [pageRes, members] = await Promise.all([
-    getTeamPage(shell.isPreview),
-    listTeamMembers(shell.isPreview),
+export default async function TeamPage() {
+  const [shell, pageRes, members] = await Promise.all([
+    getPublicShellData(undefined, "/team"),
+    getTeamPage(false),
+    listTeamMembers(false),
   ]);
   const page = pageRes.data;
 

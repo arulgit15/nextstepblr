@@ -12,14 +12,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/about", { title: "About" });
 }
 
-export default async function AboutPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ preview?: string }>;
-}) {
-  const sp = await searchParams;
-  const shell = await getPublicShellData(sp, "/about");
-  const about = (await getAboutPage(shell.isPreview)).data;
+export default async function AboutPage() {
+  const [shell, aboutRes] = await Promise.all([
+    getPublicShellData(undefined, "/about"),
+    getAboutPage(false),
+  ]);
+  const about = aboutRes.data;
 
   return (
     <PublicShell {...shell}>

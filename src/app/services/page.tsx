@@ -11,13 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/services", { title: "Services" });
 }
 
-export default async function ServicesPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ preview?: string }>;
-}) {
-  const sp = await searchParams;
-  const shell = await getPublicShellData(sp, "/services");
+export default async function ServicesPage() {
+  const shell = await getPublicShellData(undefined, "/services");
   const addressParts = shell.config.contact.address
     .split(",")
     .map((p) => p.trim())

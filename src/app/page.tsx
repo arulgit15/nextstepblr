@@ -33,15 +33,10 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ preview?: string }>;
-}) {
-  const sp = await searchParams;
+export default async function HomePage() {
   const [shell, homeRes] = await Promise.all([
-    getPublicShellData(sp, "/"),
-    getHomePage(sp?.preview === "1"),
+    getPublicShellData(undefined, "/"),
+    getHomePage(false),
   ]);
   const home = homeRes.data;
 

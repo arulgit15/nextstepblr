@@ -34,7 +34,7 @@ function cachedPublished<TArgs extends unknown[], TRes>(
   keyParts: string[]
 ): (...args: TArgs) => Promise<TRes> {
   const cachedFn = unstable_cache(fn, keyParts, {
-    revalidate: 15,
+    revalidate: 300,
     tags: ["cms"],
   });
   return async (...args: TArgs) => {

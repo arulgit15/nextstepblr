@@ -136,6 +136,11 @@ body {
     0 18px 46px -18px rgba(var(--ns-accent-rgb), 0.34);
 }
 
+@keyframes nsLoadSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(400%); }
+}
+
 /* Signature PDF Frosted Crimson Beveled Card (Pages 19-22) */
 .ns-crimson-glass {
   background: linear-gradient(

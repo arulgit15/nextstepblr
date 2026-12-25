@@ -1207,6 +1207,26 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: "published",
     sortOrder: 2,
   },
+  {
+    id: "proj-7miles",
+    categoryId: "pcat-web",
+    slug: "7miles-skincare-ecommerce",
+    title: "7MILES Skincare",
+    clientName: "7MILES",
+    summary:
+      "D2C skincare & haircare e-commerce storefront for 7MILES Namakkal featuring botanical serums, herbal face masks, lip scrubs, and streamlined mobile checkout.",
+    deliverables: ["D2C E-Commerce Storefront", "Product & Packaging System", "SEO & Conversion UX"],
+    metricsHighlight: "Full D2C skincare storefront & 7-SKU visual system for 7miles.co.in",
+    images: ["/images/client-7miles-web.webp"],
+    videoUrl: null,
+    testimonialQuote: "",
+    testimonialAuthor: "",
+    testimonialRole: "",
+    liveUrl: "https://www.7miles.co.in/",
+    isFeatured: true,
+    status: "published",
+    sortOrder: 3,
+  },
 ];
 
 export const DEFAULT_TEAM_MEMBERS: TeamMember[] = [];

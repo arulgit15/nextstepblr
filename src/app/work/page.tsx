@@ -12,16 +12,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/work", { title: "Work" });
 }
 
-export default async function WorkPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ preview?: string }>;
-}) {
-  const sp = await searchParams;
-  const shell = await getPublicShellData(sp, "/work");
-  const [categories, projects] = await Promise.all([
+export default async function WorkPage() {
+  const [shell, categories, projects] = await Promise.all([
+    getPublicShellData(undefined, "/work"),
     listPortfolioCategories(),
-    listPortfolioProjects(shell.isPreview),
+    listPortfolioProjects(false),
   ]);
 
   const baseUrl = getSiteBaseUrl();

@@ -16,14 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function BlogPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ preview?: string }>;
-}) {
-  const sp = await searchParams;
-  const shell = await getPublicShellData(sp, "/blog");
-  const posts = await listBlogPosts(shell.isPreview);
+export default async function BlogPage() {
+  const [shell, posts] = await Promise.all([
+    getPublicShellData(undefined, "/blog"),
+    listBlogPosts(false),
+  ]);
   const baseUrl = getSiteBaseUrl();
 
   const blogSchemaNode = {

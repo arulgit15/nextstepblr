@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
@@ -57,6 +57,18 @@ export function ContactExperience({
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => {
+    if (initialInterest) return;
+    const params = new URLSearchParams(window.location.search);
+    const val =
+      params.get("service") ||
+      params.get("plan") ||
+      params.get("project") ||
+      params.get("subject") ||
+      "";
+    if (val) setServiceInterest(val);
+  }, [initialInterest]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();

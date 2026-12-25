@@ -16,22 +16,13 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    preview?: string;
-    service?: string;
-    plan?: string;
-    project?: string;
-    subject?: string;
-  }>;
-}) {
-  const sp = await searchParams;
-  const shell = await getPublicShellData(sp, "/contact");
-  const contactData = (await getContactPage(shell.isPreview)).data;
-  const initialInterest =
-    sp.service || sp.plan || sp.project || sp.subject || "";
+export default async function ContactPage() {
+  const [shell, contactRes] = await Promise.all([
+    getPublicShellData(undefined, "/contact"),
+    getContactPage(false),
+  ]);
+  const contactData = contactRes.data;
+  const initialInterest = "";
 
   const faqNode =
     contactData.faqSection.items.length > 0

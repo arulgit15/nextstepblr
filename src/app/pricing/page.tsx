@@ -16,16 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function PricingPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ preview?: string }>;
-}) {
-  const sp = await searchParams;
-  const shell = await getPublicShellData(sp, "/pricing");
-  const [homeRes, plans] = await Promise.all([
-    getHomePage(shell.isPreview),
-    listPricingPlans(shell.isPreview),
+export default async function PricingPage() {
+  const [shell, homeRes, plans] = await Promise.all([
+    getPublicShellData(undefined, "/pricing"),
+    getHomePage(false),
+    listPricingPlans(false),
   ]);
 
   return (
